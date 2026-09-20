@@ -508,28 +508,59 @@ function initHeroSlider() {
 }
 
 // --- 8. Reusable Contact / Evaluation / Order Modal Controller ---
-function updateModalTexts(planVal) {
+function updateModalTexts(targetKey, context) {
   const modal = document.getElementById('contact-modal');
   if (!modal) return;
   const modalTitle = document.getElementById('modal-title') || modal.querySelector('h3');
   const modalSubtitle = document.getElementById('modal-subtitle') || modal.querySelector('p');
   const submitBtn = document.getElementById('modal-submit-btn') || modal.querySelector('button[type="submit"]');
 
-  if (planVal === 'trial') {
+  const key = (targetKey || '').toLowerCase();
+  const ctx = (context || '').toLowerCase();
+
+  // 1. General Contact / Message (from footer, about, general query)
+  if (key === 'general' || key === 'contact' || key === 'other' || ctx.includes('contact') || ctx.includes('about')) {
+    if (modalTitle) modalTitle.textContent = 'Get in Touch';
+    if (modalSubtitle) modalSubtitle.textContent = 'Have questions about PPM Compass 360 or need assistance? We typically reply within 24 hours.';
+    if (submitBtn) submitBtn.innerHTML = 'Send Message →';
+  } 
+  // 2. Free Evaluation / 30-Day Trial
+  else if (key === 'trial' || key.includes('eval') || ctx.includes('trial') || ctx.includes('eval')) {
     if (modalTitle) modalTitle.textContent = 'Request Full Trial Version (30-Day Evaluation)';
     if (modalSubtitle) modalSubtitle.textContent = 'We will email the .sppkg solution package directly to your work email within 24 hours.';
     if (submitBtn) submitBtn.innerHTML = 'Request Full Trial Version (.sppkg) →';
-  } else {
+  } 
+  // 3. License Orders (1-Year, 3-Year, Tenant)
+  else if (key === '1year' || key === '3year' || key === 'tenant' || key === 'order' || ctx.includes('order')) {
     if (modalTitle) modalTitle.textContent = 'Order PPM Compass 360 License';
     if (modalSubtitle) modalSubtitle.textContent = 'Fixed-price direct licensing • Invoiced with 30-day money-back guarantee.';
     if (submitBtn) submitBtn.innerHTML = 'Submit License Order →';
+  } 
+  // 4. Partner & Consulting Program
+  else if (key === 'partner' || key.includes('tier') || key.includes('walkthrough') || ctx.includes('partner') || ctx.includes('white-label')) {
+    if (modalTitle) modalTitle.textContent = 'Partner & Consultant Program Inquiry';
+    if (modalSubtitle) modalSubtitle.textContent = 'Connect with our team to discuss partner margins, client deployments, and advisory packages.';
+    if (submitBtn) submitBtn.innerHTML = 'Submit Partner Inquiry →';
+  } 
+  // 5. Technical Support Desk
+  else if (key === 'support' || key.includes('tech') || key.includes('security') || ctx.includes('support') || ctx.includes('help desk')) {
+    if (modalTitle) modalTitle.textContent = 'Support & Architecture Desk';
+    if (modalSubtitle) modalSubtitle.textContent = 'Direct response from our engineering desk within 24 hours.';
+    if (submitBtn) submitBtn.innerHTML = 'Submit Support Request →';
+  } 
+  // Fallback (Generic, safe, friendly)
+  else {
+    if (modalTitle) modalTitle.textContent = 'Get in Touch';
+    if (modalSubtitle) modalSubtitle.textContent = 'We typically respond within 24 hours.';
+    if (submitBtn) submitBtn.innerHTML = 'Send Message →';
   }
 }
 
 window.openContactModal = function(context, plan) {
   const modal = document.getElementById('contact-modal');
+  if (!modal) return;
   const subjectInput = document.getElementById('form-subject');
-  const planSelect = document.getElementById('modal-plan-select') || (modal ? modal.querySelector('select[name="role"]') : null);
+  const planSelect = document.getElementById('modal-plan-select') || modal.querySelector('select[name="role"]');
 
   if (subjectInput && context) {
     subjectInput.value = 'PPM Compass 360: ' + context;
@@ -542,17 +573,30 @@ window.openContactModal = function(context, plan) {
     else if (cLower.includes('3-year') || cLower.includes('3year') || cLower.includes('promo')) targetPlan = '3year';
     else if (cLower.includes('tenant')) targetPlan = 'tenant';
     else if (cLower.includes('1-year') || cLower.includes('1year') || cLower.includes('annual')) targetPlan = '1year';
+    else if (cLower.includes('order')) targetPlan = '1year';
+    else if (cLower.includes('partner') || cLower.includes('white-label') || cLower.includes('consulting')) targetPlan = 'partner';
+    else if (cLower.includes('support') || cLower.includes('help desk') || cLower.includes('ticket') || cLower.includes('security')) targetPlan = 'support';
+    else if (cLower.includes('contact') || cLower.includes('about') || cLower.includes('footer')) targetPlan = 'general';
+    else targetPlan = 'general';
+  }
+  if (!targetPlan) targetPlan = 'general';
+
+  if (planSelect) {
+    const options = Array.from(planSelect.options).map(o => o.value);
+    if (options.includes(targetPlan)) {
+      planSelect.value = targetPlan;
+    } else if (targetPlan === 'general' && options.includes('other')) {
+      planSelect.value = 'other';
+    } else if (targetPlan === 'partner' && options.includes('tier2')) {
+      planSelect.value = 'tier2';
+    } else if (targetPlan === 'support' && options.includes('tech_support')) {
+      planSelect.value = 'tech_support';
+    }
   }
 
-  if (planSelect && targetPlan) {
-    planSelect.value = targetPlan;
-  }
+  updateModalTexts(planSelect ? planSelect.value : targetPlan, context);
 
-  updateModalTexts(planSelect ? planSelect.value : targetPlan);
-
-  if (modal) {
-    modal.classList.remove('hidden');
-  }
+  modal.classList.remove('hidden');
 };
 
 window.closeContactModal = function() {
@@ -575,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const planSelect = document.getElementById('modal-plan-select');
+  const planSelect = document.getElementById('modal-plan-select') || (modal ? modal.querySelector('select[name="role"]') : null);
   if (planSelect) {
     planSelect.addEventListener('change', () => {
       updateModalTexts(planSelect.value);
