@@ -16,39 +16,36 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Favicons -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>" type="image/svg+xml" />
-  <link rel="alternate icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/site.css" />
   <script src="/js/consent.js" defer></script>
 </head>
-<body class="bg-[#fcfdfd] dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+<body class="bg-[#fcfdfd] text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- ==================== TOP NAVIGATION ==================== -->
-  <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-bold text-base shadow-xs group-hover:bg-blue-600 transition-colors">
-            🧭
-          </div>
-          <span class="font-extrabold text-slate-900 dark:text-white tracking-tight text-base">
-            PPM <span class="text-blue-600 dark:text-blue-400">Compass 360</span>
+          <img src="/favicon.svg" alt="PPM Compass Logo" class="w-8 h-8 rounded-lg object-contain shadow-xs group-hover:scale-105 transition-transform" />
+          <span class="font-extrabold text-slate-900 tracking-tight text-base">
+            PPM <span class="text-blue-600">Compass 360</span>
           </span>
         </a>
-        <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+        <span class="hidden sm:inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 border border-blue-200">
           v1.6.0 Feature Preview
         </span>
       </div>
 
       <div class="flex items-center gap-3 text-xs font-semibold">
-        <a href="/release-notes/#v1-6-0" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition hidden sm:inline-block">
+        <a href="/release-notes/#v1-6-1" class="text-slate-600 hover:text-blue-600 transition hidden sm:inline-flex items-center">
           ← Back to Release Notes
         </a>
-        <a href="/demo/" class="px-3.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition">
+        <a href="/demo/" class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
           Interactive Live Demo (v1.5.0)
         </a>
       </div>
@@ -57,7 +54,6 @@
 
   <style>
     .xd{--b:#1a4fa0;--bd:#dde2ea;--tx:#1f2330;--mu:#5b6475;--soft:#f4f6fa;--card:#fff;--pv:#eef1f6;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);font-size:14px;line-height:1.45}
-    @media (prefers-color-scheme:dark){html.dark .xd{--bd:#2b3445;--tx:#e6e9ef;--mu:#9aa3b2;--soft:#161c27;--card:#0f141d;--pv:#121823}}
     .xd *{box-sizing:border-box}
     .xd-wrap{max-width:1240px;margin:0 auto;padding:0 16px}
     .xd-hero{padding:28px 0 8px}
@@ -69,9 +65,11 @@
     .xd-steps b{width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
     .xd-scope{display:inline-flex;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--bd);gap:2px}
     .xd-scope button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--mu);padding:7px 14px;border-radius:9px;cursor:pointer}
+    .xd-scope button:hover:not([aria-pressed=true]){color:var(--tx)}
     .xd-scope button[aria-pressed=true]{background:var(--card);color:var(--b);box-shadow:0 1px 3px rgba(0,0,0,.12)}
     .xd-app{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(20,30,60,.08);overflow:hidden}
     @media (max-width:900px){.xd-app{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:480px){.xd-ctl,.xd-prev{padding:12px}.xd-wrap{padding:0 10px}}
     .xd-ctl{padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--bd);min-width:0}
     @media (max-width:900px){.xd-ctl{border-right:0;border-bottom:1px solid var(--bd)}}
     .xd-title{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px}
@@ -80,6 +78,7 @@
     .xd-f{display:flex;flex-direction:column;gap:4px;min-width:0}
     .xd-f>span,.xd-g legend,.xd-lbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.03em}
     .xd select,.xd input[type=text]{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--bd);border-radius:7px;background:var(--card);color:var(--tx);min-width:0;width:100%}
+    .xd button:focus-visible,.xd select:focus-visible,.xd input[type=text]:focus-visible{outline:2px solid var(--b);outline-offset:2px}
     .xd-g{border:1px solid var(--bd);border-radius:9px;padding:8px 10px 10px;margin:0;min-width:0}
     .xd-g legend{padding:0 4px}
     .xd-secs{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
@@ -90,6 +89,7 @@
     .xd-ord{display:inline-flex;gap:2px}
     .xd-ord button,.xd-sw{cursor:pointer}
     .xd-ord button{width:24px;height:24px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--b);font-size:13px;padding:0}
+    .xd-ord button:hover:not(:disabled){background:var(--soft)}
     .xd-ord button:disabled{opacity:.35;cursor:default}
     .xd-chk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:6px}
     .xd-chk label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
@@ -100,9 +100,13 @@
     .xd-pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .xd-pbar input{flex:1 1 140px}
     .xd-link{font:inherit;font-size:13px;background:none;border:0;color:var(--b);text-decoration:underline;cursor:pointer;padding:2px 0}
+    .xd-link:hover{opacity:.85}
     .xd-btn{font:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--b)}
     .xd-btn.p{background:var(--b);color:#fff}.xd-btn.s{background:var(--card);color:var(--b);border-color:var(--bd)}
+    .xd-btn.p:hover:not(:disabled){filter:brightness(1.08)}
+    .xd-btn.s:hover:not(:disabled){background:var(--soft)}
     .xd-btn:disabled{opacity:.5;cursor:default}
+    .xd-scope button,.xd-btn,.xd-ord button,.xd-th,.xd-sw{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease}
     .xd-prev{padding:16px 18px;background:var(--pv);display:flex;flex-direction:column;gap:10px;min-width:0}
     .xd-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .xd-ph strong{font-size:13px}
@@ -111,8 +115,11 @@
     .xd-big.port{max-width:560px;margin:0 auto;width:100%}
     .xd-ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:230px;overflow:auto;padding:2px}
     .xd-th{position:relative;border:2px solid transparent;background:#fff;padding:0;cursor:pointer;line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-    .xd-th[aria-current=true]{border-color:var(--b)}
+    .xd-th[aria-current=true]{border-color:var(--b);box-shadow:0 0 0 2px var(--b)}
     .xd-th i{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:10px;line-height:14px;background:rgba(255,255,255,.92);color:#5b6475;padding:0 4px;border-radius:3px}
+    .xd-secs,.xd-ths{scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+    .xd-secs::-webkit-scrollbar,.xd-ths::-webkit-scrollbar{width:6px;height:6px}
+    .xd-secs::-webkit-scrollbar-thumb,.xd-ths::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
     .xd-cap{font-size:12px;color:var(--mu);min-height:16px}
     .xd-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
     .xd-note{font-size:12px;color:var(--mu)}
@@ -123,7 +130,14 @@
     .xd-arrow{display:inline-block;vertical-align:-2px}
     .xd-foot{border-top:1px solid var(--bd);margin-top:34px;padding:22px 0 30px;font-size:12px;color:var(--mu)}
     .xd-foot a{color:var(--b)}
-    .xd-busy{opacity:.6}
+    .xd-busy{opacity:.6;pointer-events:none;cursor:wait}
+    @media print{
+      header,.xd-hero,.xd-bar,.xd-ctl,.xd-ths,.xd-act,.xd-cards,.xd-foot{display:none!important}
+      body,.xd{background:#fff!important}
+      .xd-app{border:none!important;box-shadow:none!important}
+      .xd-prev{padding:0!important;background:transparent!important}
+      .xd-big{box-shadow:none!important;max-width:100%!important;margin:0!important}
+    }
   </style>
 
   <main class="xd">
