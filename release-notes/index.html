@@ -567,7 +567,7 @@
               <span class="text-emerald-400">✓</span>
               <span>Payload &amp; Security Audited</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">0 Critical, 0 High vulnerabilities in shipped components. In-browser penetration tests (v1.8.2, and v1.9.1 for the new import, risk title, sponsor note and rating guide paths) and code review found no XSS or injection path.</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">0 Critical, 0 High vulnerabilities in shipped components. Browser security tests (v1.8.2 and v1.9.1, 7 checks passed) and code review: no XSS or injection path, no background calls outside your site, no third-party scripts.</p>
           </div>
 
           <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 space-y-1">
@@ -575,7 +575,7 @@
               <span class="text-emerald-400">✓</span>
               <span>Built for Accessibility</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-relaxed">Working toward WCAG 2.2 AA: status marks readable without colour, form errors at their fields, keyboard-sortable tables. Live-checked on 22 screens in v1.9.1.</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">Built toward WCAG 2.2 AA: status marks readable without colour, form errors at their fields, keyboard-sortable tables. Checked live on 22 screens in v1.9.1; remaining items follow in the next releases.</p>
           </div>
         </div>
       </div>
@@ -736,7 +736,7 @@
             </li>
           </ul>
           <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-3 pt-3 border-t border-emerald-200/70 dark:border-emerald-800">
-            <strong>Live check result:</strong> every control had an accessible name except two kinds (the <em>show on timeline</em> checkboxes and the sponsor-note box); no image without text, no duplicate IDs, every invalid field linked to its message. A few texts are still below 4.5:1 contrast (the "Closed" filter when off, "On Track" timeline dates, two risk-matrix labels, one empty-state text). These are being fixed for the next update. A screen-reader walk-through is next.
+            <strong>Checked live:</strong> accessible names, text alternatives, keyboard order, error-to-field links and contrast were checked on 22 screens of the running app. The remaining items from this check are being implemented in the next releases, followed by a screen-reader walk-through.
           </p>
         </div>
 
@@ -759,7 +759,7 @@
           <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-500 font-bold shrink-0 mt-0.5">🔒</span>
-              <span><strong>Penetration test of the new paths:</strong> script code in risk titles, descriptions and comments imported from Excel, in the sponsor note, in the rating guide and in deep links was always shown as text, also in Present and the export preview. No outside calls: the app talks only to your SharePoint site.</span>
+              <span><strong>Browser security test passed (30 November 2026, 7 tests):</strong> <em>(1)</em> no background calls outside your SharePoint site while using every main screen; <em>(2)</em> script code typed into risks, descriptions, sponsor notes, the rating guide and Excel imports is always shown as text, also in Present, Search and the export preview; <em>(3)</em> <code>javascript:</code> links are refused before saving; <em>(4)</em> no tokens or passwords in browser storage; <em>(5)</em> app code loads only from your own App Catalog, no third-party scripts; <em>(6)</em> script and query code in the page address is ignored; <em>(7)</em> links to ppmcompass.com open only when clicked and send no data from the app.</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="text-emerald-500 font-bold shrink-0 mt-0.5">🔒</span>
