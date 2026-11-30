@@ -28,7 +28,7 @@ This repository houses the complete public website and interactive demo for PPM 
 | [`/products/ppm-compass-360/`](https://ppmcompass.com/products/ppm-compass-360/) | Deep-dive technical specifications, governance architecture, and feature catalog. |
 | [`/strategy/`](https://ppmcompass.com/strategy/) | Strategic Portfolio Management (SPM) module: corporate strategy to execution, coverage gap analysis, and objective tracking. |
 | [`/who-is-this-for/`](https://ppmcompass.com/who-is-this-for/) | Positioning guide and detailed competitor comparison (Planview, Clarity, ServiceNow SPM, OnePlan, Smartsheet). |
-| [`/demo/`](https://ppmcompass.com/demo/) | Full-featured interactive in-browser live demo simulation. |
+| [`/demo/`](https://ppmcompass.com/demo/) | Interactive in-browser UI mockup of the app with sample data (not a SharePoint site). |
 | [`/pricing/`](https://ppmcompass.com/pricing/) | Transparent site licensing tiers, 30-day evaluation request, and Power Apps ROI calculator. |
 | [`/release-notes/`](https://ppmcompass.com/release-notes/) | Chronological product release notes, feature changelogs, and upgrade guidance. |
 | [`/erp-importer/`](https://ppmcompass.com/erp-importer/) | Enterprise ERP and finance integration importer documentation. |

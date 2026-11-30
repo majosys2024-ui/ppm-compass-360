@@ -20,7 +20,7 @@
 
   // ---------- design tokens (from the app's SCSS) ----------
   var BRAND = '#1a4fa0';
-  var AXES = ['Schedule health', 'Cost health', 'Output', 'Team engagement', 'Risk health'];
+  var AXES = ['Schedule health', 'Cost health', 'Output', 'Team health', 'Risk health'];
   var OUTPUT_AXIS = 2;
   var PROB = { Low: 0.1, Medium: 0.4, High: 0.7 };
   var RATING_ORDER = ['Critical', 'High', 'Medium', 'Low'];
@@ -312,11 +312,11 @@
       '<span class="w-[26px] h-[26px] rounded-full bg-[#d7dce4] dark:bg-slate-600 inline-flex items-end justify-center overflow-hidden mr-1"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.5" fill="#fff"/><path d="M3 23c1-5 5-7.5 9-7.5s8 2.5 9 7.5z" fill="#fff"/></svg></span>' +
       navBtn('myProjects', 'My Projects') + (isPfMgr ? navBtn('myPortfolio', 'My Portfolio') : '') + navBtn('search', 'Search') + navBtn('allProjects', 'All Projects') + (DATA.strategy ? navBtn('strategy', 'Strategy') : '') +
       '<div class="ml-auto flex items-center gap-2 py-2">' +
-      '<button type="button" data-act="toast:New Project opens the project form (Portfolio Owners, Deputies and the PPM team)." class="rounded-md bg-[#1a4fa0] hover:bg-[#123a7c] text-white text-[12px] font-semibold px-2.5 py-1">+ New Project</button>' +
+      '<button type="button" data-act="newproj" class="rounded-md bg-[#1a4fa0] hover:bg-[#123a7c] text-white text-[12px] font-semibold px-2.5 py-1">+ New Project</button>' +
       langSelect() + '<span class="hidden sm:inline-flex rounded-md border border-[#d5dbe4] dark:border-slate-600 overflow-hidden text-[11.5px] font-semibold bg-white dark:bg-slate-800"><button data-act="zoom:-10" class="px-2 py-0.5">A−</button><button data-act="zoom:0" class="px-2 py-0.5 border-x border-[#d5dbe4] dark:border-slate-600 text-[#6b7280]">' + S.zoom + '%</button><button data-act="zoom:10" class="px-2 py-0.5">A+</button></span>' +
       '<span class="relative"><button type="button" data-act="reports" title="Reports" class="px-1.5 py-0.5 rounded hover:bg-white/70 ' + (['milestones', 'risks', 'analytics', 'heatmap'].indexOf(S.page) !== -1 ? 'bg-white dark:bg-slate-800 shadow-sm' : '') + '"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.5" y="8" width="3" height="6.5" rx=".6" fill="#16a34a"/><rect x="6.5" y="4.5" width="3" height="10" rx=".6" fill="#1a4fa0"/><rect x="11.5" y="1.5" width="3" height="13" rx=".6" fill="#d97706"/></svg></button>' +
       (S.reportsOpen ? '<div class="absolute right-0 top-8 z-30 w-[200px] ' + CARD + ' py-1 shadow-lg">' + rep.map(function (r) { return '<button type="button" data-act="go:' + r[0] + '" class="block w-full text-left px-3 py-1.5 text-[12.5px] hover:bg-[#f5f8fd] dark:hover:bg-slate-700">' + r[1] + '</button>'; }).join('') + '<div class="border-t border-[#e1e5eb] dark:border-slate-700 my-1"></div><button data-act="toast:Export All creates one PowerPoint slide per project for the selected portfolios." class="block w-full text-left px-3 py-1.5 text-[12.5px] hover:bg-[#f5f8fd] dark:hover:bg-slate-700">▤ Export All (PPTX)</button><button data-act="presentpf" class="block w-full text-left px-3 py-1.5 text-[12.5px] hover:bg-[#f5f8fd] dark:hover:bg-slate-700">▶ Present portfolio…</button></div>' : '') + '</span>' +
-      '<button data-act="toast:Full screen hides the SharePoint page chrome." class="text-[#6b7280] px-1" title="Full screen">⤢</button><button data-act="about" class="text-[#6b7280] hover:text-[#1a4fa0] px-1 transition-colors" title="About PPM Compass 360">ⓘ</button>' +
+      '<button data-act="fullscreen" aria-keyshortcuts="Alt+Shift+F" class="text-[#1a4fa0] border border-[#c7d3e8] rounded px-1 hover:bg-[#f2f6fc]" title="Full screen (Alt+Shift+F)" aria-label="Full screen">⛶</button><button data-act="about" class="text-[#6b7280] hover:text-[#1a4fa0] px-1 transition-colors" title="About PPM Compass 360">ⓘ</button>' +
       '<b class="text-[13px] whitespace-nowrap">' + esc(DATA.appName) + '</b></div></div>';
   }
   function renderPortfolioBar(note, allowedList) {
@@ -404,7 +404,9 @@
     var me = DATA.currentUser.name;
     var list = projects().filter(function (p) { return isMyProject(p, me) && inScope(p) && (S.showClosedMyProjects ? true : live(p)); });
     var closedCount = projects().filter(function (p) { return isMyProject(p, me) && !live(p); }).length;
-    var h = renderPortfolioBar() + pageTitle('My Projects', 'Projects where you are Sponsor, Project Leader, or Deputy.') + renderNeedsYou() + tiles(list);
+    var h = renderPortfolioBar() + pageTitle('My Projects', 'Projects where you are Sponsor, Project Leader, Deputy or on the team.') + myTabs();
+    if (S.myTab === 'alloc') return h + renderMyAlloc();
+    h += renderNeedsYou() + tiles(list);
     h += '<div class="' + CARD + ' overflow-x-auto p-3"><div class="flex flex-wrap justify-between items-center gap-2 mb-2"><span class="text-[12px] text-[#6b7280] font-semibold">' + list.length + ' project' + (list.length === 1 ? '' : 's') + ' assigned to ' + esc(me) + '</span><label class="inline-flex items-center gap-1.5 text-[12px] text-[#6b7280] cursor-pointer"><input type="checkbox" data-act="toggle-closed-my" ' + (S.showClosedMyProjects ? 'checked' : '') + ' class="accent-[#1a4fa0]">Show closed projects (' + closedCount + ')</label></div><table class="w-full border-collapse text-[12.5px]"><thead><tr>' +
       ['Status', 'Project #', 'Project Name', 'Portfolio', 'Phase', 'Sponsor', 'Lead', 'Deputy', 'Reporting'].map(function (t) { return '<th class="' + TH + '">' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (list.length ? list.map(function (p) {
@@ -476,24 +478,32 @@
       if (ap) items.push({ k: 'approvals', n: ap, p: p });
       var mine = p.risks.filter(function (r) { return isOpenRisk(r) && r.owner === me && r.target && r.target < DATA.today; }).length;
       if (mine) items.push({ k: 'myRisksOverdue', n: mine, p: p });
-      if (p.sponsor === me) { var sa = p.risks.filter(function (r) { return r.sponsorAttention && isOpenRisk(r); }).length; if (sa) items.push({ k: 'sponsorAttention', n: sa, p: p }); }
+      if (p.sponsor === me) {
+        var fl = p.risks.filter(function (r) { return r.sponsorAttention && isOpenRisk(r) && !r.seen; });
+        var si = fl.filter(function (r) { return r.type === 'Issue'; }).length, sr = fl.length - si;
+        if (si) items.push({ k: 'sponsorIssues', n: si, p: p });
+        var rep = p.statusHistory.filter(function (x) { return x.submitted; })[0];
+        if (rep && rep.sponsorNote && !rep.seen) items.push({ k: 'sponsorNote', n: 1, p: p, month: rep.month });
+        if (sr) items.push({ k: 'sponsorAttention', n: sr, p: p });
+      }
     });
-    var ORD = ['reportOverdue', 'approvals', 'myRisksOverdue', 'milestonesOverdue', 'sponsorAttention', 'risksNoOwner'];
-    return items.sort(function (a, b) { return (ORD.indexOf(a.k) - ORD.indexOf(b.k)) || (b.n - a.n) || (a.p.number < b.p.number ? -1 : 1); });
+    var oa = myOverAllocation(me); if (oa) items.push(oa);
+    var ORD = ['reportOverdue', 'approvals', 'myRisksOverdue', 'overAllocated', 'milestonesOverdue', 'sponsorIssues', 'sponsorNote', 'sponsorAttention', 'risksNoOwner'];
+    return items.sort(function (a, b) { return (ORD.indexOf(a.k) - ORD.indexOf(b.k)) || (b.n - a.n) || ((a.p ? a.p.number : '') < (b.p ? b.p.number : '') ? -1 : 1); });
   }
   function nyText(it) {
     var n = it.n, pl = n !== 1;
     return { reportOverdue: 'status report overdue', approvals: n + (pl ? ' change requests wait' : ' change request waits') + ' for your decision', myRisksOverdue: n + (pl ? ' of your risks or issues are past their target date' : ' of your risks or issues is past its target date'),
-      milestonesOverdue: n + (pl ? ' milestones' : ' milestone') + ' overdue or past due', sponsorAttention: n + (pl ? ' risks' : ' risk') + ' flagged for your attention as sponsor', risksNoOwner: n + (pl ? ' High/Critical risks or issues' : ' High/Critical risk or issue') + ' without an owner' }[it.k];
+      milestonesOverdue: n + (pl ? ' milestones' : ' milestone') + ' overdue or past due', sponsorAttention: n + (pl ? ' risks' : ' risk') + ' flagged for your attention as sponsor', sponsorIssues: n + (pl ? ' issues' : ' issue') + ' flagged for your attention as sponsor', sponsorNote: 'note for you as sponsor in the ' + (it.month ? fullMonth(it.month) : '') + ' report', overAllocated: 'You are planned at ' + it.pct + '% in ' + (it.month ? fullMonth(it.month) : '') + ', more than your available ' + it.avail + '%', risksNoOwner: n + (pl ? ' High/Critical risks or issues' : ' High/Critical risk or issue') + ' without an owner' }[it.k];
   }
-  var NY_BTN = { reportOverdue: ['Start report', 'toast:Opens the Status Report wizard for this month.'], approvals: ['Open approvals', 'crs'], myRisksOverdue: ['Open risks', 'risks'], milestonesOverdue: ['Open milestones', 'milestones'], sponsorAttention: ['Open risks', 'risks'], risksNoOwner: ['Open risks', 'risks'] };
+  var NY_BTN = { overAllocated: ['Open My allocations', 'mytab:alloc'], sponsorIssues: ['Open overview', 'overview'], sponsorNote: ['Open overview', 'overview'], reportOverdue: ['Start report', 'toast:Opens the Status Report wizard for this month.'], approvals: ['Open approvals', 'crs'], myRisksOverdue: ['Open risks', 'risks'], milestonesOverdue: ['Open milestones', 'milestones'], sponsorAttention: ['Open risks', 'risks'], risksNoOwner: ['Open risks', 'risks'] };
   function renderNeedsYou() {
     var items = needsYou(DATA.currentUser.name), box = 'border:1px solid #c7d3e8;background:#f5f8fd;color:#1f2430;border-radius:8px;padding:10px 14px;margin-bottom:12px';
     if (!items.length) return '<div style="' + box + '" class="text-[12.5px]"><b class="text-[#1a4fa0]">Needs you</b><div class="text-[#6b7280] mt-1">You\'re up to date: no report due, nothing waiting for your decision, no overdue milestones.</div></div>';
     var shown = S.needsAll ? items : items.slice(0, 5);
     return '<div style="' + box + '"><div class="font-bold text-[13px] text-[#1a4fa0] mb-1">Needs you</div>' + shown.map(function (it) {
-      var b = NY_BTN[it.k], act = b[1].indexOf('toast:') === 0 ? b[1] : 'open:' + it.p.number + ':' + b[1];
-      return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #e3e9f3" class="text-[12.5px]"><span style="flex:1;min-width:0"><a href="#" data-act="open:' + it.p.number + '" style="color:#b42318;font-weight:700">' + it.p.number + '</a> ' + nyText(it) + ' <span class="text-[#6b7280]">· ' + esc(it.p.name) + '</span></span><button type="button" data-act="' + act + '" style="border:1px solid #1a4fa0;color:#1a4fa0;background:#fff;border-radius:6px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap">' + b[0] + '</button></div>';
+      var b = NY_BTN[it.k], act = b[1].indexOf('toast:') === 0 || b[1].indexOf('mytab:') === 0 ? b[1] : 'open:' + it.p.number + ':' + b[1];
+      return '<div style="display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #e3e9f3" class="text-[12.5px]"><span style="flex:1;min-width:0">' + (it.p ? '<a href="#" data-act="open:' + it.p.number + '" style="color:#b42318;font-weight:700">' + it.p.number + '</a> ' + nyText(it) + ' <span class="text-[#6b7280]">· ' + esc(it.p.name) + '</span>' : nyText(it)) + '</span><button type="button" data-act="' + act + '" style="border:1px solid #1a4fa0;color:#1a4fa0;background:#fff;border-radius:6px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap">' + b[0] + '</button></div>';
     }).join('') + (items.length > 5 ? '<a href="#" data-act="needsall" class="inline-block mt-1 text-[12px] font-semibold text-[#1a4fa0]">' + (S.needsAll ? 'Show fewer' : 'Show all (' + items.length + ')') + '</a>' : '') + '</div>';
   }
 
@@ -581,11 +591,11 @@
     var sorted = p.milestones.slice().sort(function (a, b) { return a.baseline < b.baseline ? -1 : 1; });
     // v1.9 -- no "Back to Portfolio" row (the browser's Back button works); actions sit next to the tabs.
     var h = '<div class="mt-2"></div>';
-    h += '<div class="' + CARD + ' px-4 py-3.5"><div class="flex flex-wrap justify-between gap-4"><div><div class="flex items-center gap-2"><span class="text-[10px] text-[#6b7280] border border-[#d5dbe4] rounded px-1">▾</span><div class="text-[17px] font-extrabold">' + p.number + ' - ' + esc(p.name) + archivedTag(p) + '</div>' + stateChip(p) + ' ' + healthBadge(p) + attChip(projAtt(p)) + '</div><div class="flex flex-wrap gap-1.5 mt-1.5">' + chip(p.type) + chip('Phase: ' + p.type + ' - ' + esc(p.phase)) + chip('ERP #: ' + esc(p.erp)) + chip('Last Status Update: ' + (last ? fmtDate(last.submitted) : '-')) + '</div></div>' +
+    h += '<div class="' + CARD + ' px-4 py-3.5"><div class="flex flex-wrap justify-between gap-4"><div><div class="flex items-center gap-2"><span class="text-[10px] text-[#6b7280] border border-[#d5dbe4] rounded px-1">▾</span><div class="text-[17px] font-extrabold">' + p.number + ' - ' + esc(p.name) + archivedTag(p) + '</div>' + stateChip(p) + ' ' + healthBadge(p) + attChip(projAtt(p)) + '</div><div class="flex flex-wrap gap-1.5 mt-1.5">' + chip(p.type) + chip('Phase: ' + p.type + ' - ' + esc(p.phase)) + chip('ERP #: ' + esc(p.erp)) + chip('Last Status Update: ' + (last ? fmtDate(last.submitted) : '-')) + (p.focus ? chip('Focus: ' + esc(p.focus)) : '') + '</div></div>' +
       '<div class="flex flex-wrap gap-2">' + ragBox('Schedule', p.rag.timeline) + ragBox('Budget', p.rag.budget) + ragBox('Resources', p.rag.resources) + ragBox('Scope/Qual.', p.rag.scope) + '</div></div>' +
       '<div class="grid gap-3 mt-3.5 pt-3.5 border-t border-[#eef1f5] dark:border-slate-700 grid-cols-2 md:grid-cols-[minmax(110px,1fr)_minmax(110px,1fr)_minmax(80px,.7fr)_minmax(230px,1.7fr)_auto]">' +
       meta('Project Leader', esc(p.lead) + (p.deputy ? '<div class="text-[10.5px] text-[#6b7280] font-normal">Deputy: ' + esc(p.deputy) + '</div>' : '')) + meta('Sponsor', esc(p.sponsor) + '<div class="text-[10.5px] text-[#6b7280] font-normal">' + esc(p.sponsorTitle) + '</div>') + meta('Priority', esc(p.priority)) +
-      meta('Dates', '<div class="flex items-start gap-3"><div>' + fmtDate(p.start) + '<div class="text-[10px] text-[#6b7280] font-normal">(first MS: ' + fmtDate(sorted[0].forecast) + ')</div></div><span class="text-[#6b7280]">→</span><div>' + fmtDate(p.end) + schedWarn(p) + '<div class="text-[10px] text-[#6b7280] font-normal">(last MS: ' + fmtDate(sorted[sorted.length - 1].forecast) + ')</div></div></div>') +
+      meta('Dates', '<div class="flex items-start gap-3"><div>' + fmtDate(p.start) + '<div class="text-[10px] text-[#6b7280] font-normal">(first MS: ' + (sorted[0] ? fmtDate(sorted[0].forecast) : '-') + ')</div></div><span class="text-[#6b7280]">→</span><div>' + fmtDate(p.end) + schedWarn(p) + '<div class="text-[10px] text-[#6b7280] font-normal">(last MS: ' + (sorted.length ? fmtDate(sorted[sorted.length - 1].forecast) : '-') + ')</div></div></div>') +
       '<div class="justify-self-end"><div class="text-[10px] font-semibold uppercase tracking-[.08em] text-[#6b7280] text-right">Health</div><button data-act="healthmodal" title="Project Health Radar: click to enlarge" class="block mt-0.5 rounded-md border border-transparent hover:border-[#c7d3e8] hover:bg-[#f5f8fd] cursor-zoom-in text-[#1f2430]">' + radar(scoresFor(p), 52, { mini: true }) + '</button></div></div></div>';
     if (archived(p)) h += '<div class="mt-3 rounded-md border border-[#d5dbe4] bg-[#eceef1] dark:bg-slate-700 dark:border-slate-600 px-3 py-2 text-[12px]">🗄️ This project is archived: everything is read-only. The PPM team or the portfolio owner can make it active again under Edit project.</div>';
     else if (p.status === 'Closed') h += '<div class="mt-3 rounded-md border border-[#d5dbe4] bg-[#eceef1] px-3 py-2 text-[12px]">🔒 This project is Closed. Milestones, Risks &amp; Issues, Change Requests, Status Reports, Team and Quick Links are locked for everyone.</div>';
@@ -618,8 +628,8 @@
     if (p.status === 'Closed' && p.lessonsLearned) h += '<div class="' + CARD + ' p-4 mt-3 text-[12.5px]"><b>Lessons learned:</b> ' + esc(p.lessonsLearned) + '</div>';
     h += '<div class="' + EYEBROW + '">🗓️ Latest Update · Next Steps</div><div class="grid gap-3 md:grid-cols-2"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Achievements - ' + monthName + '</div><div class="text-[12.5px]">' + esc(p.achievements) + '</div></div><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Plan for Next Period</div><div class="text-[12.5px]">' + esc(p.nextSteps) + '</div></div></div>';
     if (p.ragReason) h += '<div class="mt-3 border-l-4 border-[#d97706] pl-3 py-1 text-[12.5px]">⚠️ <b>Status yellow/red:</b> ' + esc(p.ragReason) + '</div>';
-    h += '<div class="' + EYEBROW + '">⚠️ Risks &amp; Change Control</div><div class="grid gap-3 md:grid-cols-[3fr_2fr]"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-2">Issues &amp; Risks for Sponsor’s Attention</div>' +
-      (attn.length ? attn.map(function (r) { return '<div class="mb-3 last:mb-0"><span class="inline-block rounded px-1.5 py-[1px] text-[10px] font-bold ' + (RATING_CLS[r.rating] || '') + '">' + r.type + ' · ' + r.rating + '</span><div class="text-[12.5px] mt-1">' + esc(r.description) + '</div><div class="text-[11px] text-[#6b7280]">Owner: ' + esc(r.owner) + (r.exposure ? ' · Est. cost ' + fmtMoney(r.exposure) : '') + '</div></div>'; }).join('') : '<div class="text-[#9aa3b2]">Nothing open.</div>') +
+    h += '<div class="' + EYEBROW + '">⚠️ Risks &amp; Change Control</div><div class="grid gap-3 md:grid-cols-[1.15fr_1fr]"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-2">Issues &amp; Risks for Sponsor’s Attention</div>' +
+      sponsorCard(p) +
       '</div><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-2">Change History</div>' + p.changeRequests.map(function (c) { return '<div class="pb-2 mb-2 border-b border-dashed border-[#e1e5eb] dark:border-slate-700 last:border-0"><div class="flex items-center justify-between"><span><b>' + c.number + '</b> <span class="text-[11px] text-[#6b7280]">' + fmtDate(c.date) + '</span></span>' + (c.status === 'Approved' ? '<span class="rounded px-1.5 text-[10px] font-bold bg-[#e7f6ec] text-[#15803d]">🔒 Approved</span>' : '<span class="rounded px-1.5 text-[10px] font-bold bg-[#fdf3e3] text-[#b45309]">Submitted</span>') + '</div><div class="text-[12px] text-[#4b5563] dark:text-slate-300">' + esc(c.title) + '</div><div class="text-[11px] text-[#6b7280]">Category: ' + c.category + ' · ' + esc(c.impact) + '</div></div>'; }).join('') + '</div></div>';
     h += '<div class="' + EYEBROW + '">🏁 Upcoming Milestones</div><div class="' + CARD + ' overflow-x-auto"><table class="w-full border-collapse text-[12.5px]"><tbody>' + up.map(function (m) { var s = slip(m); return '<tr><td class="' + TD + ' w-8">' + (MS_ICON[m.type] || '🏁') + '</td><td class="' + TD + ' font-semibold">' + esc(m.name) + '</td><td class="' + TD + '">' + fmtDate(m.forecast) + (s > 0 ? ' <span class="rounded bg-[#fbe9e9] text-[#dc2626] text-[10px] font-bold px-1">+' + s + 'd</span>' : '') + '</td><td class="' + TD + ' ' + (MS_CLS[m.status] || '') + ' font-semibold">' + m.status + '</td></tr>'; }).join('') + '</tbody></table></div>';
     return h;
@@ -634,6 +644,7 @@
   // Allocation of one team row per window month (% FTE): data plan for Oct–Mar, Sep = first plan month, Apr–Aug = actuals.
   function allocRow(p, t) {
     return WIN.map(function (ym, j) {
+      if (t.edit && t.edit[ym] != null) return t.edit[ym];
       if (ym < (p.start || '').slice(0, 7)) return 0;
       if (j >= 6) return t.fte[j - 6];
       if (j === 5) return t.fte[0];
@@ -662,7 +673,7 @@
     if (view === 'compare') {
       if (sub.length < 2) return h + '<div class="' + CARD + ' p-4 text-[12.5px] text-[#6b7280]">Needs at least 2 submitted reports to compare</div>';
       var a = sub[1], b = sub[0];
-      var rows = [['Overall', 'overall'], ['Schedule', 'timeline'], ['Budget', 'budget'], ['Resources', 'resources'], ['Scope/Qual.', 'scope'], ['Output', 'outputPct'], ['Team engagement', 'engagement']];
+      var rows = [['Overall', 'overall'], ['Schedule', 'timeline'], ['Budget', 'budget'], ['Resources', 'resources'], ['Scope/Qual.', 'scope'], ['Output', 'outputPct'], ['Team health', 'engagement']];
       return h + '<div class="' + CARD + ' p-3 overflow-x-auto"><table class="w-full border-collapse text-[12.5px]"><thead><tr><th class="' + TH + '"></th><th class="' + TH + '">' + monthLabel(a.month) + '</th><th class="' + TH + '">' + monthLabel(b.month) + '</th></tr></thead><tbody>' +
         rows.map(function (r) { var va = a[r[1]], vb = b[r[1]], diff = va !== vb, fmt = function (v) { return r[1] === 'outputPct' ? v + '%' : r[1] === 'engagement' ? smiley[v] || '-' : ragBadge(v); };
           return '<tr' + (diff ? ' style="background:#fff8e6"' : '') + '><td class="' + TD + ' font-semibold">' + r[0] + '</td><td class="' + TD + '">' + fmt(va) + '</td><td class="' + TD + '">' + fmt(vb) + '</td></tr>'; }).join('') + '</tbody></table></div>';
@@ -732,8 +743,8 @@
     return '<div class="grid grid-cols-3 gap-3 flex-1 min-w-[260px]">' + ['HIGH', 'MEDIUM', 'LOW'].map(function (k) { return '<div class="rounded-lg border flex flex-col items-center justify-center py-5 ' + st[k] + '"><div class="text-[26px] font-extrabold">' + b[k] + '</div><div class="text-[10px] font-bold tracking-[.1em]">' + k + '</div></div>'; }).join('') + '</div>';
   }
   function riskTable(rows, withProject, proj) {
-    return '<table class="w-full border-collapse text-[12.5px]"><thead><tr>' + (withProject ? [['Project', 'project']] : []).concat([['ID', 'id'], ['Type', 'type'], ['Description', 'description'], ['Category', 'category'], ['Rating', 'rating'], ['Status', 'status'], ['Target', 'target'], ['Owner', 'owner'], ['Est. cost', 'exposure']]).map(function (t) { return sortTh('risk', t[1], t[0]); }).join('') + '</tr></thead><tbody>' +
-      sortRows('risk', rows, function (r, k) { return k === 'rating' ? RATING_ORDER.indexOf(r.rating) : k === 'project' ? (r.p && r.p.number) : k === 'exposure' ? (r.exposure || 0) : r[k]; }).map(function (r) { return '<tr>' + (withProject ? '<td class="' + TD + '"><a href="#" data-act="open:' + r.p.number + ':risks" class="font-semibold text-[#1a4fa0]">' + r.p.number + '</a></td>' : '') + '<td class="' + TD + ' font-mono text-[11px] text-[#6b7280]">' + r.id + '</td><td class="' + TD + '">' + r.type + '</td><td class="' + TD + ' max-w-[380px]">' + esc(r.description) + '</td><td class="' + TD + '">' + r.category + '</td><td class="' + TD + '">' + ratingBadge(r.rating) + '</td><td class="' + TD + '">' + r.status + '</td><td class="' + TD + ' whitespace-nowrap">' + (r.target ? fmtDate(r.target) : '-') + attChip(riskAtt(r, r.p || proj)) + '</td><td class="' + TD + '">' + (r.owner ? person(r.owner) : '-') + '</td><td class="' + TD + ' whitespace-nowrap">' + (r.exposure ? fmtMoney(r.exposure) + ' <span class="text-[10px] text-[#6b7280]">× ' + (r.type === 'Issue' ? '100' : Math.round(PROB[r.likelihood] * 100)) + '%</span>' : '-') + '</td></tr>'; }).join('') + '</tbody></table>';
+    return '<table class="w-full border-collapse text-[12.5px]"><thead><tr>' + (withProject ? [['Project', 'project']] : []).concat([['No.', 'no'], ['Type', 'type'], ['Title', 'title'], ['Category', 'category'], ['Rating', 'rating'], ['Status', 'status'], ['Target', 'target'], ['Owner', 'owner'], ['Est. cost', 'exposure']]).map(function (t) { return sortTh('risk', t[1], t[0]); }).join('') + '</tr></thead><tbody>' +
+      sortRows('risk', rows, function (r, k) { return k === 'rating' ? RATING_ORDER.indexOf(r.rating) : k === 'project' ? (r.p && r.p.number) : k === 'exposure' ? (r.exposure || 0) : r[k]; }).map(function (r) { return '<tr>' + (withProject ? '<td class="' + TD + '"><a href="#" data-act="open:' + r.p.number + ':risks" class="font-semibold text-[#1a4fa0]">' + r.p.number + '</a></td>' : '') + '<td class="' + TD + ' font-semibold text-[#4b5563]">' + (r.no || '') + '</td><td class="' + TD + '">' + r.type + '</td><td class="' + TD + ' max-w-[380px]" title="' + esc(r.description) + '">' + esc(r.title || r.description) + (r.sponsorAttention && isOpenRisk(r) ? ' <span title="Flagged for the sponsor" class="text-[#1a4fa0]">⚑</span>' : '') + '</td><td class="' + TD + '">' + r.category + '</td><td class="' + TD + '">' + ratingBadge(r.rating) + '</td><td class="' + TD + '">' + r.status + '</td><td class="' + TD + ' whitespace-nowrap">' + (r.target ? fmtDate(r.target) : '-') + attChip(riskAtt(r, r.p || proj)) + '</td><td class="' + TD + '">' + (r.owner ? person(r.owner) : '-') + '</td><td class="' + TD + ' whitespace-nowrap">' + (r.exposure ? fmtMoney(r.exposure) + ' <span class="text-[10px] text-[#6b7280]">× ' + (r.type === 'Issue' ? '100' : Math.round(PROB[r.likelihood] * 100)) + '%</span>' : '-') + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function tabRisks(p) {
     var risks = openRisks(p);
@@ -854,6 +865,7 @@
 
   // ---------- modal + popover ----------
   function renderModal() {
+    if (S.modal === 'newproj') return renderNewProject();
     if (S.modal === 'about') {
       return '<div class="absolute inset-0 z-40 bg-[#1f2430]/40 flex items-start justify-center p-6 overflow-auto" data-act="overlay">' +
         '<div class="' + CARD + ' w-full max-w-[560px] shadow-2xl" data-stop>' +
@@ -869,7 +881,8 @@
             '<div class="p-3 bg-[#e8f0fc] dark:bg-blue-900/30 rounded-lg border border-[#b9cbe9] dark:border-blue-800 text-[#1a4fa0] dark:text-blue-300 font-medium">' +
               'PPM Compass 360 is an enterprise Project Portfolio Management solution engineered natively for Microsoft 365 SharePoint Online. 100% in-tenant governance, zero external databases, flat per-site licensing.' +
             '</div>' +
-            '<div class="text-[12px]"><b>Version 1.9</b> <span class="text-[#6b7280]">(package 1.9.0.2 · November 2026)</span></div>' +
+            '<div class="text-[12px]"><b>Version 1.9.1</b> <span class="text-[#6b7280]">(package 1.9.1.0 · released 30.11.2026)</span></div>' +
+            '<div class="p-2.5 rounded-md bg-[#fff8e6] border border-[#f3dcb3] text-[#7a4a06] text-[11.5px]"><b>This is a UI mockup.</b> It imitates the app\'s screens with sample data in your browser. It is not SharePoint and saves nothing; changes you make here stay in this browser tab until you reload.</div>' +
             '<div class="space-y-2 text-[#4b5563] dark:text-slate-300">' +
               '<p>• <b>Pure Client-Side Architecture:</b> Runs directly inside your browser against standard SharePoint lists.</p>' +
               '<p>• <b>Zero Data Egress:</b> Your project schedules, risks, and financial records never leave your Microsoft 365 tenant boundary.</p>' +
@@ -895,6 +908,147 @@
   function popContent(p) {
     var sc = scoresFor(p);
     return '<div class="font-bold text-[12.5px] mb-1">' + p.number + ' - ' + esc(p.name) + '</div><div class="flex justify-center text-[#1f2430] dark:text-slate-100">' + radar(sc, 220) + '</div><div class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 text-[11.5px] mt-1">' + AXES.map(function (a, i) { var b = bandLabel(sc[i], i); return '<span>' + a + '</span><span class="' + BAND_CLS[b.cls] + '">' + (sc[i] == null || i === OUTPUT_AXIS ? b.text : Math.round(sc[i]) + ' ' + b.text) + '</span>'; }).join('') + '</div>';
+  }
+
+  // ---------- v1.9.1: risk numbers and titles, project focus, sponsor "seen", My allocations, New Project (mockup edits) ----------
+  var FOCI = ['Time › Cost › Quality', 'Quality › Time › Cost', 'Cost › Time › Quality', 'Time › Quality › Cost', 'Quality › Cost › Time', 'Cost › Quality › Time'];
+  function shortTitle(d) { d = String(d || ''); var c = d.split(/[,;:(]| - | – /)[0].trim(); if (c.length > 52) { c = c.slice(0, 52); c = c.slice(0, c.lastIndexOf(' ')).replace(/\s+(to|and|or|of|for|the|a|an|by|with|in|on|at|from|may|could|have|has|is|are)$/i, '').replace(/\s+(to|and|or|of|for|the|a|an|by|with|in|on|at|from)$/i, '') + '…'; } return c; }
+  function prep191() {
+    if (DATA._v191) return; DATA._v191 = true;
+    DATA.projects.forEach(function (p, i) {
+      if (!p.focus && p.status !== 'Not Started') p.focus = FOCI[i % FOCI.length];
+      p.risks.slice().sort(function (a, b) { return (a.raised || '') < (b.raised || '') ? -1 : (a.raised || '') > (b.raised || '') ? 1 : 0; }).forEach(function (r, j) { r.no = j + 1; if (!r.title) r.title = shortTitle(r.description); });
+      var fl = p.risks.filter(function (r) { return r.sponsorAttention && isOpenRisk(r); });
+      var rep = p.statusHistory.filter(function (h) { return h.submitted; })[0];
+      if (rep && fl.length && !rep.sponsorNote) rep.sponsorNote = 'Please decide on the proposed mitigation before the next steering meeting.\n' + fl.map(function (r) { return r.type + ' #' + r.no + ' (' + r.rating + '): ' + r.title; }).join('\n');
+    });
+  }
+  function seenCtl(seen, act, canSee) {
+    if (seen) return '<span class="text-[11px] text-[#15803d] whitespace-nowrap">✓ Seen by ' + esc(seen.by) + ' on ' + fmtDate(seen.on) + '</span>';
+    return canSee ? '<button type="button" data-act="' + act + '" class="text-[11.5px] font-semibold text-[#1a4fa0] hover:underline whitespace-nowrap">Mark as seen</button>' : '<span class="text-[11px] text-[#6b7280] whitespace-nowrap">Not seen yet</span>';
+  }
+  function sponsorCard(p) {
+    var me = DATA.currentUser.name, canSee = p.sponsor === me;
+    var rep = p.statusHistory.filter(function (h) { return h.submitted; })[0];
+    var fl = openRisks(p).filter(function (r) { return r.sponsorAttention; }).sort(function (a, b) { return (a.type === b.type ? 0 : a.type === 'Issue' ? -1 : 1) || RATING_ORDER.indexOf(a.rating) - RATING_ORDER.indexOf(b.rating); });
+    var o = '';
+    if (rep && rep.sponsorNote) o += '<div class="pb-2.5 mb-1"><div class="flex items-start justify-between gap-2"><b class="text-[12.5px]">Note for the sponsor in the ' + fullMonth(rep.month) + ' report</b>' + seenCtl(rep.seen, 'seen:' + p.number + ':note', canSee) + '</div><div class="text-[12px] mt-1 whitespace-pre-line">' + esc(rep.sponsorNote) + '</div></div>';
+    if (!fl.length) return o + '<div class="text-[#6b7280] text-[12px]">Nothing flagged for the sponsor.</div>';
+    o += fl.map(function (r) { return '<div class="py-2 border-t border-[#eef1f5] dark:border-slate-700"><div class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="inline-block rounded px-1.5 py-[1px] text-[10px] font-bold ' + (RATING_CLS[r.rating] || '') + '">' + r.type + ' · ' + r.rating + '</span><span class="text-[11px] text-[#4b5563] dark:text-slate-300">Owner: ' + esc(r.owner || '-') + (r.exposure ? ' · Est. cost ' + fmtMoney(r.exposure) : '') + '</span><span class="ml-auto">' + seenCtl(r.seen, 'seen:' + p.number + ':' + r.id, canSee) + '</span></div><div class="text-[12.5px] mt-0.5" title="' + esc(r.description) + '">#' + r.no + ' ' + esc(r.title) + '</div></div>'; }).join('');
+    if (!canSee) o += '<div class="text-[10.5px] text-[#6b7280] mt-1">The sponsor (' + esc(p.sponsor) + ') marks these as seen.</div>';
+    return o;
+  }
+  function markSeen(num, what) {
+    var p = byNum(num); if (!p) return;
+    var mark = { by: DATA.currentUser.name, on: DATA.today };
+    if (what === 'note') { var rep = p.statusHistory.filter(function (h) { return h.submitted; })[0]; if (rep) rep.seen = mark; }
+    else p.risks.forEach(function (r) { if (r.id === what) r.seen = mark; });
+    toast('Marked as seen. The project leader now sees who saw it and when.');
+  }
+  function myTabs() {
+    var t = S.myTab || 'projects';
+    return '<div role="tablist" aria-label="My Projects" class="flex items-center border-b border-[#dfe4ec] dark:border-slate-700 mb-3">' + [['projects', 'My projects'], ['alloc', 'My allocations']].map(function (x) { var on = t === x[0]; return '<button type="button" role="tab" aria-selected="' + on + '" data-act="mytab:' + x[0] + '" class="px-3 py-2 text-[12.5px] border-b-2 ' + (on ? 'border-[#1a4fa0] text-[#1a4fa0] font-semibold dark:text-blue-300' : 'border-transparent text-[#4b5563] dark:text-slate-300 hover:text-[#1a4fa0]') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  }
+  var FUNCS = ['PMO', 'IT', 'Business', 'Quality', 'Change'];
+  function myCap(me) { S.myCap = S.myCap || {}; return S.myCap[me] != null ? S.myCap[me] : (CAP[me] || 100); }
+  function myRows(me) {
+    var o = [];
+    projects().filter(function (p) { return !archived(p); }).forEach(function (p) { p.team.forEach(function (t, ti) { if (t.person === me) o.push({ p: p, t: t, ti: ti }); }); });
+    return o.sort(function (a, b) { return a.p.number < b.p.number ? -1 : 1; });
+  }
+  function myTotals(me) {
+    var rows = myRows(me), tot = WIN.map(function () { return 0; });
+    rows.forEach(function (r) { allocRow(r.p, r.t).forEach(function (v, j) { tot[j] += v || 0; }); });
+    return tot;
+  }
+  function myOverAllocation(me) {
+    var tot = myTotals(me), cap = myCap(me), c = WIN.indexOf(CUR);
+    for (var j = c; j < c + 3 && j < WIN.length; j++) if (tot[j] > cap) return { k: 'overAllocated', n: 1, p: null, month: WIN[j], pct: tot[j], avail: cap };
+    return null;
+  }
+  function renderMyAlloc() {
+    var me = DATA.currentUser.name, rows = myRows(me), cap = myCap(me), c = WIN.indexOf(CUR);
+    var s0 = Math.max(0, Math.min(WIN.length - 6, c + (S.allocOff || 0))), idx = [0, 1, 2, 3, 4, 5].map(function (k) { return s0 + k; });
+    S.myFunc = S.myFunc || {}; var fn = S.myFunc[me] || (rows[0] ? fnOf(rows[0].t.role) : 'PMO');
+    var sel = function (attr, val, opts, label) { return '<select data-alloc="' + attr + '" aria-label="' + esc(label) + '" class="rounded border border-[#d5dbe4] dark:border-slate-600 bg-white dark:bg-slate-900 px-1 py-[1px] text-[12px]">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
+    var pctOpts = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map(function (v) { return [v, v ? v + '%' : '—']; });
+    var roles = Object.keys(FUNC), tot = myTotals(me);
+    var h = '<div class="' + CARD + ' p-4"><div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-[13px]">My allocations <span class="text-[#6b7280] text-[11px]" title="Your share of each month on every project you are on, against the time you have available for project work. Holidays and absence are not counted.">ⓘ</span></div><div class="flex items-center gap-1.5">' + btn('◀', 'allocnav:-3') + btn('Today', 'allocnav:today') + btn('▶', 'allocnav:3') + '</div></div>' +
+      '<div class="flex flex-wrap items-center gap-4 mt-2 text-[12px]"><label class="inline-flex items-center gap-1.5">Function: ' + sel('func', fn, FUNCS.map(function (f) { return [f, f]; }), 'Function') + '</label><label class="inline-flex items-center gap-1.5">Available for project work: ' + sel('cap', cap, [100, 90, 80, 70, 60, 50, 40].map(function (v) { return [v, v + '%']; }), 'Available for project work') + '</label></div>';
+    if (!rows.length) return h + '<div class="text-[#6b7280] text-[12px] mt-3">You are not on any project team. Switch the demo user (top right) to see someone with allocations.</div></div>';
+    h += '<div class="overflow-x-auto mt-3"><table class="w-full border-collapse text-[12.5px]"><thead><tr><th class="' + TH + '">Project</th><th class="' + TH + '">Role</th>' + idx.map(function (j) { return monHead(WIN[j], false); }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { var vals = allocRow(r.p, r.t), open = live(r.p); return '<tr><td class="' + TD + '"><a href="#" data-act="open:' + r.p.number + ':team" class="font-semibold text-[#1a4fa0] dark:text-blue-300 hover:underline">' + r.p.number + ' ' + esc(r.p.name) + '</a></td><td class="' + TD + '">' + (open ? sel('role|' + r.p.number + '|' + r.ti, r.t.role, roles.map(function (x) { return [x, x]; }), 'Role on ' + r.p.number) : esc(r.t.role)) + '</td>' +
+        idx.map(function (j) { var v = vals[j] || 0, ed = open && WIN[j] >= CUR; return '<td class="px-1 py-1 text-center' + (WIN[j] === CUR ? ' border-l-2 border-l-[#1a4fa0]' : '') + '" style="' + (v ? BAND[bandCls(v / 100, v)] : '') + '">' + (ed ? sel('fte|' + r.p.number + '|' + r.ti + '|' + WIN[j], v, pctOpts, r.p.number + ' ' + monthLabel(WIN[j])) : (v ? v + '%' : '—')) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '<tr><td class="' + TD + ' font-bold" colspan="2">Total (available ' + cap + '%)</td>' + idx.map(function (j) { var v = tot[j], over = v > cap; return '<td class="px-1 py-1.5 text-center font-bold" style="' + (v ? BAND[bandCls(v / cap, v)] : '') + '">' + (v ? v + '%' + (over ? ' <span title="More than your available time is planned this month.">⚠</span>' : '') : '—') + '</td>'; }).join('') + '</tr></tbody></table></div>' +
+      legend('<40%').replace('Over 100%', 'Over your available time') +
+      '<div class="text-[11px] text-[#6b7280]">In the app, team members change their own values here when the PMO switches on <i>Own allocation</i>; final months stay locked. In this mockup you can try it: changes stay until you reload.</div></div>';
+    return h;
+  }
+  function onAlloc(el) {
+    var me = DATA.currentUser.name, a = el.getAttribute('data-alloc').split('|'), v = el.value;
+    if (a[0] === 'cap') { S.myCap = S.myCap || {}; S.myCap[me] = +v; }
+    else if (a[0] === 'func') { S.myFunc = S.myFunc || {}; S.myFunc[me] = v; }
+    else { var p = byNum(a[1]), t = p && p.team[+a[2]]; if (!t) return; if (a[0] === 'role') t.role = v; else { t.edit = t.edit || {}; t.edit[a[3]] = +v; } }
+    S._keepScroll = true; render();
+  }
+  function fieldErr(f) { var m = S.npErr && S.npErr[f]; return m ? '<div id="np-' + f + '-err" class="text-[11.5px] text-[#b91c1c] mt-0.5"><span aria-hidden="true">⚠ </span>' + m + '</div>' : ''; }
+  function fieldAttr(f) { return S.npErr && S.npErr[f] ? ' aria-invalid="true" aria-describedby="np-' + f + '-err" style="border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c"' : ''; }
+  function renderNewProject() {
+    var v = S.npVal || {}, inp = 'w-full rounded-md border border-[#d5dbe4] dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-[12.5px]';
+    var types = projects().map(function (p) { return p.type; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var f = function (id, label, ctl, req) { return '<div><label for="np-' + id + '" class="block text-[11.5px] font-semibold text-[#4b5563] dark:text-slate-300 mb-0.5">' + label + (req ? ' <span class="text-[#b91c1c]">*</span>' : '') + '</label>' + ctl + fieldErr(id) + '</div>'; };
+    var opt = function (list, val) { return list.map(function (x) { return '<option' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); };
+    var errs = S.npErr ? Object.keys(S.npErr) : [];
+    return '<div class="absolute inset-0 z-40 bg-[#1f2430]/40 flex justify-end" data-act="overlay"><div role="dialog" aria-modal="true" aria-label="New Project" class="' + CARD + ' w-full max-w-[520px] h-full overflow-auto rounded-none shadow-2xl" data-stop>' +
+      '<div class="flex items-center justify-between px-4 py-3 border-b border-[#e1e5eb] dark:border-slate-700"><b class="text-[14px]">New Project</b><button type="button" data-act="closemodal" aria-label="Close" class="text-[18px] leading-none text-[#6b7280]">×</button></div>' +
+      '<div class="p-4 space-y-3 text-[12.5px]"><div class="rounded-md bg-[#fff8e6] border border-[#f3dcb3] text-[#7a4a06] px-3 py-2 text-[11.5px]">Mockup: the project is created in this browser tab only and is gone after a reload.</div>' +
+      (errs.length ? '<div role="alert" tabindex="-1" data-errsum class="rounded-md bg-[#fbe9e9] border border-[#f0c8c8] text-[#b91c1c] px-3 py-2 text-[12px]">' + errs.map(function (k) { return '<div><a href="#np-' + k + '" data-act="npfocus:' + k + '" class="underline">' + S.npErr[k] + '</a></div>'; }).join('') + '</div>' : '') +
+      f('name', 'Project Name', '<input id="np-name" class="' + inp + '" value="' + esc(v.name || '') + '" placeholder="e.g. Customer Portal Relaunch"' + fieldAttr('name') + '>', true) +
+      '<div class="grid grid-cols-2 gap-3">' + f('type', 'Project Type', '<select id="np-type" class="' + inp + '">' + opt(types, v.type || types[0]) + '</select>', true) + f('portfolio', 'Portfolio', '<select id="np-portfolio" class="' + inp + '">' + opt(DATA.portfolios, v.portfolio || DATA.portfolios[0]) + '</select>', true) + '</div>' +
+      f('focus', 'Project focus <span class="font-normal text-[#6b7280]">(what must hold first)</span>', '<select id="np-focus" class="' + inp + '">' + opt(['Not set'].concat(FOCI), v.focus || 'Not set') + '</select>') +
+      '<div class="grid grid-cols-2 gap-3">' + f('lead', 'Project Leader', '<input id="np-lead" class="' + inp + '" value="' + esc(v.lead != null ? v.lead : DATA.currentUser.name) + '"' + fieldAttr('lead') + '>', true) + f('sponsor', 'Sponsor', '<input id="np-sponsor" class="' + inp + '" value="' + esc(v.sponsor || '') + '"' + fieldAttr('sponsor') + '>', true) + '</div>' +
+      '<div class="grid grid-cols-2 gap-3">' + f('start', 'Start Date', '<input id="np-start" type="date" class="' + inp + '" value="' + esc(v.start || DATA.today) + '"' + fieldAttr('start') + '>', true) + f('end', 'Target End Date', '<input id="np-end" type="date" class="' + inp + '" value="' + esc(v.end || '') + '"' + fieldAttr('end') + '>', true) + '</div>' +
+      f('goal', 'Goal', '<textarea id="np-goal" rows="2" class="' + inp + '">' + esc(v.goal || '') + '</textarea>') +
+      '</div><div class="flex justify-end gap-2 px-4 py-3 border-t border-[#e1e5eb] dark:border-slate-700">' + btn('Cancel', 'closemodal') + pbtn('Save Project', 'npsave') + '</div></div></div>';
+  }
+  function saveNewProject() {
+    var g = function (id) { var el = ROOT.querySelector('#np-' + id); return el ? el.value.trim() : ''; };
+    var v = { name: g('name'), type: g('type'), portfolio: g('portfolio'), focus: g('focus'), lead: g('lead'), sponsor: g('sponsor'), start: g('start'), end: g('end'), goal: g('goal') };
+    var e = {};
+    if (!v.name) e.name = 'Project Name is required.';
+    if (!v.lead) e.lead = 'Project Leader is required.';
+    if (!v.sponsor) e.sponsor = 'Sponsor is required.';
+    if (!v.start) e.start = 'Start Date is required.';
+    if (!v.end) e.end = 'Target End Date is required.'; else if (v.start && v.end < v.start) e.end = 'The Target End Date can\'t be before the Start Date.';
+    S.npVal = v;
+    if (Object.keys(e).length) { S.npErr = e; S._keepScroll = true; render(); var sum = ROOT.querySelector('[data-errsum]'); if (sum) sum.focus(); return; }
+    var tpl = projects().filter(function (p) { return p.type === v.type; })[0] || projects()[0];
+    var n = 1; while (byNum('NEW-' + (100 + n))) n++;
+    var num = 'NEW-' + (100 + n);
+    projects().push({ id: 9000 + n, number: num, name: v.name, type: v.type, portfolio: v.portfolio, status: 'Not Started', phase: tpl.phases[0], phases: tpl.phases.slice(), priority: 'Medium', lead: v.lead, sponsor: v.sponsor, sponsorTitle: '', deputy: '', start: v.start, end: v.end, erp: '-',
+      rag: { overall: 'N/A', timeline: 'N/A', budget: 'N/A', resources: 'N/A', scope: 'N/A' }, ragReason: '', goal: v.goal || 'Not described yet.', scope: 'Not described yet.', success: 'Not described yet.', achievements: 'No status report yet.', nextSteps: '-', outputPct: 0, engagement: null, riskExposure: 0,
+      financials: { opexBudget: 0, opexActual: 0, opexPlanYear: 0, opexActualYtd: 0, capexBudget: 0, capexActual: 0, capexPlanYear: 0, capexActualYtd: 0 }, lastFinanceUpdate: null,
+      focus: v.focus && v.focus !== 'Not set' ? v.focus : '', milestones: [{ id: 'G0', name: 'Kick-off', type: 'Gate', baseline: v.start, forecast: v.start, actual: null, status: 'Not Started', show: true }, { id: 'G4', name: 'Project closed', type: 'Gate', baseline: v.end, forecast: v.end, actual: null, status: 'Not Started', show: true }],
+      risks: [], changeRequests: [], decisions: [], statusHistory: [], team: [{ person: v.lead, role: 'Project Leader', fte: [0, 0, 0, 0, 0, 0] }] });
+    S.modal = null; S.npErr = null; S.npVal = null;
+    go('project', num, 'overview');
+    toast(num + ' created in this browser tab (mockup: gone after a reload).');
+  }
+  // An edited field loses its error at once (no re-render, so the focus stays in the field).
+  function npClear(t) {
+    if (!t || !t.id || t.id.indexOf('np-') !== 0) return false;
+    var f = t.id.slice(3);
+    if (S.npErr && S.npErr[f]) { delete S.npErr[f]; t.removeAttribute('aria-invalid'); t.removeAttribute('aria-describedby'); t.style.borderColor = ''; t.style.boxShadow = ''; var m = ROOT.querySelector('#np-' + f + '-err'); if (m) m.remove(); }
+    return true;
+  }
+  function toggleFullScreen() {
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); return; }
+    if (ROOT.requestFullscreen) ROOT.requestFullscreen().catch(function () { toast('Your browser did not allow full screen here.'); });
+  }
+  function onKey(e) {
+    if (!ROOT || !document.body.contains(ROOT)) return;
+    if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyF') { var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; e.preventDefault(); toggleFullScreen(); return; }
+    if (e.key === 'Escape' && S.modal) { S.modal = null; S.npErr = null; S._keepScroll = true; render(); }
   }
 
   // ---------- Strategy (v1.3.0+, optional module; mirrors PpmStrategy.tsx: Map · Coverage · Maintain, detail) ----------
@@ -1235,7 +1389,33 @@
       }).join('') + '</div>';
   }
 
+  var MONTH_DE_FULL = { January: 'Januar', February: 'Februar', March: 'März', April: 'April', May: 'Mai', June: 'Juni', July: 'Juli', August: 'August', September: 'September', October: 'Oktober', November: 'November', December: 'Dezember' };
   var I18N_DE = {
+"My projects": "Meine Projekte",
+"My allocations": "Meine Zuteilungen",
+"Open My allocations": "Meine Zuteilungen öffnen",
+"Open overview": "Übersicht öffnen",
+"Mark as seen": "Als gesehen markieren",
+"Not seen yet": "Noch nicht gesehen",
+"Nothing flagged for the sponsor.": "Nichts zur Kenntnis für den Sponsor.",
+"Function:": "Funktion:",
+"Available for project work:": "Verfügbar für Projektarbeit:",
+"Team health": "Teamgesundheit",
+"Over your available time": "Mehr als Ihre verfügbare Zeit",
+"Projects where you are Sponsor, Project Leader, Deputy or on the team.": "Projekte, in denen Sie Sponsor, Projektleitung, Stellvertretung oder im Team sind.",
+"Save Project": "Projekt speichern",
+"New Project": "Neues Projekt",
+"Project focus": "Projektfokus",
+"(what must hold first)": "(was zuerst halten muss)",
+"Not set": "Nicht festgelegt",
+"Project Name is required.": "Projektname ist erforderlich.",
+"Project Leader is required.": "Projektleitung ist erforderlich.",
+"Sponsor is required.": "Sponsor ist erforderlich.",
+"Start Date is required.": "Startdatum ist erforderlich.",
+"Target End Date is required.": "Ziel-Enddatum ist erforderlich.",
+"The Target End Date can't be before the Start Date.": "Das Ziel-Enddatum darf nicht vor dem Startdatum liegen.",
+"Mockup: the project is created in this browser tab only and is gone after a reload.": "Mockup: Das Projekt entsteht nur in diesem Browser-Tab und ist nach dem Neuladen weg.",
+"No.": "Nr.",
 "Needs you": "Für Sie",
 "status report overdue": "Statusbericht überfällig",
 "Start report": "Bericht starten",
@@ -1524,7 +1704,7 @@
 "Success:": "Erfolg:",
 "Supports": "Unterstützt",
 "Target": "Zielwert",
-"Team engagement": "Team-Engagement",
+"Team engagement": "Teamgesundheit",
 "Timeline": "Zeitachse",
 "Title": "Titel",
 "Today": "Heute",
@@ -1655,6 +1835,13 @@
   function de(s) { return I18N_DE[s] || null; }
   function deOr(s) { return I18N_DE[s] || s; }
   var DE_RULES = [
+    [/^(\d+) issues? flagged for your attention as sponsor$/, function (m) { return m[1] + (m[1] === '1' ? ' Issue' : ' Issues') + ' zur Kenntnis für Sie als Sponsor'; }],
+    [/^note for you as sponsor in the (\w+) (\d{4}) report$/, function (m) { return 'Hinweis für Sie als Sponsor im Bericht ' + (MONTH_DE_FULL[m[1]] || m[1]) + ' ' + m[2]; }],
+    [/^Note for the sponsor in the (\w+) (\d{4}) report$/, function (m) { return 'Hinweis für den Sponsor im Bericht ' + (MONTH_DE_FULL[m[1]] || m[1]) + ' ' + m[2]; }],
+    [/^You are planned at (\d+)% in (\w+) (\d{4}), more than your available (\d+)%$/, function (m) { return 'Sie sind im ' + (MONTH_DE_FULL[m[2]] || m[2]) + ' ' + m[3] + ' zu ' + m[1] + '% eingeplant, mehr als Ihre verfügbaren ' + m[4] + '%'; }],
+    [/^✓ Seen by (.+) on ([\d.]+)$/, function (m) { return '✓ Gesehen von ' + m[1] + ' am ' + m[2]; }],
+    [/^Total \(available (\d+)%\)$/, function (m) { return 'Total (verfügbar ' + m[1] + '%)'; }],
+    [/^Focus: (.+)$/, function (m) { return 'Fokus: ' + m[1].replace('Time', 'Zeit').replace('Cost', 'Kosten').replace('Quality', 'Qualität').replace('Time', 'Zeit').replace('Cost', 'Kosten').replace('Quality', 'Qualität'); }],
     [/^(\d+) change requests? waits? for your decision$/, function (m) { return m[1] + (m[1] === '1' ? ' Änderungsantrag wartet' : ' Änderungsanträge warten') + ' auf Ihren Entscheid'; }],
     [/^(\d+) of your risks or issues (?:is past its|are past their) target date$/, function (m) { return m[1] + ' Ihrer Risiken/Issues ' + (m[1] === '1' ? 'hat' : 'haben') + ' das Zieldatum überschritten'; }],
     [/^(\d+) milestones? overdue or past due$/, function (m) { return m[1] + (m[1] === '1' ? ' Meilenstein' : ' Meilensteine') + ' überfällig'; }],
@@ -1859,6 +2046,13 @@
     if (k === 'stoggle') { var sid = +p[1], si = S.stCollapsed.indexOf(sid); if (si === -1) S.stCollapsed.push(sid); else S.stCollapsed.splice(si, 1); S._keepScroll = true; return render(); }
     if (k === 'sexpand') { S.stCollapsed = []; S._keepScroll = true; return render(); }
     if (k === 'scollapse') { S.stCollapsed = DATA.strategy.nodes.filter(function (n) { return n.nodeType !== 'Initiative'; }).map(function (n) { return n.id; }); S._keepScroll = true; return render(); }
+    if (k === 'mytab') { S.myTab = p[1]; S.page = 'myProjects'; S._keepScroll = false; return render(); }
+    if (k === 'seen') { markSeen(p[1], p[2]); S._keepScroll = true; return render(); }
+    if (k === 'allocnav') { S.allocOff = p[1] === 'today' ? 0 : Math.max(-5, Math.min(6, (S.allocOff || 0) + (+p[1]))); S._keepScroll = true; return render(); }
+    if (k === 'newproj') { S.modal = 'newproj'; S.npErr = null; S._keepScroll = true; return render(); }
+    if (k === 'npsave') { return saveNewProject(); }
+    if (k === 'npfocus') { var fe = ROOT.querySelector('#np-' + p[1]); if (fe) fe.focus(); return; }
+    if (k === 'fullscreen') { return toggleFullScreen(); }
     if (k === 'toast') { e.stopPropagation(); return toast(a.slice(6)); }
   }
   function onInput(e) {
@@ -1879,7 +2073,9 @@
   function mount(el, opts) {
     DATA = window.PPM_DEMO_DATA;
     if (!DATA) { el.innerHTML = '<div style="padding:16px;font:13px sans-serif;color:#b91c1c">PPM demo: window.PPM_DEMO_DATA not found. Load ppm-demo-data.js first.</div>'; return; }
-    ROOT = el; S = freshState();
+    ROOT = el; S = freshState(); prep191();
+    // v1.9.1 -- a few utility classes the precompiled site CSS doesn't have.
+    if (!document.getElementById('ppm-demo-191-css')) { var st = document.createElement('style'); st.id = 'ppm-demo-191-css'; st.textContent = '.ppm-demo .bg-\\[\\#fff8e6\\]{background-color:#fff8e6}.ppm-demo .border-\\[\\#c7d3e8\\]{border-color:#c7d3e8}.ppm-demo .pb-2\\.5{padding-bottom:.625rem}.ppm-demo .rounded-none{border-radius:0}.ppm-demo .text-\\[\\#7a4a06\\]{color:#7a4a06}.ppm-demo .underline{text-decoration:underline}.ppm-demo .whitespace-pre-line{white-space:pre-line}@media (min-width:768px){.ppm-demo .md\\:grid-cols-\\[1\\.15fr_1fr\\]{grid-template-columns:1.15fr 1fr}}'; document.head.appendChild(st); }
     OPTS = Object.assign({ chrome: el.getAttribute('data-chrome') || 'sharepoint', height: el.getAttribute('data-height') || 760 }, opts || {});
     S.page = OPTS.page || el.getAttribute('data-page') || 'allProjects';
     S.project = OPTS.project || el.getAttribute('data-project') || DATA.projects[0].number;
@@ -1891,8 +2087,9 @@
     if (OPTS.overviewTab) S.overviewTab = OPTS.overviewTab;
     if (!el._ppmBound) {
       el.addEventListener('click', onClick);
-      el.addEventListener('input', function (e) { if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') onInput(e); });
-      el.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') onInput(e); });
+      el.addEventListener('input', function (e) { if (npClear(e.target)) return; if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') onInput(e); });
+      el.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-alloc')) return onAlloc(e.target); if (e.target.tagName === 'SELECT') onInput(e); });
+      document.addEventListener('keydown', onKey);
       el.addEventListener('mouseover', onOver); el.addEventListener('focusin', onOver);
       el.addEventListener('mouseleave', function () { var pop = ROOT.querySelector('[data-pop]'); if (pop) pop.classList.add('hidden'); });
       el._ppmBound = true;
