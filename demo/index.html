@@ -95,7 +95,7 @@ window.PPM_DEMO_DATA = {
    },
    "ragReason": null,
    "goal": "Replace spreadsheet trackers with one live portfolio view in Microsoft 365, so steering meetings run on the app instead of slides.",
-   "scope": "In scope: process design, configuration, data migration, testing, training and hypercare. Out of scope: changes to upstream legacy systems.",
+   "scope": "One portfolio app for all IT projects, live in Microsoft 365.\n- **In scope:** process design, configuration, data migration, testing, training and hypercare\n- **Out of scope:** changes to upstream legacy systems\n- *Phase 2:* Operations and Finance portfolios",
    "success": "Go-live without critical defects; 90% of users trained; benefits tracked monthly in the portfolio review.",
    "achievements": "SharePoint lists provisioned and security reviewed with no open gaps; 11 of 14 IT projects migrated from spreadsheets; first two monthly status cycles completed on time.",
    "nextSteps": "Migrate the last three IT projects, train Project Leaders in the Operations portfolio, and prepare the go/no-go pack for company-wide rollout.",
@@ -4528,7 +4528,7 @@ window.PPM_DEMO_DATA = {
     "capexPlanYear": 60000,
     "capexActualYtd": 32400
    },
-   "lastFinanceUpdate": "2026-11-15",
+   "lastFinanceUpdate": "2026-09-14",
    "milestones": [
     {
      "id": "OPS-303-M01",
@@ -5537,7 +5537,7 @@ window.PPM_DEMO_DATA.strategy = {
  ]
 };
 </script><script>/*!
- * PPM Compass 360 -- interactive website demo.
+ * PPM Compass -- interactive website demo (app version 1.9.2).
  * Vanilla JS (ES6+ IIFE), no dependencies, no bundler. Styled with Tailwind utility classes
  * (incl. dark: variants). Reads mock data from window.PPM_DEMO_DATA (see ppm-demo-data.js).
  *
@@ -5684,7 +5684,7 @@ window.PPM_DEMO_DATA.strategy = {
 
   // ---------- data ----------
   var DATA, ROOT, OPTS;
-  function freshState() { return { archive: 'active', lang: 'en', stView: 'map', stNode: null, stType: 'all', stCollapsed: [], stStrategy: '', stPortfolio: '', stAssess: '', stMine: false, flowBy: 'budget', flowSec: false, flowCollapsed: [2], flowFocus: null, storyClosed: ['comments'], page: 'allProjects', project: null, tab: 'overview', portfolios: [], view: 'list', query: '', expanded: {}, zoom: 100,
+  function freshState() { return { flip: null, archive: 'active', lang: 'en', stView: 'map', stNode: null, stType: 'all', stCollapsed: [], stStrategy: '', stPortfolio: '', stAssess: '', stMine: false, flowBy: 'budget', flowSec: false, flowCollapsed: [2], flowFocus: null, storyClosed: ['comments'], page: 'allProjects', project: null, tab: 'overview', portfolios: [], view: 'list', query: '', expanded: {}, zoom: 100,
     reportsOpen: false, userMenuOpen: false, modal: null, overviewTab: 'overview', includeClosed: false, showClosedMyProjects: false, analyticsProject: '', searchQ: 'warehouse', riskCell: null, sort: {}, needsAll: false, showClosedPf: false, present: null }; }
   var S = freshState();
   function projects() { return DATA.projects; }
@@ -5874,14 +5874,14 @@ window.PPM_DEMO_DATA.strategy = {
     var run = list.filter(function (p) { return p.status === 'Running'; });
     var cnt = function (st) { return list.filter(function (p) { return p.status === st; }).length; };
     var rc = function (c) { return run.filter(function (p) { return p.rag.overall === c; }).length; };
-    var shown = list.filter(function (p) { return archiveMatch(p) && (archived(p) || p.status !== 'Closed') && (!q || (p.number + ' ' + p.name + ' ' + p.lead + ' ' + p.sponsor + ' ' + p.phase).toLowerCase().indexOf(q) !== -1); });
+    var shown = allShown();
     var h = renderPortfolioBar() +
       '<div class="flex flex-wrap items-center gap-2.5 mb-3"><div class="mr-2 text-center leading-none"><div class="text-[30px] font-extrabold">' + list.length + '</div><div class="text-[9px] font-semibold tracking-[.1em] text-[#6b7280] mt-0.5">TOTAL</div></div>' +
       '<span class="inline-flex items-center gap-2 rounded-full border border-[#b9cbe9] bg-[#e8f0fc] dark:bg-blue-900/30 dark:border-blue-800 px-3 py-1.5 text-[12.5px] font-semibold text-[#1a4fa0] dark:text-blue-300">' + run.length + ' Running ' + countDot(rc('Green'), '#16a34a') + countDot(rc('Yellow'), '#d97706') + countDot(rc('Red'), '#dc2626') + '</span>' +
-      ['Not Started', 'On Hold', 'Closed'].map(function (st) { return '<span class="rounded-full bg-[#e4e8ee] dark:bg-slate-700 px-3 py-1.5 text-[12.5px] font-semibold ' + (st === 'Closed' ? 'text-[#9aa3b2]' : 'text-[#4b5563] dark:text-slate-300') + '">' + cnt(st) + ' ' + st + '</span>'; }).join('') + '</div>' +
+      ['Not Started', 'On Hold', 'Closed'].map(function (st) { return '<span class="rounded-full bg-[#e4e8ee] dark:bg-slate-700 px-3 py-1.5 text-[12.5px] font-semibold ' + (st === 'Closed' ? 'ppm-closed' : 'text-[#4b5563] dark:text-slate-300') + '">' + cnt(st) + ' ' + st + '</span>'; }).join('') + '</div>' +
       '<div class="' + CARD + ' p-3 mb-3 flex flex-wrap items-center gap-2"><label class="relative flex-1 min-w-[220px] max-w-[380px]"><span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#9aa3b2] text-[12px]">🔍</span><input data-input="query" value="' + esc(S.query) + '" placeholder="Search project #, name, phase, sponsor, lead, or ERP #…" class="w-full rounded-md border border-[#d5dbe4] dark:border-slate-600 dark:bg-slate-900 pl-8 pr-2 py-1.5 text-[12.5px] outline-none focus:border-[#1a4fa0]"></label>' + archiveSelect() +
       btn('Filters ▾', 'toast:One Filters button: State, Health, Type and archived projects. Each active filter shows as a chip you can remove.', 'rounded-full') + btn('⭐ Presets ▾', 'toast:Saved filter presets per user.', 'rounded-full') + btn('Columns (2) ▾', 'toast:Choose columns - your choice is saved to your profile.', 'rounded-full') +
-      '<span class="ml-auto inline-flex rounded-md border border-[#d5dbe4] dark:border-slate-600 overflow-hidden text-[12px] font-semibold"><button data-act="view:list" class="px-3 py-1.5 ' + (S.view === 'list' ? 'bg-[#1a4fa0] text-white' : 'bg-white dark:bg-slate-800') + '">≡ List</button><button data-act="view:card" class="px-3 py-1.5 ' + (S.view === 'card' ? 'bg-[#1a4fa0] text-white' : 'bg-white dark:bg-slate-800 text-[#4b5563]') + '">▦ Card</button></span></div>';
+      '<span class="ml-auto">' + flipBtn(shown.map(function (p) { return p.number; })) + '</span><span class="inline-flex rounded-md border border-[#d5dbe4] dark:border-slate-600 overflow-hidden text-[12px] font-semibold"><button data-act="view:list" class="px-3 py-1.5 ' + (S.view === 'list' ? 'bg-[#1a4fa0] text-white' : 'bg-white dark:bg-slate-800') + '">≡ List</button><button data-act="view:card" class="px-3 py-1.5 ' + (S.view === 'card' ? 'bg-[#1a4fa0] text-white' : 'bg-white dark:bg-slate-800 text-[#4b5563]') + '">▦ Card</button></span></div>';
     if (S.view === 'card') {
       h += '<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">' + shown.map(function (p) {
         var ms = nextMs(p);
@@ -5919,15 +5919,16 @@ window.PPM_DEMO_DATA.strategy = {
     var eacP = fin.map(function (p) { var h = p.statusHistory.filter(function (x) { return x.eac; })[0]; return h ? { e: h.eac, b: totalBudget(p.financials) } : null; }).filter(Boolean);
     var EAC = eacP.reduce(function (s2, x) { return s2 + x.e; }, 0), EB = eacP.reduce(function (s2, x) { return s2 + x.b; }, 0), ePct = EB ? Math.round((EAC - EB) / EB * 100) : 0;
     var eacLine = eacP.length ? '<div class="text-[10.5px] text-[#6b7280]">Estimate at completion ' + fmtMoney(EAC) + ' vs ' + fmtMoney(EB) + ' approved (' + (ePct >= 0 ? '+' : '') + ePct + '%) · ' + eacP.length + ' of ' + fin.length + ' projects with an estimate</div>' : '';
-    var blockers = allRisks(list.filter(live)).filter(function (r) { return r.rating === 'Critical' || r.rating === 'High'; }).length;
+    var blk = allRisks(list.filter(live)).filter(function (r) { return r.status !== 'Accepted' && (r.sponsorAttention || (r.type === 'Issue' && (r.rating === 'Critical' || r.rating === 'High'))); }); // v1.9.2
+    var blockers = blk.length, blkIss = blk.filter(function (r) { return r.type === 'Issue' && (r.rating === 'Critical' || r.rating === 'High'); }).length, blkFlag = blk.filter(function (r) { return r.sponsorAttention; }).length, blkProj = blk.map(function (r) { return r.p.number; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).length;
     var due = list.filter(function (p) { return p.status === 'Running'; }), sub = due.filter(function (p) { return p.statusHistory[0] && p.statusHistory[0].submitted; }).length;
     var t30 = new Date(DATA.today); t30.setUTCDate(t30.getUTCDate() + 30); var up = ms.filter(function (m) { return m.forecast >= DATA.today && new Date(m.forecast) <= t30; }).length;
     var tile = function (title, body) { return '<div class="' + CARD + ' px-4 py-3"><div class="text-[10.5px] font-semibold uppercase tracking-[.08em] text-[#6b7280] mb-1.5">' + title + '</div>' + body + '</div>'; };
     return '<div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 mb-3">' +
       tile('RAG Health', '<div class="flex items-center gap-2"><span class="text-[20px] font-extrabold mr-1">' + run.length + '</span>' + countDot(rc('Green'), '#16a34a').replace('min-w-[22px] h-[22px]', 'min-w-[26px] h-[26px]') + countDot(rc('Yellow'), '#d97706').replace('min-w-[22px] h-[22px]', 'min-w-[26px] h-[26px]') + countDot(rc('Red'), '#dc2626').replace('min-w-[22px] h-[22px]', 'min-w-[26px] h-[26px]') + '</div>' + bar([[rc('Green'), '#16a34a'], [rc('Yellow'), '#d97706'], [rc('Red'), '#dc2626']])) +
       tile('Milestones on time', '<div class="text-[20px] font-extrabold ' + (otPct >= 80 ? 'text-[#16a34a]' : otPct >= 60 ? 'text-[#d97706]' : 'text-[#dc2626]') + '">' + otPct + '% on track</div><div class="text-[10.5px] text-[#6b7280]">' + ov + ' Overdue · ' + del + ' Delayed · ' + ar + ' At Risk · ' + ot + ' On Track' + (pd ? ' · ' + pd + ' past due' : '') + '</div>' + bar([[ov, '#b42318'], [del, '#c2410c'], [ar, '#d97706'], [ot, '#16a34a']])) +
-      tile('Financial Burn', '<div class="text-[20px] font-extrabold">' + burn + '%</div><div class="text-[10.5px] text-[#6b7280]">' + fin.length + ' of ' + list.filter(live).length + ' projects have Finance data · ' + fmtMoney(A) + ' of ' + fmtMoney(B) + '</div>' + eacLine + bar([[burn, '#16a34a'], [Math.max(0, 100 - burn), '#6b7280']])) +
-      tile('Active Blockers', '<div class="text-[20px] font-extrabold ' + (blockers ? 'text-[#dc2626]' : '') + '">' + blockers + '</div><div class="text-[10.5px] text-[#6b7280]">open High/Critical risks &amp; issues</div>') +
+      burnTile(list, fin, A, B, eacP, EAC, EB, ePct, tile) +
+      tile('Active Blockers', '<div class="text-[20px] font-extrabold ' + (blockers ? 'text-[#dc2626]' : '') + '">' + blockers + '</div><div class="text-[10.5px] text-[#6b7280]">' + (blockers ? blkIss + ' high/critical issues · ' + blkFlag + ' flagged for sponsor · in ' + blkProj + ' project' + (blkProj === 1 ? '' : 's') : 'No open high/critical issues and nothing flagged for sponsor') + '</div>') +
       '</div><div class="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 mb-3">' +
       tile('Reporting Compliance', '<div class="text-[16px] font-bold">' + sub + ' of ' + due.length + ' <span class="text-[12px] font-normal text-[#6b7280]">' + fullMonth(CUR).split(' ')[0] + ' reports submitted</span></div>') +
       tile('Upcoming Milestones (next 30 days)', '<div class="text-[16px] font-bold">' + up + '</div>') + tile('Schedule check', (function () {
@@ -5938,6 +5939,57 @@ window.PPM_DEMO_DATA.strategy = {
         }).join('');
       })()) + '</div>';
   }
+  // v1.9.2 -- Financial Burn leads with the year: this year's actual against the year's latest estimate (LE).
+  // Title: the Finance import months (closed projects count in the figures but don't widen the range).
+  // Red lines only when projects are above their year LE or the estimate at completion is above budget.
+  function burnTile(list, fin, A, B, eacP, EAC, EB, ePct, tile) {
+    var yr = DATA.today.slice(0, 4);
+    var yl = list.filter(function (p) { var f = p.financials; return p.status !== 'Not Started' && (f.opexPlanYear || 0) + (f.capexPlanYear || 0) > 0; });
+    var le = function (p) { return (p.financials.opexPlanYear || 0) + (p.financials.capexPlanYear || 0); }, ytd = function (p) { return (p.financials.opexActualYtd || 0) + (p.financials.capexActualYtd || 0); };
+    var LE = yl.reduce(function (s2, p) { return s2 + le(p); }, 0), YTD = yl.reduce(function (s2, p) { return s2 + ytd(p); }, 0), pct = LE ? Math.round(YTD / LE * 100) : 0;
+    var mon = yl.filter(function (p) { return p.status !== 'Closed' && p.lastFinanceUpdate; }).map(function (p) { return p.lastFinanceUpdate.slice(0, 7); }).sort();
+    var fm = function (ym) { return ym.slice(5, 7) + '.' + ym.slice(0, 4); }, range = '';
+    if (mon.length) { var a = mon[0], z = mon[mon.length - 1]; range = a === z ? fm(a) : a.slice(0, 4) === z.slice(0, 4) ? a.slice(5, 7) + '–' + fm(z) : fm(a) + '–' + fm(z); }
+    var over = yl.filter(function (p) { return ytd(p) > le(p); }).length;
+    var alerts = (over ? '<div class="text-[10.5px] font-semibold text-[#dc2626]">⚠ ' + over + ' project' + (over === 1 ? ' above its ' : 's above their ') + yr + ' LE</div>' : '') + (eacP.length && ePct > 0 ? '<div class="text-[10.5px] font-semibold text-[#dc2626]">⚠ Estimate at completion ' + ePct + '% over approved</div>' : '');
+    var tip = fin.length + ' of ' + list.filter(live).length + ' projects have Finance data.' + (eacP.length ? ' Estimate at completion ' + fmtMoney(EAC) + ' vs ' + fmtMoney(EB) + ' approved (' + (ePct >= 0 ? '+' : '') + ePct + '%), ' + eacP.length + ' of ' + fin.length + ' projects with an estimate.' : '');
+    return '<div title="' + esc(tip) + '">' + tile('Financial Burn' + (range ? ' <span class="normal-case tracking-normal">(' + range + ')</span>' : ''),
+      '<div class="text-[20px] font-extrabold">' + pct + '%</div><div class="text-[10.5px] text-[#4b5563] dark:text-slate-300 font-semibold">' + yr + ': ' + fmtMoney(YTD) + ' of ' + fmtMoney(LE) + ' LE</div>' +
+      (B ? '<div class="text-[10.5px] text-[#6b7280]">All years: ' + fmtMoney(A) + ' of ' + fmtMoney(B) + ' approved (' + Math.round(A / B * 100) + '%)</div>' : '') + alerts +
+      bar([[Math.min(pct, 100), pct > 100 ? '#dc2626' : '#16a34a'], [Math.max(0, 100 - pct), '#6b7280']])) + '</div>';
+  }
+  // v1.9.2 -- simple formatting in long texts: "- " bullets, **bold**, *italic*. A first line without
+  // a bullet stays next to its label.
+  function rich(t) {
+    var inl = function (x) { return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>'); };
+    var out = '', ul = false;
+    String(t == null ? '' : t).split(/\r?\n/).forEach(function (ln, i) {
+      var m = /^\s*[-•]\s+(.*)$/.exec(ln);
+      if (m) { if (!ul) { out += '<ul class="ppm-ul">'; ul = true; } out += '<li>' + inl(m[1]) + '</li>'; return; }
+      if (ul) { out += '</ul>'; ul = false; } else if (i > 0) out += '<br>';
+      out += inl(ln);
+    });
+    return out + (ul ? '</ul>' : '');
+  }
+  function anyYellowRed(r) { return ['timeline', 'budget', 'resources', 'scope'].some(function (k) { return r[k] === 'Yellow' || r[k] === 'Red'; }); }
+  // v1.9.2 -- Flip through: open the projects of the list one after the other, in the order shown.
+  function flipBtn(nums) { return nums.length ? '<button type="button" data-act="flipstart" data-nums="' + esc(nums.join('|')) + '" title="Open the projects of this list one after the other, in the order shown" class="inline-flex items-center gap-1 rounded-md border border-[#1a4fa0] bg-white dark:bg-slate-800 px-2.5 py-1 text-[12px] font-semibold text-[#1a4fa0] dark:text-blue-300 hover:bg-[#f5f8fd] whitespace-nowrap">▶ Flip through (' + nums.length + ')</button>' : ''; }
+  function flipBar() {
+    var F = S.flip, n = F.list.length;
+    return '<div role="navigation" aria-label="Flip through projects" class="ppm-flipbar mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-[#b9cbe9] bg-[#e8f0fc] dark:bg-blue-900/30 dark:border-blue-800 px-3 py-1.5 text-[12.5px]">' +
+      '<b class="text-[#1a4fa0] dark:text-blue-300">Flip through projects</b>' +
+      '<button type="button" data-act="flip:-1" ' + (F.i === 0 ? 'disabled ' : '') + 'class="px-2 py-0.5 rounded font-semibold text-[#1a4fa0] dark:text-blue-300 hover:bg-white/70' + (F.i === 0 ? ' opacity-40' : '') + '">‹ Previous</button>' +
+      '<span class="font-bold tabular-nums">' + (F.i + 1) + ' / ' + n + '</span>' +
+      '<button type="button" data-act="flip:1" ' + (F.i === n - 1 ? 'disabled ' : '') + 'class="px-2 py-0.5 rounded font-semibold text-[#1a4fa0] dark:text-blue-300 hover:bg-white/70' + (F.i === n - 1 ? ' opacity-40' : '') + '">Next ›</button>' +
+      '<span class="text-[11px] text-[#6b7280] dark:text-slate-400">or use the ← → keys, Esc to end</span>' +
+      '<button type="button" data-act="flipend" class="ml-auto rounded-md border border-[#d5dbe4] bg-white dark:bg-slate-800 dark:border-slate-600 px-2.5 py-0.5 text-[12px] font-semibold">End flip-through</button></div>';
+  }
+  function flipTo(i) { var F = S.flip; if (!F) return; F.i = Math.max(0, Math.min(F.list.length - 1, i)); S.project = F.list[F.i]; S.riskCell = null; S._keepScroll = false; render(); var sc = ROOT.querySelector('.ppm-scroll'); if (sc) sc.scrollTop = 0; }
+  function flipEnd() { var F = S.flip; S.flip = null; if (F) go(F.from); }
+  function allShown() {
+    var q = S.query.toLowerCase();
+    return projects().filter(inScope).filter(function (p) { return archiveMatch(p) && (archived(p) || p.status !== 'Closed') && (!q || (p.number + ' ' + p.name + ' ' + p.lead + ' ' + p.sponsor + ' ' + p.phase).toLowerCase().indexOf(q) !== -1); });
+  }
   function renderMyProjects() {
     var me = DATA.currentUser.name;
     var list = projects().filter(function (p) { return isMyProject(p, me) && inScope(p) && (S.showClosedMyProjects ? true : live(p)); });
@@ -5945,7 +5997,7 @@ window.PPM_DEMO_DATA.strategy = {
     var h = renderPortfolioBar() + pageTitle('My Projects', 'Projects where you are Sponsor, Project Leader, Deputy or on the team.') + myTabs();
     if (S.myTab === 'alloc') return h + renderMyAlloc();
     h += renderNeedsYou() + tiles(list);
-    h += '<div class="' + CARD + ' overflow-x-auto p-3"><div class="flex flex-wrap justify-between items-center gap-2 mb-2"><span class="text-[12px] text-[#6b7280] font-semibold">' + list.length + ' project' + (list.length === 1 ? '' : 's') + ' assigned to ' + esc(me) + '</span><label class="inline-flex items-center gap-1.5 text-[12px] text-[#6b7280] cursor-pointer"><input type="checkbox" data-act="toggle-closed-my" ' + (S.showClosedMyProjects ? 'checked' : '') + ' class="accent-[#1a4fa0]">Show closed projects (' + closedCount + ')</label></div><table class="w-full border-collapse text-[12.5px]"><thead><tr>' +
+    h += '<div class="' + CARD + ' overflow-x-auto p-3"><div class="flex flex-wrap justify-between items-center gap-2 mb-2"><span class="text-[12px] text-[#6b7280] font-semibold">' + list.length + ' project' + (list.length === 1 ? '' : 's') + ' assigned to ' + esc(me) + '</span><span class="inline-flex items-center gap-3"><label class="inline-flex items-center gap-1.5 text-[12px] text-[#6b7280] cursor-pointer"><input type="checkbox" data-act="toggle-closed-my" ' + (S.showClosedMyProjects ? 'checked' : '') + ' class="accent-[#1a4fa0]">Show closed projects (' + closedCount + ')</label>' + flipBtn(list.map(function (p) { return p.number; })) + '</span></div><table class="w-full border-collapse text-[12.5px]"><thead><tr>' +
       ['Status', 'Project #', 'Project Name', 'Portfolio', 'Phase', 'Sponsor', 'Lead', 'Deputy', 'Reporting'].map(function (t) { return '<th class="' + TH + '">' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
       (list.length ? list.map(function (p) {
         var last = p.statusHistory[0];
@@ -6128,8 +6180,8 @@ window.PPM_DEMO_DATA.strategy = {
     var last = p.statusHistory.filter(function (h) { return h.submitted; })[0];
     var sorted = p.milestones.slice().sort(function (a, b) { return a.baseline < b.baseline ? -1 : 1; });
     // v1.9 -- no "Back to Portfolio" row (the browser's Back button works); actions sit next to the tabs.
-    var h = '<div class="mt-2"></div>';
-    h += '<div class="' + CARD + ' px-4 py-3.5"><div class="flex flex-wrap justify-between gap-4"><div><div class="flex items-center gap-2"><span class="text-[10px] text-[#6b7280] border border-[#d5dbe4] rounded px-1">▾</span><div class="text-[17px] font-extrabold">' + p.number + ' - ' + esc(p.name) + archivedTag(p) + '</div>' + stateChip(p) + ' ' + healthBadge(p) + attChip(projAtt(p)) + '</div><div class="flex flex-wrap gap-1.5 mt-1.5">' + chip(p.type) + chip('Phase: ' + p.type + ' - ' + esc(p.phase)) + chip('ERP #: ' + esc(p.erp)) + chip('Last Status Update: ' + (last ? fmtDate(last.submitted) : '-')) + (p.focus ? chip('Focus: ' + esc(p.focus)) : '') + '</div></div>' +
+    var h = S.flip ? flipBar() : '<div class="mt-2"></div>';
+    h += '<div class="' + CARD + ' px-4 py-3.5"><div class="flex flex-wrap justify-between gap-4"><div><div class="flex items-center gap-2"><span class="text-[13px] leading-none text-[#4b5563] border border-[#d5dbe4] rounded px-1">▾</span><div class="text-[17px] font-extrabold">' + p.number + ' - ' + esc(p.name) + archivedTag(p) + '</div>' + stateChip(p) + ' ' + healthBadge(p) + attChip(projAtt(p)) + '</div><div class="flex flex-wrap gap-1.5 mt-1.5">' + chip(p.type) + chip('Phase: ' + p.type + ' - ' + esc(p.phase)) + chip('ERP #: ' + esc(p.erp)) + chip('Last Status Update: ' + (last ? fmtDate(last.submitted) : '-')) + (p.focus ? chip('Focus: ' + esc(p.focus)) : '') + '</div></div>' +
       '<div class="flex flex-wrap gap-2">' + ragBox('Schedule', p.rag.timeline) + ragBox('Budget', p.rag.budget) + ragBox('Resources', p.rag.resources) + ragBox('Scope/Qual.', p.rag.scope) + '</div></div>' +
       '<div class="grid gap-3 mt-3.5 pt-3.5 border-t border-[#eef1f5] dark:border-slate-700 grid-cols-2 md:grid-cols-[minmax(110px,1fr)_minmax(110px,1fr)_minmax(80px,.7fr)_minmax(230px,1.7fr)_auto]">' +
       meta('Project Leader', esc(p.lead) + (p.deputy ? '<div class="text-[10.5px] text-[#6b7280] font-normal">Deputy: ' + esc(p.deputy) + '</div>' : '')) + meta('Sponsor', esc(p.sponsor) + '<div class="text-[10.5px] text-[#6b7280] font-normal">' + esc(p.sponsorTitle) + '</div>') + meta('Priority', esc(p.priority)) +
@@ -6162,10 +6214,10 @@ window.PPM_DEMO_DATA.strategy = {
     var monthName = last ? monthLabel(last.month).replace(/(\w+) (\d+)/, function (_, m, y) { return { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' }[m] + ' ' + y; }) : '';
     var attn = openRisks(p).sort(function (a, b) { return RATING_ORDER.indexOf(a.rating) - RATING_ORDER.indexOf(b.rating); }).slice(0, 3);
     var up = p.milestones.filter(function (m) { return !m.actual; }).slice(0, 4);
-    var h = '<div class="' + EYEBROW + '">🖼️ Project &amp; Goals</div><div class="grid gap-3 md:grid-cols-[1fr_2fr]"><div class="' + CARD + ' p-2 h-[190px]">' + projectImage(p) + '</div><div class="' + CARD + ' p-4 text-[12.5px] space-y-2"><p><b>Goal:</b> ' + esc(p.goal) + '</p><p><b>Scope:</b> ' + esc(p.scope) + '</p><p><b>Success:</b> ' + esc(p.success) + '</p>' + strategyLine(p) + '</div></div>';
+    var h = '<div class="' + EYEBROW + '">🖼️ Project &amp; Goals</div><div class="grid gap-3 md:grid-cols-[1fr_2fr]"><div class="' + CARD + ' p-2 h-[190px]">' + projectImage(p) + '</div><div class="' + CARD + ' p-4 text-[12.5px] space-y-2"><div class="ppm-gss"><div><b>Goal:</b> ' + rich(p.goal) + '</div><div><b>Scope:</b> ' + rich(p.scope) + '</div><div><b>Success:</b> ' + rich(p.success) + '</div></div>' + strategyLine(p) + '</div></div>';
     if (p.status === 'Closed' && p.lessonsLearned) h += '<div class="' + CARD + ' p-4 mt-3 text-[12.5px]"><b>Lessons learned:</b> ' + esc(p.lessonsLearned) + '</div>';
-    h += '<div class="' + EYEBROW + '">🗓️ Latest Update · Next Steps</div><div class="grid gap-3 md:grid-cols-2"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Achievements - ' + monthName + '</div><div class="text-[12.5px]">' + esc(p.achievements) + '</div></div><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Plan for Next Period</div><div class="text-[12.5px]">' + esc(p.nextSteps) + '</div></div></div>';
-    if (p.ragReason) h += '<div class="mt-3 border-l-4 border-[#d97706] pl-3 py-1 text-[12.5px]">⚠️ <b>Status yellow/red:</b> ' + esc(p.ragReason) + '</div>';
+    h += '<div class="' + EYEBROW + '">🗓️ Latest Update · Next Steps</div><div class="grid gap-3 md:grid-cols-2"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Achievements - ' + monthName + '</div><div class="text-[12.5px]">' + rich(p.achievements) + '</div></div><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-1.5">Plan for Next Period</div><div class="text-[12.5px]">' + rich(p.nextSteps) + '</div></div></div>';
+    if (p.ragReason && anyYellowRed(p.rag)) h += '<div class="mt-3 border-l-4 border-[#d97706] pl-3 py-1 text-[12.5px]">⚠️ <b>Status yellow/red:</b> ' + rich(p.ragReason) + '</div>';
     h += '<div class="' + EYEBROW + '">⚠️ Risks &amp; Change Control</div><div class="grid gap-3 md:grid-cols-[1.15fr_1fr]"><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-2">Issues &amp; Risks for Sponsor’s Attention</div>' +
       sponsorCard(p) +
       '</div><div class="' + CARD + ' p-4"><div class="font-bold text-[13px] mb-2">Change History</div>' + p.changeRequests.map(function (c) { return '<div class="pb-2 mb-2 border-b border-dashed border-[#e1e5eb] dark:border-slate-700 last:border-0"><div class="flex items-center justify-between"><span><b>' + c.number + '</b> <span class="text-[11px] text-[#6b7280]">' + fmtDate(c.date) + '</span></span>' + (c.status === 'Approved' ? '<span class="rounded px-1.5 text-[10px] font-bold bg-[#e7f6ec] text-[#15803d]">🔒 Approved</span>' : '<span class="rounded px-1.5 text-[10px] font-bold bg-[#fdf3e3] text-[#b45309]">Submitted</span>') + '</div><div class="text-[12px] text-[#4b5563] dark:text-slate-300">' + esc(c.title) + '</div><div class="text-[11px] text-[#6b7280]">Category: ' + c.category + ' · ' + esc(c.impact) + '</div></div>'; }).join('') + '</div></div>';
@@ -6218,8 +6270,8 @@ window.PPM_DEMO_DATA.strategy = {
     }
     return h + sub.map(function (r, i) {
       var latest = i === 0;
-      var txt = function (l, v) { return v ? '<div class="mt-1.5"><b>' + l + '</b> ' + esc(v) + '</div>' : ''; };
-      var reason = (r.overall === 'Yellow' || r.overall === 'Red') && latest ? p.ragReason : '';
+      var txt = function (l, v) { return v ? '<div class="mt-1.5"><b>' + l + '</b> ' + rich(v) + '</div>' : ''; };
+      var reason = anyYellowRed(r) && latest ? p.ragReason : ''; // v1.9.2: no Reason box when all four ratings are green
       return '<div class="' + CARD + ' px-4 py-3 mb-3"><div class="flex flex-wrap justify-between gap-2"><div class="font-bold text-[13px]">' + monthLabel(r.month).replace(/^(\w+)/, function (m) { return { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' }[m]; }) + '</div>' +
         '<div class="text-[11px] text-[#6b7280]">Submitted by ' + esc(p.lead) + ' on ' + fmtDate(r.submitted) + ' · <a href="#" data-act="toast:Opens the submitted report; unlocking follows the report rules." class="text-[#1a4fa0] font-semibold">View / Unlock</a></div></div>' +
         '<div class="flex flex-wrap gap-2 mt-2 items-stretch">' + box('Schedule', r.timeline) + box('Budget', r.budget) + box('Resources', r.resources) + box('Scope/Qual.', r.scope) +
@@ -6278,7 +6330,7 @@ window.PPM_DEMO_DATA.strategy = {
     var sc = { Low: 1, Medium: 2, High: 3 }, b = { HIGH: 0, MEDIUM: 0, LOW: 0 };
     risks.forEach(function (r) { var v = sc[r.likelihood] * sc[r.impact]; b[v >= 6 ? 'HIGH' : v >= 3 ? 'MEDIUM' : 'LOW']++; });
     var st = { HIGH: 'bg-[#fbe9e9] border-[#f0c8c8] text-[#dc2626]', MEDIUM: 'bg-[#fdf3e3] border-[#f3dcb3] text-[#b45309]', LOW: 'bg-[#e7f6ec] border-[#bfe3cb] text-[#15803d]' };
-    return '<div class="grid grid-cols-3 gap-3 flex-1 min-w-[260px]">' + ['HIGH', 'MEDIUM', 'LOW'].map(function (k) { return '<div class="rounded-lg border flex flex-col items-center justify-center py-5 ' + st[k] + '"><div class="text-[26px] font-extrabold">' + b[k] + '</div><div class="text-[10px] font-bold tracking-[.1em]">' + k + '</div></div>'; }).join('') + '</div>';
+    return '<div class="flex-1 min-w-[260px]"><div class="text-[11px] font-semibold text-[#4b5563] dark:text-slate-300 mb-1.5">Open risks by matrix zone</div><div class="grid grid-cols-3 gap-3">' + ['HIGH', 'MEDIUM', 'LOW'].map(function (k) { return '<div class="rounded-lg border flex flex-col items-center justify-center py-5 ' + st[k] + '"><div class="text-[26px] font-extrabold">' + b[k] + '</div><div class="text-[10px] font-bold tracking-[.1em]">' + k + '</div></div>'; }).join('') + '</div></div>';
   }
   function riskTable(rows, withProject, proj) {
     return '<table class="w-full border-collapse text-[12.5px]"><thead><tr>' + (withProject ? [['Project', 'project']] : []).concat([['No.', 'no'], ['Type', 'type'], ['Title', 'title'], ['Category', 'category'], ['Rating', 'rating'], ['Status', 'status'], ['Target', 'target'], ['Owner', 'owner'], ['Est. cost', 'exposure']]).map(function (t) { return sortTh('risk', t[1], t[0]); }).join('') + '</tr></thead><tbody>' +
@@ -6419,7 +6471,7 @@ window.PPM_DEMO_DATA.strategy = {
             '<div class="p-3 bg-[#e8f0fc] dark:bg-blue-900/30 rounded-lg border border-[#b9cbe9] dark:border-blue-800 text-[#1a4fa0] dark:text-blue-300 font-medium">' +
               'PPM Compass 360 is an enterprise Project Portfolio Management solution engineered natively for Microsoft 365 SharePoint Online. 100% in-tenant governance, zero external databases, flat per-site licensing.' +
             '</div>' +
-            '<div class="text-[12px]"><b>Version 1.9.1</b> <span class="text-[#6b7280]">(package 1.9.1.0 · released 30.11.2026)</span></div>' +
+            '<div class="text-[12px]"><b>Version 1.9.2</b> <span class="text-[#6b7280]">(package 1.9.2.0 · released 06.12.2026)</span></div>' +
             '<div class="p-2.5 rounded-md bg-[#fff8e6] border border-[#f3dcb3] text-[#7a4a06] text-[11.5px]"><b>This is a UI mockup.</b> It imitates the app\'s screens with sample data in your browser. It is not SharePoint and saves nothing; changes you make here stay in this browser tab until you reload.</div>' +
             '<div class="space-y-2 text-[#4b5563] dark:text-slate-300">' +
               '<p>• <b>Pure Client-Side Architecture:</b> Runs directly inside your browser against standard SharePoint lists.</p>' +
@@ -6586,7 +6638,13 @@ window.PPM_DEMO_DATA.strategy = {
   function onKey(e) {
     if (!ROOT || !document.body.contains(ROOT)) return;
     if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyF') { var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return; e.preventDefault(); toggleFullScreen(); return; }
-    if (e.key === 'Escape' && S.modal) { S.modal = null; S.npErr = null; S._keepScroll = true; render(); }
+    if (e.key === 'Escape' && S.modal) { S.modal = null; S.npErr = null; S._keepScroll = true; render(); return; }
+    if (S.flip && S.page === 'project' && !S.modal && !S.present) {
+      var tg = e.target; if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); flipTo(S.flip.i + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); flipTo(S.flip.i - 1); }
+      else if (e.key === 'Escape' && !document.fullscreenElement) { e.preventDefault(); flipEnd(); }
+    }
   }
 
   // ---------- Strategy (v1.3.0+, optional module; mirrors PpmStrategy.tsx: Map · Coverage · Maintain, detail) ----------
@@ -7523,6 +7581,7 @@ window.PPM_DEMO_DATA.strategy = {
     if (page === 'myPortfolio' && !isPortfolioManager()) {
       page = 'myProjects';
     }
+    if (page !== 'project') S.flip = null;
     S.page = page; S.reportsOpen = false; S.userMenuOpen = false; S.modal = null;
     if (num) { S.project = num; S.tab = tab || 'overview'; S.riskCell = null; }
     if (page !== 'project') S.overviewTab = 'overview';
@@ -7544,7 +7603,10 @@ window.PPM_DEMO_DATA.strategy = {
     if (k === 'overlay' && e.target !== t) return;
     if (k === 'closemodal' || k === 'overlay') { S.modal = null; S._keepScroll = true; render(); return; }
     if (k === 'go') return go(p[1]);
-    if (k === 'open') return go('project', p[1], p[2]);
+    if (k === 'open') { S.flip = null; return go('project', p[1], p[2]); }
+    if (k === 'flipstart') { var fl = (t.getAttribute('data-nums') || '').split('|').filter(Boolean); if (!fl.length) return; S.flip = { list: fl, i: 0, from: S.page }; return go('project', fl[0], 'overview'); }
+    if (k === 'flip') { return flipTo(S.flip ? S.flip.i + (+p[1]) : 0); }
+    if (k === 'flipend') { return flipEnd(); }
     if (k === 'tab') { S.tab = p[1]; S.riskCell = null; S._keepScroll = true; return render(); }
     if (k === 'hview') { S.histView = p[1]; S._keepScroll = true; return render(); }
     if (k === 'hmgroup') { S.hmGroup = S.hmGroup === false; S._keepScroll = true; return render(); }
@@ -7613,7 +7675,7 @@ window.PPM_DEMO_DATA.strategy = {
     if (!DATA) { el.innerHTML = '<div style="padding:16px;font:13px sans-serif;color:#b91c1c">PPM demo: window.PPM_DEMO_DATA not found. Load ppm-demo-data.js first.</div>'; return; }
     ROOT = el; S = freshState(); prep191();
     // v1.9.1 -- a few utility classes the precompiled site CSS doesn't have.
-    if (!document.getElementById('ppm-demo-191-css')) { var st = document.createElement('style'); st.id = 'ppm-demo-191-css'; st.textContent = '.ppm-demo .bg-\\[\\#fff8e6\\]{background-color:#fff8e6}.ppm-demo .border-\\[\\#c7d3e8\\]{border-color:#c7d3e8}.ppm-demo .pb-2\\.5{padding-bottom:.625rem}.ppm-demo .rounded-none{border-radius:0}.ppm-demo .text-\\[\\#7a4a06\\]{color:#7a4a06}.ppm-demo .underline{text-decoration:underline}.ppm-demo .whitespace-pre-line{white-space:pre-line}@media (min-width:768px){.ppm-demo .md\\:grid-cols-\\[1\\.15fr_1fr\\]{grid-template-columns:1.15fr 1fr}}'; document.head.appendChild(st); }
+    if (!document.getElementById('ppm-demo-191-css')) { var st = document.createElement('style'); st.id = 'ppm-demo-191-css'; st.textContent = '.ppm-demo .bg-\\[\\#fff8e6\\]{background-color:#fff8e6}.ppm-demo .border-\\[\\#c7d3e8\\]{border-color:#c7d3e8}.ppm-demo .pb-2\\.5{padding-bottom:.625rem}.ppm-demo .rounded-none{border-radius:0}.ppm-demo .text-\\[\\#7a4a06\\]{color:#7a4a06}.ppm-demo .underline{text-decoration:underline}.ppm-demo .whitespace-pre-line{white-space:pre-line}.ppm-demo .ppm-ul{list-style:disc;padding-left:1.15rem;margin:2px 0}.ppm-demo .ppm-closed{background:#fff!important;border:1px solid #6b7280;color:#4b5563}.dark .ppm-demo .ppm-closed{background:#1e293b!important;border-color:#94a3b8;color:#cbd5e1}.ppm-demo .ppm-gss{display:grid;gap:10px}@media (min-width:1024px){.ppm-demo .ppm-gss{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}.ppm-demo .normal-case{text-transform:none}.ppm-demo .tracking-normal{letter-spacing:0}.ppm-demo .tabular-nums{font-variant-numeric:tabular-nums}.ppm-demo .opacity-40{opacity:.4}@media (min-width:768px){.ppm-demo .md\\:grid-cols-\\[1\\.15fr_1fr\\]{grid-template-columns:1.15fr 1fr}}'; document.head.appendChild(st); }
     OPTS = Object.assign({ chrome: el.getAttribute('data-chrome') || 'sharepoint', height: el.getAttribute('data-height') || 760 }, opts || {});
     S.page = OPTS.page || el.getAttribute('data-page') || 'allProjects';
     S.project = OPTS.project || el.getAttribute('data-project') || DATA.projects[0].number;
