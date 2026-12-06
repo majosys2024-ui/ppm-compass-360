@@ -1,125 +1,136 @@
-# Portfolio365 — Internal IT Security & Compliance FAQ
+# PPM Compass — Internal IT Security and Compliance FAQ
 
-**Document Classification:** Enterprise IT Security Clearance & Vendor Risk Assessment  
-**Product Reference (Internal):** Portfolio365  
-**Package Artifact:** `ppm-compass-360.sppkg` (`ppm-portfolio-management`)  
-**Version:** `1.0.1.12`  
-**Target Audience:** Chief Information Security Officers (CISOs), InfoSec Auditors, Enterprise Architects, SharePoint Online Administrators, Compliance & Privacy Officers  
-**Framework Alignment:** Aligned with Cloud Security Alliance (CSA) CAIQ, ISO/IEC 27001 Annex A, and Microsoft 365 Shared Responsibility Model  
-
----
-
-## Domain 1: System Architecture & Data Residency
-
-### Q1: Where does customer data reside when using Portfolio365?
-**Answer:** 100% of all customer data resides directly within the customer's own Microsoft 365 tenant, specifically inside standard SharePoint Online lists on the designated host site collection (e.g., `https://<company>.sharepoint.com/sites/ppm`). No data is ever stored on vendor infrastructure or third-party cloud environments.
-
-### Q2: Are there any backend servers, microservices, or cloud databases hosted by the vendor?
-**Answer:** No. Portfolio365 is a single-tier, purely client-side SharePoint Framework (SPFx) web part. There are no vendor-hosted application servers, backend databases, API gateways, or container services. When a user closes their browser tab, zero software processes continue to run.
-
-### Q3: Does the developer or vendor have access to customer data or the SharePoint environment?
-**Answer:** No. The vendor possesses zero access to the customer's Microsoft 365 environment, SharePoint site collection, or data. The application requires no vendor accounts, shared secrets, or external monitoring credentials.
-
-### Q4: What happens to customer data if the vendor dissolves or ceases development?
-**Answer:** The customer experiences zero operational disruption. Because the application runs entirely client-side and persistent data is stored in standard SharePoint Online lists, the software continues operating normally. Furthermore, customers retain full ownership of their data and can access or export it at any time via native SharePoint interfaces or standard Microsoft 365 tools (Power BI, Excel, PowerShell).
-
-### Q5: Does Portfolio365 introduce any multi-tenant data co-mingling risks?
-**Answer:** No. Portfolio365 is inherently single-tenant because it is deployed directly into the customer's dedicated Microsoft 365 tenant. It does not interface with any shared or multi-tenant database.
+**Document type:** questions for the IT security review and vendor risk assessment
+**Product:** PPM Compass (internal name Portfolio365)
+**Package:** `ppm-compass-360-v1.9.2.0.sppkg` (source project `ppm-portfolio-management`)
+**Version:** 1.9.2 (package 1.9.2.0, released 6 December 2026)
+**Audience:** CISOs, security auditors, enterprise architects, SharePoint administrators, compliance and privacy officers
+**How to use it:** the questions follow the topics of common questionnaires (for example CSA CAIQ, ISO/IEC 27001 Annex A) and the Microsoft 365 shared-responsibility model. This document is a vendor self-assessment, not a certification. The checks in the *SecOps Network and Package Audit Playbook* let your team verify the technical answers.
 
 ---
 
-## Domain 2: Network, Connectivity & Data Egress
+## Domain 1: Architecture and data location
 
-### Q6: What outbound network connections does Portfolio365 make?
-**Answer:** Zero. The application makes zero outbound network requests to the public internet. All network communication consists exclusively of browser-level HTTPS calls to the host SharePoint Online REST API (`/_api/web/...`) within the customer's authenticated domain (`*.sharepoint.com`).
+### Q1: Where is our data stored?
+In your own Microsoft 365 tenant: in SharePoint lists on the site where PPM Compass is installed (for example `https://<company>.sharepoint.com/sites/ppm`), so in your tenant's Microsoft 365 data location. Nothing is stored on vendor systems.
 
-### Q7: Does the application require any firewall or proxy rule exceptions?
-**Answer:** No. Portfolio365 requires no new firewall rules, proxy whitelisting, or open inbound/outbound ports. It operates strictly across the standard HTTPS (Port 443) channels already approved for Microsoft 365 traffic.
+### Q2: Are there vendor servers, databases or cloud services?
+No. PPM Compass is a SharePoint Framework (SPFx) web part: one `.sppkg` file (about 0.9 MB) uploaded to your App Catalog. It runs in the user's browser as the signed-in user. There is no server, database, service account, app registration, Power App, flow or premium connector. Nothing runs when nobody has the page open.
 
-### Q8: Are external Content Delivery Networks (CDNs) or third-party scripts loaded at runtime?
-**Answer:** No. As declared in `WebPart.xml`, all JavaScript, CSS, and localization assets are hosted internally in the customer's own SharePoint App Catalog (`HTTPS://SPCLIENTSIDEASSETLIBRARY/`). The application does not load scripts from unvetted public CDNs (such as unpkg, cdnjs, or Google Fonts).
+### Q3: Can the vendor access our data or our SharePoint?
+No. The vendor has no account, credentials, admin access or outbound channel. Support works with what you choose to send, for example the text from **Copy diagnostics** (see Q9).
 
-### Q9: Does Portfolio365 collect application telemetry, error reports, or usage analytics?
-**Answer:** No. Portfolio365 contains zero analytics trackers, telemetry beacons, crash reporters, or tracking cookies (e.g., no Google Analytics, Segment, Mixpanel, Sentry, or Application Insights). All diagnostic messages remain local to the user's browser developer console or in-app diagnostic panels.
+### Q4: What happens if the vendor stops?
+The app keeps running with its current licence and becomes read-only when the licence ends (see Q22). Your data stays in standard SharePoint lists, usable in SharePoint, Excel, Power BI or PowerShell with or without the app. Removing the app leaves all lists and data in place. Full source, a build guide and architecture documents exist; an escrow or source-access arrangement can be agreed.
 
-### Q10: Does the application establish WebSockets, WebRTC, or background polling channels?
-**Answer:** No. The web part operates strictly via stateless, on-demand REST calls initiated by user interaction. No persistent WebSockets, peer-to-peer WebRTC connections, or background daemon threads are utilized.
-
----
-
-## Domain 3: Authentication, Authorization & Access Governance
-
-### Q11: How are users authenticated, and how does the application handle credentials?
-**Answer:** Authentication is handled entirely by Microsoft Entra ID (Azure AD). Portfolio365 does not collect, store, transmit, or process user credentials, passwords, or tokens. The web part inherits the authenticated browser session via SharePoint Online SSO, fully enforcing corporate Multi-Factor Authentication (MFA) and Conditional Access policies.
-
-### Q12: Does the application require Azure AD App Registrations or elevated Graph API permissions?
-**Answer:** No. In `AppManifest.xml`, the `<WebApiPermissionRequests>` element is empty. Portfolio365 demands zero application registrations, zero client secrets, and zero delegated permissions to Microsoft Graph, Exchange Online, or Azure.
-
-### Q13: What is the "Zero Member Access" permission model?
-**Answer:** Under standard SharePoint administration, regular users in the "Members" group possess broad site edit rights, creating risks of accidental page, library, or configuration list deletion. Portfolio365 implements a Zero Member Access architecture:
-1. 100% of regular business users (Project Managers, Team Members, Executives) are placed in the read-only **Site Visitors** group.
-2. The built-in **Site Owner Tools** automate broken role inheritance on operational lists (`PPM_APP_*`), granting Visitors scoped Contribute rights to project items.
-3. System configuration lists (`PPM_CFG_*`) retain strict inherited read-only permissions for non-administrators, preventing unauthorized system changes.
-
-### Q14: Can a regular user bypass permissions using browser developer tools?
-**Answer:** No. All security boundaries are enforced server-side by SharePoint Online's native Access Control Lists (ACLs). Even if a user attempts to dispatch arbitrary REST requests via the browser console, SharePoint Online evaluates the user's permissions and rejects unauthorized writes with an HTTP 403 Forbidden response.
-
-### Q15: How does the "View as Visitor" role switcher work?
-**Answer:** The "View as" feature is an in-memory client-side preview tool designed for Site Owners to verify what restricted visitors see. It operates strictly within the browser's React state. If a Site Owner in "View as" mode attempts to perform a write, the UI safely no-ops and displays an informational reminder. It does not alter server permissions.
+### Q5: Is our data mixed with other customers' data?
+No. Each installation lives entirely in its own site in its own tenant. There is no shared database.
 
 ---
 
-## Domain 4: Data Protection, M365 Copilot & Governance
+## Domain 2: Network and data leaving the tenant
 
-### Q16: How is data encrypted in transit and at rest?
-**Answer:**
-- **In Transit:** All communications between the user's browser and SharePoint Online are encrypted using TLS 1.3/1.2 with enterprise-grade cipher suites managed by Microsoft 365.
-- **At Rest:** All project data stored in SharePoint Online lists is protected by Microsoft 365 native encryption, including BitLocker, per-file encryption (FIPS 140-2 validated), and customer-managed keys (Customer Key / BYOK) if enabled in the tenant.
+### Q6: What outside connections does the app make?
+The app's own code calls only the SharePoint site it runs on (`/_api/…`). It has no telemetry, analytics, licence server, AI service, web fonts or maps. Two things to know:
+- The modern SharePoint page itself loads Microsoft 365 resources (for example from `*.cdn.office.net`) whether or not PPM Compass is on it.
+- Some links open outside pages **only when a user clicks them**: release notes, terms and licence text on ppmcompass.com, and **Request licence** for Site Owners during the trial, which opens the user's own mail program with a pre-filled e-mail. Nothing is sent by the app.
 
-### Q17: How does Portfolio365 protect sensitive project data from Microsoft 365 Copilot and enterprise search crawling?
-**Answer:** Through the automated **`applySearchHidden`** utility in Site Owner Tools, the application sets the native SharePoint `NoCrawl = true` and `Hidden = true` attributes on all portfolio lists. This instructs Microsoft Search and Microsoft 365 Copilot's semantic indexers to exclude project narratives, risk descriptions, and budgets from organization-wide search queries and AI summaries.
+### Q7: Do we need firewall or proxy changes?
+No. Everything runs over the HTTPS connections to SharePoint Online that Microsoft 365 already needs.
 
-### Q18: How does the application prevent accidental data overwrite during concurrent editing?
-**Answer:** Portfolio365 implements strict Optimistic Concurrency Control. Before committing an edit to a Project, Milestone, Risk, Change Request, or Status Report, the web part checks the item's server-side `Modified` timestamp against the timestamp retrieved when the form was opened. If another user committed an edit in the interim, the update is blocked, and the user is presented with a non-destructive conflict notification with an option to reload.
+### Q8: Are scripts loaded from public CDNs?
+No vendor or public CDN. The web part manifest sets `internalModuleBaseUrls` to `HTTPS://SPCLIENTSIDEASSETLIBRARY/`: all scripts are served from your App Catalog's asset library (or through your tenant's Microsoft 365 public CDN, if you have switched it on). Since 1.9.0.2 the jsPDF code path that could load a viewer script from a public CDN is removed from the build.
 
-### Q19: How does the application safeguard tenant storage quotas from version history bloat?
-**Answer:** The automated workspace provisioning engine (`PpmProvisioningService`) configures a strict retention cap of **`MajorVersionLimit: 100`** on all operational lists (and **`300`** on `PPM_APP_Projects`). This ensures an extensive audit trail while preventing uncontrolled storage consumption.
+### Q9: Is there telemetry, error reporting or usage tracking?
+No trackers, beacons, crash reporters or tracking cookies. Error details stay in the browser. **Copy diagnostics** (Site Owner Tools) puts a technical summary (versions, settings, list health, per-screen timings) on the clipboard; it leaves the browser only if the user pastes it somewhere, for example into a support e-mail.
 
-### Q20: How does Portfolio365 handle the SharePoint 5,000 List View Threshold?
-**Answer:** Portfolio365 is immune to 5,000-item threshold failures through three architectural controls:
-1. All filtered and sorted columns (`ProjectId`, `Status`, `ReportingMonth`, etc.) are automatically indexed during provisioning.
-2. The query engine builds positive, index-seekable OData clauses (`buildPositiveStatusFilter`) using `eq` and `or` expressions, avoiding non-seekable negative operators (`ne`).
-3. Large record sets utilize monotonic `Id gt {lastId}` cursor pagination rather than offset paging.
+### Q10: WebSockets, WebRTC or background polling?
+None. The app makes ordinary REST calls when a user opens a screen or saves something. Nothing runs on a schedule.
 
 ---
 
-## Domain 5: Operational Lifecycle, Licensing & Disaster Recovery
+## Domain 3: Sign-in, permissions and access
 
-### Q21: How does licensing verification function without connecting to external servers?
-**Answer:** Portfolio365 utilizes an offline, asymmetric cryptographic licensing engine. A license token contains a signed payload (Tenant ID, Site ID, Tier, Expiration Date) digitally signed using the vendor's private key. The web part validates the digital signature client-side using a compiled ECDSA P-256 public key via the standard W3C Web Cryptography API (`crypto.subtle.verify`). The process is 100% offline and requires zero network calls.
+### Q11: How are users signed in? Does the app handle passwords or tokens?
+Sign-in is Microsoft Entra ID through SharePoint, so your MFA and Conditional Access policies apply. The app never sees passwords and stores no tokens; it uses the SharePoint session the user already has.
 
-### Q22: What happens if a license token expires? Is there a data lockout risk?
-**Answer:** No. Portfolio365 enforces an ethical **Zero Data Lockout Guarantee**:
-- If a license expires, write actions (creating, editing, deleting) are gated (`writeBlocked = true`).
-- **All read-only navigation, dashboards, analytics, and data export features (Excel `.xlsx`, PDF, PowerPoint `.pptx`) remain 100% unlocked and operational indefinitely.** Customers can always view, analyze, and export their data.
+### Q12: Does it need an app registration or Graph / Entra ID permissions?
+No. `AppManifest.xml` has no `<WebApiPermissionRequests>`, so there is nothing to approve on the API access page. The web part does not need custom script on the site.
 
-### Q23: How are file exports (Excel, PDF, PowerPoint) generated?
-**Answer:** All exports are compiled entirely inside the browser's JavaScript memory using trusted open-source libraries (`xlsx`, `jspdf`, `pptxgenjs`). Once compiled into a binary `Blob`, the browser downloads the file directly to the user's local disk via `URL.createObjectURL()`. No document data is ever sent to an external server or cloud conversion service.
+### Q13: Who can do what?
+SharePoint's standard groups decide, on a **dedicated communication site** (Setup refuses to start on a Microsoft 365 group team site):
+- **Owners:** Full Control. Run Setup, Security & Permissions, Settings and licence entry. Only Owners can delete items.
+- **Members:** "Contribute Without Delete" on the PPM lists, applied by a Site Owner with **Security & Permissions → Apply**. Optionally (since 1.4.1) Members get only Read on the site itself, so they can edit PPM data but not pages or other libraries.
+- **Visitors:** Read. The Finance list can be hidden from Visitors.
+- Two optional settings, both **off by default** (1.9.1): portfolio owners may import Finance figures (only for people the Site Owner has given edit rights on the Finance list; Apply never grants them), and *Own allocation* lets Apply give Visitors "Contribute Without Delete" on the allocation and capacity lists so team members can maintain their own allocation.
 
-### Q24: How does disaster recovery, backup, and restore work?
-**Answer:** Because all data is stored natively in SharePoint Online, Portfolio365 integrates seamlessly with existing enterprise backup procedures:
-- Accidental list deletions are restorable from the SharePoint Site Collection Recycle Bin or Second-Stage Recycle Bin.
-- Data is covered by enterprise Microsoft 365 backup solutions (e.g., Veeam, Commvault, Microsoft 365 Backup).
-- The in-app health check can automatically repair schema drift or missing columns via idempotent provisioning without affecting existing records.
+The older "Zero Member Access" model (everyone a Visitor with broken inheritance) was replaced in 1.1.0.
 
-### Q25: How is the application upgraded or rolled back?
-**Answer:**
-- **Upgrade:** An administrator uploads the new `.sppkg` file to the tenant SharePoint App Catalog. The web part automatically updates for all users on subsequent page loads. No per-site installation or end-user action is required.
-- **Rollback:** To roll back, an administrator simply uploads the previous `.sppkg` version to the App Catalog. The rollback takes effect immediately upon page refresh with zero impact on underlying SharePoint list data.
+### Q14: Can a user get around the rules with browser tools or REST?
+Around **SharePoint permissions**: no. SharePoint checks every request and refuses what the user's group doesn't allow (for example a Visitor writing, or a Member deleting).
+Around the **app's own rules**: yes, and we say so plainly. Rules such as "only the project's PL, deputy and sponsor may edit it", locked status reports or portfolio ownership are enforced by the app, not by SharePoint. A Member who edits through the list UI or REST can change any item on the PPM lists. Version history and the Purview audit log show who changed what. If that is not acceptable for some data, keep those people in Visitors.
 
-### Q26: How do the 3×3 Risk Matrix, the dedicated "My Portfolio" page, and the direct Share Link operate from an IT perspective?
-**Answer:**
-- **3×3 Risk Matrix:** Operates 100% in-browser via pure mathematical layout algorithms (`riskMatrixLayout.ts`). It uses the existing SharePoint Choice fields (`Likelihood` and `Impact`), requiring zero schema changes. At the project level, it computes directly from in-memory risk records without dispatching any additional HTTP calls. At the portfolio level, it leverages existing index-seekable OData queries compliant with the 5,000 List View Threshold.
-- **"My Portfolio" KPI Dashboard:** Reuses the existing Portfolio Ownership governance model (`PPM_CFG_Portfolios`). It requires no new permission structures or elevated roles. The 5 interactive KPI tiles and drill-down panels are computed entirely client-side using existing cached or portfolio-scoped queries.
-- **Project Detail Share Link:** Generates an in-browser deep-link URL (`?project=<Nr>&tab=<tab>`) and copies it to the user clipboard via the native W3C `navigator.clipboard` API. It does not contact external URL shorteners, tracking links, or redirection servers.
+### Q15: How does "View as" work?
+Site Owners can preview the app as a Visitor sees it. It is a preview inside the browser only; it changes no permissions, and the real rights of the Owner still apply to anything the Owner does.
 
+---
+
+## Domain 4: Data protection, search and Copilot
+
+### Q16: Is data encrypted?
+In transit: HTTPS (TLS) between browser and SharePoint Online, managed by Microsoft. At rest: Microsoft 365's standard encryption for SharePoint, including Customer Key if your tenant uses it. PPM Compass adds no storage of its own.
+
+### Q17: Can we keep PPM data out of enterprise search and Microsoft 365 Copilot?
+Yes, optionally. In **Security & Permissions** a Site Owner can hide each PPM list: the app sets SharePoint's `Hidden = true` and `NoCrawl = true` on the list. The rows are then excluded from the search index, which Copilot draws on, and the lists disappear from Site Contents. The app only turns these flags on, never off. It is not switched on automatically; decide per installation.
+
+### Q18: What happens when two people edit the same item?
+Since 1.9, saves use SharePoint's ETag (`If-Match`). If someone else saved the item after the form was opened, SharePoint refuses the write and the user sees a "changed since you opened it" message with **Reload**. Nothing is silently overwritten. One status report per project and month is enforced by a unique key in SharePoint (`StatusKey`).
+
+### Q19: Does version history fill up our storage?
+Setup sets a version limit of **100** on the PPM lists and **300** on the Projects list, enough for a long audit trail without unlimited growth. Your tenant's retention policies still apply on top.
+
+### Q20: What about the 5,000-item list view threshold?
+- Setup indexes every column the app filters or sorts by.
+- Queries use index-friendly positive filters (`eq` / `or`).
+- Large lists are paged by `Id` cursor, and history screens read indexed month windows.
+- SharePoint throttling is retried automatically.
+
+Measured so far on a test site with 17 projects; a load test with large data is prepared but not yet run (Copy diagnostics records per-screen timings for it).
+
+---
+
+## Domain 5: Licence, recovery and operations
+
+### Q21: How is the licence checked without a licence server?
+A licence key is a token signed by the vendor (ECDSA P-256), bound to a site or tenant. The browser checks the signature with the Web Crypto API (`crypto.subtle.verify`) and a public key built into the package. No network call is made. The key is stored in the site's `PPM_CFG_AppSettings` list. A browser-side check can't be made fully tamper-proof; it is obfuscated and checked twice, and the licence agreement covers the rest.
+
+### Q22: What happens when the trial or licence ends? Can we lose access to our data?
+No. The app becomes **read-only**: no creating or editing, but every screen, dashboard and export (Excel, PDF, PowerPoint) keeps working. No data is changed, hidden or locked away, and the lists stay fully usable in SharePoint.
+
+### Q23: How are exports made?
+In the browser, with SheetJS (Excel, 0.20.3), jsPDF (PDF, 4.2.1) and PptxGenJS (PowerPoint, 4.0.1). The file is built in memory and saved to the user's device; no conversion service is used. A Site Owner setting limits who may export (everyone who can open the data, Members and owners, or owners only).
+
+### Q24: Backup and restore?
+Standard Microsoft 365:
+- **Version history** on every PPM list (100 versions; 300 on Projects) to see or restore earlier values.
+- **Recycle bin:** deleted items and lists can be restored for 93 days (first- and second-stage).
+- **Microsoft Purview** audit log and retention policies, if your tenant uses them.
+- Optional **Microsoft 365 Backup** or a third-party backup, or scheduled exports.
+- **Health & Setup** in Site Owner Tools finds missing lists or columns and adds them without touching existing data.
+
+### Q25: How do we update or roll back?
+- **Update:** upload the new `.sppkg` over the old one in the App Catalog. Users get it on their next page load. Setup is needed only when a release says so (it then asks a Site Owner once); 1.9.2 needs no Setup. No stepping-stone versions have been needed so far; each release states it.
+- **Roll back:** upload the previous package. Lists and data are not touched. Keep the last two packages.
+
+### Q26: Anything to know about the newer features from an IT view?
+- **Risk matrix (3×3):** drawn in the browser from the existing likelihood and impact fields; no extra lists or permissions.
+- **My Portfolio:** uses the existing portfolio owners in `PPM_CFG_Portfolios`; no new roles.
+- **Share link and Flip through:** a share link is a normal page link (`?project=<Nr>&tab=<tab>`) copied to the clipboard; Flip through moves between projects already loaded. No shortener or outside service.
+- **Finance import (1.9.1, optional, off by default):** portfolio owners and the PPM team paste the figures Finance returned; the app then writes the Finance list, but only for people the Site Owner has given edit rights on it. This is the one case where the app writes that list.
+- **1.9.2 security change:** only the PPM team, Site Owners and people who may edit the project (and a portfolio owner allowed to reopen) can unlock a status report, and project editors only until its due date. Before, anyone could unlock a report before its due date. As with all app rules, this is not a SharePoint permission (see Q14).
+
+---
+
+## Contact
+
+Publisher: MonVogo Ventures Inc. (Ottawa, Canada). Security questions and support: support@ppmcompass.com.

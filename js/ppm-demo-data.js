@@ -95,7 +95,7 @@ window.PPM_DEMO_DATA = {
    },
    "ragReason": null,
    "goal": "Replace spreadsheet trackers with one live portfolio view in Microsoft 365, so steering meetings run on the app instead of slides.",
-   "scope": "In scope: process design, configuration, data migration, testing, training and hypercare. Out of scope: changes to upstream legacy systems.",
+   "scope": "One portfolio app for all IT projects, live in Microsoft 365.\n- **In scope:** process design, configuration, data migration, testing, training and hypercare\n- **Out of scope:** changes to upstream legacy systems\n- *Phase 2:* Operations and Finance portfolios",
    "success": "Go-live without critical defects; 90% of users trained; benefits tracked monthly in the portfolio review.",
    "achievements": "SharePoint lists provisioned and security reviewed with no open gaps; 11 of 14 IT projects migrated from spreadsheets; first two monthly status cycles completed on time.",
    "nextSteps": "Migrate the last three IT projects, train Project Leaders in the Operations portfolio, and prepare the go/no-go pack for company-wide rollout.",
@@ -4528,7 +4528,7 @@ window.PPM_DEMO_DATA = {
     "capexPlanYear": 60000,
     "capexActualYtd": 32400
    },
-   "lastFinanceUpdate": "2026-11-15",
+   "lastFinanceUpdate": "2026-09-14",
    "milestones": [
     {
      "id": "OPS-303-M01",

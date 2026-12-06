@@ -1,25 +1,25 @@
-# Portfolio365 — Architecture, Data Flow, and Enterprise Security Whitepaper
+# PPM Compass — Architecture, Data Flow, and Enterprise Security Whitepaper
 
 **Document Classification:** Internal Technical Evaluation & InfoSec Clearance  
-**Solution Package:** `ppm-compass-360.sppkg` (`ppm-portfolio-management`)  
-**Application Identity (Internal):** Portfolio365  
-**Version:** `1.0.1.12` (SPFx `1.23.2` | React `17.0.1` | Webpack `5.105.4` | TypeScript `5.8.0`)  
-**Date:** September 2026  
+**Solution Package:** `ppm-compass-360.sppkg` (solution ID `c18191ca-ceb4-47f6-8999-599bdd8bfde1`)  
+**Product:** PPM Compass (internal name: Portfolio365)  
+**Version:** `1.9.2` (package `1.9.2.0`, released 2026-12-06) — SPFx `1.23.2` | React `17.0.1` | Webpack `5.111.1` | TypeScript `5.8`  
+**Date:** December 2026  
 **Target Audience:** Enterprise Architects, Chief Information Security Officers (CISOs), SecOps Engineers, SharePoint Administrators, and IT Governance Teams  
 
 ---
 
 ## Executive Summary
 
-**Portfolio365** is a single-tier, modern SharePoint Framework (SPFx) client-side application designed to deliver full-lifecycle Project Portfolio Management (PPM) directly within an organization's existing Microsoft 365 tenant.
+**PPM Compass** is a single-tier SharePoint Framework (SPFx) client-side application that delivers Project Portfolio Management (PPM) inside an organization's existing Microsoft 365 tenant.
 
-From an enterprise security and risk perspective, Portfolio365 possesses a distinctive architectural profile:
-1. **Zero External Infrastructure:** Portfolio365 operates with **no external backend servers**, **no cloud databases**, **no external APIs**, and **no third-party software-as-a-service (SaaS) dependencies**.
-2. **Zero Telemetry and Zero Data Egress:** The application contains **zero tracking beacons**, **zero analytics scripts**, **zero crash-reporting pings**, and **zero outbound network connections**. 100% of network traffic remains strictly confined within the customer's authenticated Microsoft 365 SharePoint Online domain.
-3. **100% Customer Data Residency:** All project data, budgets, financials, risk registers, milestone timelines, status reports, change requests, and resource allocations reside entirely within standard SharePoint Online lists on the customer's host site collection. Data never leaves the tenant.
-4. **Zero-Trust Privilege Model (Zero Member Access):** Portfolio365 introduces a hardened operational permission model wherein all regular users (Project Leaders, Team Members, Executives) are placed in the read-only **Visitors** group. Fine-grained write permissions are scoped specifically to operational lists via automated broken role inheritance, eliminating the catastrophic risk of users altering site settings, deleting document libraries, or corrupting configuration lists.
-5. **M365 Copilot & Tenant Search Boundary Enforcement:** The application provides automated controls (`NoCrawl: true`) to isolate sensitive project narratives, confidential risks, and financial summaries from tenant-wide search crawlers and Microsoft 365 Copilot semantic indices.
-6. **Offline Cryptographic Licensing with Zero-Lockout Guarantee:** Licensing is validated purely client-side using W3C standard Web Cryptography (`SubtleCrypto`) and ECDSA P-256 / SHA-256 digital signatures. No license server is contacted. If a license expires, write capabilities are gated, but **all reporting, querying, and full-fidelity data export functions (Excel, PDF, PowerPoint) remain 100% accessible forever**.
+From an enterprise security and risk perspective, PPM Compass has a distinctive architectural profile:
+1. **No External Infrastructure:** no vendor back-end servers, no cloud databases, no external APIs and no third-party software-as-a-service (SaaS) dependencies. There is no service account and no app registration.
+2. **No Telemetry, No Data Sent Out by the App:** the application contains no tracking, analytics or crash-reporting code. The only host it calls is the SharePoint site it is installed on. Two links reach outside, and only when a user clicks them: the vendor's release notes page and, for Site Owners during the trial, a *Request licence* e-mail that opens in the user's own mail program.
+3. **Customer Data Residency:** all project data, budgets, risk registers, milestones, status reports, change requests and allocations live in standard SharePoint Online lists on the customer's site. The only way data leaves SharePoint is an Excel, PowerPoint or PDF export that a user saves to their own device.
+4. **SharePoint Is the Security Boundary:** PPM Compass runs on a dedicated communication site with SharePoint's standard groups. Site Members create and edit PPM data but cannot delete it; Site Visitors read; only Site Owners delete. The app can never do more than the signed-in user can already do in SharePoint.
+5. **Search & Microsoft 365 Copilot Controls:** a Site Owner can hide the PPM lists from Site Contents and exclude them from the search index (`Hidden` + `NoCrawl`).
+6. **Offline Licensing with No Data Lockout:** the licence key is a signed token verified in the browser; no licence server is contacted. When a trial or licence ends, the app becomes read-only: all data stays readable and exportable.
 
 ---
 
@@ -27,66 +27,62 @@ From an enterprise security and risk perspective, Portfolio365 possesses a disti
 
 ### 1.1 Single-Tier Client-Side Execution
 
-Portfolio365 is compiled into an SPFx Web Part (`PpmPortfolioWebPart`). When an authenticated user accesses a SharePoint modern page hosting Portfolio365:
-- The user's web browser downloads the verified JavaScript and CSS assets directly from the tenant's internal SharePoint App Catalog (`HTTPS://SPCLIENTSIDEASSETLIBRARY/`).
-- The application executes entirely within the browser's JavaScript sandbox.
-- State management, view routing, financial calculations, RAG (Red-Amber-Green) scoring, timeline rendering, and data transformations execute on the client's local CPU.
-- All persistent storage operations communicate exclusively with the local SharePoint site collection via standard SharePoint Online REST APIs (`/_api/web/...`) utilizing the enterprise-standard PnPjs library (`@pnp/sp` v4.20.0).
+PPM Compass is compiled into one SPFx web part (`PpmPortfolioWebPart`, hosts: SharePoint web part and SharePoint full page). When an authenticated user opens a SharePoint page that hosts it:
+- The browser downloads the JavaScript assets from the tenant's own App Catalog (`HTTPS://SPCLIENTSIDEASSETLIBRARY/`). If the tenant has enabled Microsoft's Office 365 public CDN, SharePoint serves the same files from there instead.
+- The application runs entirely in the browser. View routing, RAG scoring, health radar, timeline rendering, financial figures and exports run on the client.
+- All reads and writes go to the same SharePoint site through the SharePoint Online REST API (`/_api/web/...`), using the PnPjs library (`@pnp/sp` 4.20.0).
+- Report screens (Strategy, Analytics, Heatmap, My Portfolio, All Milestones, All Risks & Issues), Site Owner Tools, imports and the export engines are separate files that load from the same App Catalog the first time they are opened.
 
 ```
 +---------------------------------------------------------------------------------------------------+
 |                                     CUSTOMER WORKSTATION                                          |
-|                                                                                                   |
 |  +---------------------------------------------------------------------------------------------+  |
 |  |                                  Standard Web Browser                                       |  |
-|  |                                                                                             |  |
 |  |  +---------------------------------------------------------------------------------------+  |  |
-|  |  |                     Portfolio365 Client-Side Runtime (React 17)                       |  |  |
-|  |  |                                                                                       |  |  |
-|  |  |  [ UI Views & Forms ]    [ State Management ]    [ Offline ECDSA License Validator ]  |  |  |
-|  |  |  [ RAG Trend Engine ]    [ In-Memory Exporter ]  [ Optimistic Concurrency Manager ]   |  |  |
-|  |  |                                                                                       |  |  |
+|  |  |                     PPM Compass Client-Side Runtime (React 17)                        |  |  |
+|  |  |  [ UI Views & Forms ]    [ Health & RAG Engine ]   [ Offline Licence Validator ]      |  |  |
+|  |  |  [ In-Browser Exports ]  [ Optimistic Concurrency (ETag / If-Match) ]                 |  |  |
 |  |  |                            PnPjs v4 REST Client Layer                                 |  |  |
 |  |  +-------------------------------------------+-------------------------------------------+  |  |
 |  +----------------------------------------------|----------------------------------------------+  |
 +-------------------------------------------------|-------------------------------------------------+
-                                                  |
-                     HTTPS / TLS 1.3              | Standard SharePoint Online REST APIs
-               (Authenticated M365 Session)       | (Scoped strictly to host Site Collection)
+                                                  |  HTTPS, the user's own Microsoft 365 session
+                                                  |  SharePoint Online REST, the host site only
                                                   v
 +---------------------------------------------------------------------------------------------------+
 |                                 MICROSOFT 365 TENANT BOUNDARY                                     |
-|                                                                                                   |
 |  +---------------------------------------------------------------------------------------------+  |
-|  |                      Host SharePoint Site Collection (e.g. /sites/ppm)                      |  |
-|  |                                                                                             |  |
-|  |  +---------------------------+  +---------------------------+  +-------------------------+  |  |
-|  |  |   Core Project Data       |  |  Governance & Reporting   |  |   Configuration         |  |  |
-|  |  |  - PPM_APP_Projects       |  |  - PPM_APP_MonthlyStatus  |  |  - PPM_CFG_AppSettings  |  |  |
-|  |  |  - PPM_APP_Milestones     |  |  - PPM_APP_ChangeRequests |  |  - PPM_CFG_Portfolios   |  |  |
-|  |  |  - PPM_APP_RisksIssues    |  |  - PPM_APP_Financials     |  |  - PPM_CFG_ProjectType- |  |  |
-|  |  |  - PPM_APP_Allocations    |  |  - PPM_APP_PersonCapacity |  |    Phases                |  |  |
-|  |  +---------------------------+  +---------------------------+  +-------------------------+  |  |
+|  |                    Dedicated communication site (e.g. /sites/ppm)                           |  |
+|  |  +-----------------------------+  +-----------------------------+  +----------------------+  |  |
+|  |  |  Project data               |  |  Reporting & governance     |  |  Configuration       |  |  |
+|  |  |  - PPM_APP_Projects         |  |  - PPM_APP_MonthlyStatus    |  |  - PPM_CFG_AppSettings|  |  |
+|  |  |  - PPM_APP_Milestones       |  |  - PPM_APP_ChangeRequests   |  |  - PPM_CFG_Portfolios |  |  |
+|  |  |  - PPM_APP_MilestoneSnapshots| |  - PPM_APP_Decisions        |  |  - PPM_CFG_ProjectType|  |  |
+|  |  |  - PPM_APP_RisksIssues      |  |  - PPM_FIN_ProjectFinancials|  |    Phases             |  |  |
+|  |  |  - PPM_APP_AllocationsYearly|  |  - PPM_APP_Strategy* (opt.) |  |                      |  |  |
+|  |  |  - PPM_APP_PersonCapacity   |  |                             |  |                      |  |  |
+|  |  +-----------------------------+  +-----------------------------+  +----------------------+  |  |
 |  +---------------------------------------------------------------------------------------------+  |
 +---------------------------------------------------------------------------------------------------+
                                                   |
-                                                  X  <-- ZERO OUTBOUND NETWORK TRAFFIC
-                                                  |      (Blocked by design - no connectors,
-                                                  v       no telemetry, no external endpoints)
+                                                  X  <-- NO APP-INITIATED OUTBOUND TRAFFIC
+                                                  |      (no connectors, no telemetry,
+                                                  v       no licence server, no AI service)
 +---------------------------------------------------------------------------------------------------+
 |                                      PUBLIC INTERNET                                              |
-|                                                                                                   |
-|               [ External SaaS ]       [ Telemetry / Tracking ]       [ License Servers ]          |
+|               [ External SaaS ]       [ Telemetry / Tracking ]       [ Licence Servers ]          |
 |                   (NONE)                      (NONE)                       (NONE)                 |
 +---------------------------------------------------------------------------------------------------+
 ```
 
+**Precise scope of the "no outbound traffic" statement:** it describes the calls PPM Compass makes. SharePoint itself loads its own runtime, fonts and icons from Microsoft, as it does on every modern page.
+
 ### 1.2 Structural Isolation: No Power Platform / No Connectors
 
-Earlier enterprise project portfolio tools frequently relied on Power Apps Canvas applications, Power Automate cloud flows, and Dataverse or third-party premium connectors. Portfolio365 was intentionally architected to eliminate this entire attack surface:
-- **No Premium Connectors:** Zero dependency on Power Apps per-user licenses or external data gateways.
-- **No Azure App Registrations:** Operates without enterprise application credentials, client secrets, or delegated OAuth scopes.
-- **No Power Automate Runtime Dependency:** All core project lifecycle actions, state transitions, validation rules, RAG rollups, and locks execute synchronously within the React application. (An optional, non-premium Power Automate approval flow template is available for Change Requests if an organization elects to approve requests via Outlook, but the web part functions autonomously without it).
+PPM Compass was deliberately built without the Power Platform attack surface:
+- **No Premium Connectors:** no Power Apps per-user licences and no data gateways.
+- **No Azure App Registrations:** no application credentials, client secrets or delegated OAuth scopes.
+- **No Power Automate Runtime Dependency:** project lifecycle actions, validation rules, RAG roll-ups and locks run in the web part. Change request approval works in the app; an organization may add its own flow (for example, to notify the chosen approver by e-mail), but the app does not need one.
 
 ---
 
@@ -94,179 +90,175 @@ Earlier enterprise project portfolio tools frequently relied on Power Apps Canva
 
 ### 2.1 Identity Context
 
-Portfolio365 possesses **no independent service account, daemon principal, or background worker**. Every operation executed by the application runs strictly within the ambient Microsoft Entra ID (Azure AD) security context of the human user sitting at the keyboard:
-- The user authenticates against Microsoft 365 using the enterprise's configured Single Sign-On (SSO) and Multi-Factor Authentication (MFA) policies, including Conditional Access and Intune device compliance.
-- HTTP requests sent from Portfolio365 to SharePoint Online automatically leverage the browser's native session cookies and Microsoft 365 security tokens.
-- The web part's `AppManifest.xml` demands **zero `<WebApiPermissionRequests>`**. It requests no permissions to Microsoft Graph, Azure DevOps, Exchange Online, or third-party APIs.
+PPM Compass has **no service account, daemon principal or background worker**. Every operation runs in the Microsoft Entra ID security context of the signed-in user:
+- Users sign in to Microsoft 365 with the organization's Single Sign-On, MFA and Conditional Access policies.
+- Requests to SharePoint use the browser's existing SharePoint session. The app never handles passwords, tokens or credentials.
+- The package requests **no Web API permissions** (no `webApiPermissionRequests`): no Microsoft Graph, Exchange Online or third-party API scopes.
 
-### 2.2 The "Zero Member Access" Security Architecture
+### 2.2 Permission Model: SharePoint Groups on a Dedicated Communication Site
 
-In standard SharePoint team sites, users assigned to the default "Members" group possess site-wide *Edit* or *Contribute* permissions. In a project portfolio environment, granting hundreds of project participants broad Member access creates severe operational and compliance risks:
-- Users can accidentally delete site pages, alter navigation, or create unapproved document libraries.
-- Users can browse to list settings, modify choice values, or delete lists.
-- Users can edit or delete project data belonging to other departments.
-
-To solve this, Portfolio365 implements a hardened **Zero Member Access Model**:
+Since v1.1.0, PPM Compass uses SharePoint's standard groups on a **dedicated communication site** (Setup refuses to start on a Microsoft 365 group team site). A communication site has plain Owners / Members / Visitors groups and no Microsoft 365 group, so giving someone edit rights does not also give them a Team, a mailbox or group files.
 
 ```
 +---------------------------------------------------------------------------------------------------+
-|                                   ZERO MEMBER ACCESS PERMISSION MODEL                             |
+|                                    PPM COMPASS PERMISSION MODEL                                   |
 +---------------------------------------------------------------------------------------------------+
+|  Site Owners    Full Control. Run Setup, Settings, Security & Permissions, licence entry.         |
+|                 The only role that can delete PPM data.                                           |
 |                                                                                                   |
-|  1. SITE LEVEL (Root Site Collection Permissions):                                                |
-|     - Site Owners Group:    Full Control (Administrators / Portfolio Office only)                 |
-|     - Site Visitors Group:  Read-Only (100% of regular users: PMs, Team Members, Executives)      |
-|     - Site Members Group:   EMPTY (0 users assigned; verified via compliance audit)              |
+|  Site Members   "Contribute Without Delete" on the PPM lists: create and edit, never delete.      |
+|                 Optional (v1.4.1): Members set to Read at site level, so they can no longer        |
+|                 change pages, navigation or other site content; they keep editing PPM data        |
+|                 through the lists' own permissions.                                               |
 |                                                                                                   |
-|  2. LIST LEVEL (Automated Broken Role Inheritance via "Site Owner Tools"):                        |
+|  Site Visitors  Read. The Finance list can be hidden from Visitors (Settings).                    |
 |                                                                                                   |
-|     +-----------------------------------------+  +---------------------------------------------+  |
-|     |     RESTRICTED CONFIGURATION LISTS      |  |           OPERATIONAL PROJECT LISTS         |  |
-|     |    (Inherit from Site Collection)       |  |          (Broken Inheritance Applied)       |  |
-|     |                                         |  |                                             |  |
-|     |  - PPM_CFG_AppSettings                  |  |  - PPM_APP_Projects                         |  |
-|     |  - PPM_CFG_Portfolios                   |  |  - PPM_APP_Milestones                       |  |
-|     |  - PPM_CFG_ProjectTypePhases            |  |  - PPM_APP_RisksIssues                      |  |
-|     |                                         |  |  - PPM_APP_MonthlyStatus                    |  |
-|     |  Permissions:                           |  |  - PPM_APP_ChangeRequests                   |  |
-|     |  * Site Owners:   Full Control          |  |  - PPM_APP_Financials                       |  |
-|     |  * Site Visitors: READ-ONLY             |  |  - PPM_APP_ProjectAllocations               |  |
-|     |                                         |  |                                             |  |
-|     |  (Guarantees no non-admin user can ever |  |  Permissions:                               |  |
-|     |   alter system settings or options)     |  |  * Site Owners:   Full Control              |  |
-|     |                                         |  |  * Site Visitors: Contribute (scoped write)|  |
-|     +-----------------------------------------+  +---------------------------------------------+  |
+|  Config lists   Members and Visitors read; the optional PPM team group contributes.               |
 +---------------------------------------------------------------------------------------------------+
 ```
 
-#### Automated Implementation via Site Owner Tools
-The built-in **Site Owner Tools** administration panel provides one-click automation for Site Owners:
-- **`applyBrokenInheritance` (`breakRoleInheritance`):** Programmatically severs list permission inheritance on operational lists and grants the site's *Visitors* group scoped *Contribute* access on those lists alone.
-- **`reportMembersVsVisitors`:** Executes an automated audit across the site groups. If any user or security group is detected in the site's default *Members* group, a prominent warning is flagged, instructing the administrator to transition them to *Visitors*.
-- **"View as Visitor" Simulation:** An in-app preview toggle enables Site Owners to instantly preview the UI from the perspective of a restricted Visitor without logging out or requiring dummy test accounts. All write actions safely no-op with a clear notice.
+**Applied in-app by a Site Owner:** Site Owner Tools → **Security & Permissions** checks every PPM list and, with **Apply**, breaks list inheritance where needed, adds the "Contribute Without Delete" permission level and sets the group levels. **People & access** lets Site Owners manage the site's groups without leaving the app (SharePoint REST, no Graph). Assigning a project role never changes anyone's access by itself; the forms warn when a chosen person can only read. The app never adds people to groups on its own.
 
-### 2.3 Application-Level Role-Based Access Control (RBAC)
+**Optional settings that let more people write (both off by default, v1.9.1):**
+- *Portfolio owners import Finance figures:* the app then writes the Finance list `PPM_FIN_ProjectFinancials`, but only for people the Site Owner has given edit rights on that list; *Apply* never grants those rights.
+- *Own allocation:* *Apply* gives Site Visitors "Contribute Without Delete" on the yearly allocations list and the person capacity list only, so team members can maintain their own allocation, function and available time. The app limits them to their own rows; SharePoint does not, and version history records any direct edit.
 
-Layered on top of SharePoint permissions, Portfolio365 enforces robust application-level governance:
-- **Project Leader (PL) & Deputy Scoping:** When the optional `restrictEditToOwnProjects` policy is enabled in `PPM_CFG_AppSettings`, users with Contribute access can only edit Milestones, Risks, Change Requests, and Status Reports for projects where they are explicitly named as the Project Leader, Deputy, or Sponsor.
-- **Portfolio Owners & Deputies ("My Portfolio" Workspace):** Configured in `PPM_CFG_Portfolios`. Portfolio Owners and Deputies have access to a dedicated **"My Portfolio"** KPI dashboard (`PpmPortfolioManagerKpi`), gated on `getPortfoliosOwnedByCurrentUser()`. This view aggregates five real-time KPI tiles (RAG Health, On-Time Schedule, Financial Burn with reporting-gap indicators, Active High/Critical Blockers, and Phase Distribution) with interactive click-to-drill-down panels, alongside secondary compliance and milestone cards, without requiring global Site Owner rights.
-- **Record Immutability & Lifecycle Locking:**
-  - **Closed Projects:** When a project's `OverallStatus` is set to "Closed", all associated records (Milestones, Risks, Allocations, Status Reports, Quick Links) are locked against modifications for all users.
-  - **Submitted/Approved Change Requests:** Change Requests in Submitted, Approved, Rejected, or Deferred status are permanently locked.
-  - **Submitted Status Reports:** Historical status reports lock upon submission, capturing immutable snapshots of project health and milestone statuses.
-- **Direct Collaboration via In-Browser Deep Linking:** A dedicated **Share Link** on the Project Detail tab bar copies a verified deep link (`?project=<ProjectNumber>&tab=<tab>`) to the user's clipboard via standard browser `navigator.clipboard` APIs. Operates 100% client-side across all 7 project tabs with zero external URL shorteners or tracking redirects.
+**View As:** Site Owners can preview the app as a Site Visitor sees it. This is an in-browser preview only; it changes no permissions.
+
+### 2.3 Application-Level Rules (Convenience, Not a Security Boundary)
+
+On top of SharePoint permissions, PPM Compass applies business rules in the app. They hide or disable actions in the interface; **SharePoint permissions remain the security boundary**. A Member who edits through the SharePoint list UI or REST can change any item that SharePoint allows; version history and the Purview audit log show who did what.
+- **Edit rights setting** (Settings → Access): everyone who can edit the site, the project's PL/deputy/sponsor, or *PL and deputy only* (sponsors then read their projects, mark items as seen and still decide change requests sent to them). Site Owners and the PPM team can always edit.
+- **Portfolio owners and deputies** (configured in `PPM_CFG_Portfolios`) see the **My Portfolio** dashboard for their portfolios and may create and edit projects there, without Site Owner rights.
+- **Record locking:**
+  - *Closed projects:* milestones, risks and issues, change requests, status reports, team and quick links are locked; archived projects are read-only.
+  - *Change requests:* submitted and decided requests are locked.
+  - *Status reports:* lock on submission. Since v1.9.2, only the PPM team, Site Owners and people who may edit the project (project editors only until the due date) can unlock a report; everyone else can only view it.
+- **Share Link:** copies a link that opens a project and tab directly (`?project=<ProjectNumber>&tab=<tab>`) using the browser's clipboard API. No URL shortener or redirect service is involved.
 
 ---
 
 ## 3. Data Governance, Isolation & Privacy
 
-### 3.1 Interactive 3×3 Risk & Issue Matrix Architecture
+### 3.1 Interactive 3×3 Risk & Issue Matrix
 
-Risk visualization in Portfolio365 utilizes a standard PMBOK/PMO probability-impact heat map:
-- **3×3 Matrix Layout:** Low, Medium, and High ratings across Likelihood (horizontal) and Impact (vertical) axes.
-- **Pure Client-Side Bucketing:** Implemented via pure functional layout logic (`riskMatrixLayout.ts`) without external charting dependencies. The matrix plots all active `ItemType = Risk` items and converted issues (`ConvertedFromRisk = true`).
-- **Interactive Drill-Down & Count Density:** Each cell renders a count of items falling within that risk coordinate, color-coded by the worst severity rating present (Critical/High red, Medium amber, Low green). Clicking any cell instantly filters the risk register table below to display only matching records.
-- **Zero API Overhead:**
-  - *Project Level (`PpmRisksTab`):* Renders directly from data already in browser memory. Dispatches zero additional REST calls.
-  - *Portfolio Level (`PpmAnalytics`):* Scoped via the existing indexed `getRisksIssuesPage()` OData query, maintaining 100% compliance with the 5,000-item List View Threshold.
+- **Layout:** Likelihood × Impact (Low / Medium / High), from the existing SharePoint choice fields; no extra columns.
+- **Client-side only:** implemented as pure layout logic (`riskMatrixLayout.ts`) without a charting library. Each cell shows a count, colour-coded by the worst rating present, and filters the risk register when clicked. The High / Medium / Low cards beside the matrix count open risks by matrix zone.
+- **No extra requests:** at project level the matrix is computed from data already loaded; at portfolio level it uses the same indexed queries as the risk register.
 
+### 3.2 Microsoft Search & Microsoft 365 Copilot Controls (`Hidden` / `NoCrawl`)
 
-### 3.2 M365 Copilot & Search Crawl Protection (`NoCrawl`)
-
-In modern Microsoft 365 environments, search crawlers and Microsoft 365 Copilot index content across all accessible SharePoint sites. For sensitive project portfolios containing proprietary R&D timelines, confidential restructuring plans, or project budgets, public search indexing presents a substantial risk of accidental disclosure.
-
-Portfolio365 addresses this through automated crawler suppression:
-- The **Site Owner Tools** panel includes an automated **`applySearchHidden`** utility.
-- When executed, it sets the SharePoint native `NoCrawl = true` property on all internal portfolio lists (`PPM_APP_*` and `PPM_CFG_*`).
-- **Result:** Microsoft Search and Microsoft 365 Copilot are strictly barred from indexing list rows, preventing project narratives, risk descriptions, and financials from appearing in enterprise-wide search queries or AI summaries.
+Search crawlers index content across the sites a user can open, and Microsoft 365 Copilot draws on that index. For portfolios with confidential plans, budgets or risks, a Site Owner can use **Security & Permissions** to hide each PPM list:
+- The app sets SharePoint's own `Hidden = true` and `NoCrawl = true` on the list. It only ever turns these flags on; it never turns them off.
+- **Result:** the list no longer appears in Site Contents and its rows are excluded from the search index, so they don't show up in enterprise search results.
+- Access control is unchanged: people who can open the list still can. Hiding is a discoverability control, not a permission.
 
 ### 3.3 Concurrency Control & Data Integrity
 
-To prevent data loss in multi-user environments (e.g., two project leads editing the same project or status report simultaneously), Portfolio365 implements strict **Optimistic Concurrency Control**:
-- When an entity form opens (Project, Milestone, Risk/Issue, Change Request, Status Report), the record's SharePoint `Modified` timestamp is captured.
-- Prior to committing an update via REST, the application verifies that the item's current `Modified` timestamp on the server matches the initial read.
-- If a collision occurs, the write is aborted, and the user is presented with a non-destructive conflict notification offering an immediate "Reload latest version" action.
+Since v1.9, saves use **optimistic concurrency with SharePoint's ETag (`If-Match`)**:
+- When a form opens, the item's version tag is kept.
+- The save sends that tag; if someone else saved the item in the meantime, SharePoint refuses the write.
+- The user sees a "changed since you opened it" message with a **Reload** button instead of silently overwriting the other person's change.
+- One status report per project and month is enforced by a unique key in SharePoint (`StatusKey`), not only by the app.
 
-### 3.4 SharePoint 5,000 List View Threshold Immunity
+### 3.4 SharePoint 5,000 List View Threshold
 
-SharePoint Online enforces a strict List View Threshold of 5,000 items. Unindexed queries or queries using non-seekable operators fail with fatal HTTP 500 threshold exceptions once a list exceeds 5,000 items.
+SharePoint Online refuses unindexed queries on lists with more than 5,000 items. PPM Compass is built for that limit:
+1. **Indexes created by Setup** on every column the app filters or sorts by (project, status, reporting month, category, rating, type, forecast date and others).
+2. **Positive filters:** queries use index-friendly `eq` / `or` clauses instead of negative operators.
+3. **Id-cursor paging** (`Id gt {lastId}`) instead of offsets, so no rows are duplicated or skipped across pages.
+4. **Bounded reads:** history and allocation screens read indexed month windows; SharePoint throttling is retried automatically.
+5. **Read cap with a notice:** if a list is too large to load completely on a page, the app says so instead of showing incomplete totals silently.
 
-Portfolio365 is engineered from the ground up for scale:
-1. **Automated Index Provisioning:** Every queried column (e.g., `ProjectId`, `ProjectNumber`, `Status`, `ReportingMonth`, `IsActive`) is automatically indexed via `PpmProvisioningService` during workspace setup.
-2. **Positive Filter Clauses:** The query engine rejects non-indexable negative operators (`ne`, `<>`, `not`). In `pagingUtils.ts`, the `buildPositiveStatusFilter` method dynamically constructs seekable `eq` / `or` chains (e.g., `(Status eq 'Open' or Status eq 'In Progress')`), ensuring the database query optimizer executes indexed index seeks rather than full table scans.
-3. **Monotonic Id-Cursor Pagination:** Pagination across large datasets (All Milestones, All Risks, Analytics) relies on monotonic `Id gt {lastId}` cursor filters rather than fragile `$skip`/`$top` offsets.
-4. **Windowed Queries:** Resource allocation queries are strictly bounded to the active displayed window (e.g., rolling 24-month horizon) with roster-seeded rows.
-5. **Row-Count Health Bands:** The health check monitors table sizes against proactive thresholds (🟢 < 8,000 items, 🟡 8,000–15,000 items, 🔴 > 15,000 items).
+### 3.5 Version History & Storage
 
-### 3.5 Version History & Storage Quota Protection
+Setup turns on list versioning with a major-version limit of **100** on every list and **300** on `PPM_APP_Projects`, the list every project keeps updating. This gives a long audit and rollback trail without unbounded storage growth.
 
-SharePoint Online versioning can consume massive tenant storage if unlimited versions are retained on frequently updated lists.
-- During provisioning, Portfolio365 automatically configures a strict retention cap: **`MajorVersionLimit: 100`** across all lists (and **`300`** on `PPM_APP_Projects`).
-- This safeguards enterprise SharePoint storage quotas while providing a robust, 100-version rollback and audit trail.
+### 3.6 Browser Storage
+
+The app keeps UI preferences only in the browser's `localStorage` on the user's device (language, selected portfolios, filter presets, column widths, export presets, zoom). It sets no cookies of its own and uses no `sessionStorage` or IndexedDB. No project data is cached in browser storage.
 
 ---
 
 ## 4. Offline Cryptographic Licensing Architecture
 
-### 4.1 Threat Model & Design Philosophy
+### 4.1 Design
 
-Enterprise IT teams routinely object to commercial add-ins that phone home to external licensing servers, transmit tenant identifiers, or lock customer data behind remote activation endpoints. Portfolio365 eliminates this risk entirely by implementing an **offline, key-based cryptographic licensing mechanism**:
+Enterprise IT teams routinely object to add-ins that call licensing servers. PPM Compass uses an **offline, signed licence key**:
 
 ```
 +---------------------------------------------------------------------------------------------------+
-|                            OFFLINE CRYPTOGRAPHIC LICENSING WORKFLOW                               |
+|                                OFFLINE LICENCE KEY WORKFLOW                                       |
 +---------------------------------------------------------------------------------------------------+
+|  1. ISSUANCE (vendor, offline):                                                                   |
+|     - Payload with the site or tenant ID, validity and licence details                            |
+|     - Signed with the vendor's ECDSA P-256 private key (SHA-256); the private key never leaves     |
+|       the vendor's secure storage                                                                 |
 |                                                                                                   |
-|  1. AIR-GAPPED TOKEN ISSUANCE (Vendor Environment):                                               |
-|     - Payload constructed: { tenantId, siteId, sku, tier, validUntil, issuedAt }                  |
-|     - Payload digitally signed using Vendor ECDSA P-256 Private Signing Key (NIST P-256 / SHA-256) |
-|     - Base64URL-encoded token delivered to customer via email or administrative portal            |
+|  2. VALIDATION (customer browser):                                                                |
+|     - A Site Owner pastes the key in Site Owner Tools -> License                                  |
+|     - The key is stored in the site's own list PPM_CFG_AppSettings                                |
+|     - The web part verifies the signature with the public key compiled into the package,          |
+|       using the browser's Web Cryptography API (crypto.subtle.verify)                             |
+|     - Scope check: does the key match this site or this tenant?                                   |
+|     - Expiry check, using the server's date as the lower bound for "now"                          |
 |                                                                                                   |
-|  2. CLIENT-SIDE VALIDATION (Customer Browser Runtime):                                            |
-|     - Administrator pastes token into Portfolio365 -> Site Owner Tools -> License tab             |
-|     - Token stored in local list: PPM_CFG_AppSettings (Key: 'LicenseToken')                       |
-|     - Web part verifies signature using Hardcoded ECDSA P-256 Public Key                          |
-|     - Verification executed via W3C standard: window.crypto.subtle.verify()                       |
-|     - Scope evaluated: Matches Current Site Collection GUID or Tenant GUID?                        |
-|     - Expiration evaluated: validUntil >= Current UTC Date?                                       |
-|                                                                                                   |
-|  3. ZERO NETWORK CALLS:                                                                           |
-|     - Zero HTTP requests dispatched. Zero external telemetry. Complete air-gap compatibility.   |
+|  3. NO NETWORK CALLS: no licence server, no activation endpoint, no telemetry.                     |
 +---------------------------------------------------------------------------------------------------+
 ```
 
-### 4.2 Ethical "Zero-Lockout" Data Export Guarantee
+Since v1.8.1 the check also runs in the data layer before writes, and the licence module is obfuscated in release builds. A check that runs in a browser can still be patched by a determined user; the licence agreement covers this.
 
-A critical compliance feature of Portfolio365 is its ethical licensing fail-safe:
-- If a license expires or becomes invalid, the application sets an internal state flag: `writeBlocked = true`.
-- Create, edit, and delete operations across projects, milestones, risks, change requests, and status reports are disabled with a clear informational notice.
-- **The Zero-Lockout Carve-Out:** All read access, navigation, dashboards, analytics, and **all export capabilities remain 100% functional and unlocked forever**.
-- Customers can export their entire portfolio to **Excel (`.xlsx`)**, export one-page executive summaries to **PDF (`.pdf`)**, or generate slide decks to **PowerPoint (`.pptx`)** directly from browser memory without any active license.
+**Requesting a licence:** during the trial, Site Owners see a *Request licence* button. It opens the user's own mail program with a pre-filled e-mail (site URL, site ID, tenant ID, app version). The app sends nothing; the user decides whether to send the e-mail.
+
+### 4.2 No Data Lockout
+
+- When a trial or licence ends, the app sets `writeBlocked`: creating, editing and deleting are disabled with a clear notice.
+- **Reading, dashboards, analytics and exports stay available.** Customers can always view their portfolio and export it to Excel, PDF or PowerPoint (subject to the site's own *who may export* setting).
+- The data is never changed, moved or locked away. It stays in standard SharePoint lists and remains usable with SharePoint, Excel or Power BI even without the app.
 
 ---
 
 ## 5. Client-Side Export Architecture & Privacy
 
-All export features in Portfolio365 execute **entirely client-side within the browser**:
+All exports are built **in the browser** and saved to the user's device. No document is sent to a server or conversion service.
 
-| Export Format | Library Used | Execution Mechanism | Network Impact |
+| Export Format | Library | How it works | Notes |
 |---|---|---|---|
-| **Excel (`.xlsx`)** | `xlsx` (SheetJS v0.18.5) | Client-side memory assembly into binary Blob; downloaded via `URL.createObjectURL()`. | **Zero network calls**. Gated to Admins, Portfolio Owners, and assigned Project roles. |
-| **PDF (`.pdf`)** | `jspdf` (v4.2.1) | Vector-drawn executive summary cards, milestones, and status charts rendered in browser memory. | **Zero network calls**. No intermediate cloud rendering. |
-| **PowerPoint (`.pptx`)** | `pptxgenjs` (v4.0.1) | Programmatic slide deck generation with native shapes, tables, and brand typography. | **Zero network calls**. Generates instant `.pptx` file directly in browser. |
+| **Excel (`.xlsx`)** | `xlsx` (SheetJS 0.20.3) | Workbook assembled in memory and downloaded as a file. | The library is installed from SheetJS's own distribution site at build time; nothing is fetched at runtime. |
+| **PDF (`.pdf`)** | `jspdf` 4.2.1 | Pages drawn as vector graphics in memory. | Since v1.9.0.2 the library's unused option to load a viewer from a public website is removed at build time; the package contains no address of an outside server. |
+| **PowerPoint (`.pptx`)** | `pptxgenjs` 4.0.1 | Slides built with native shapes, tables and text. | No images are embedded in exports. |
+
+- **Who may export:** a Site Owner setting limits project and Executive story exports to everyone who can read, to Members, or to owners only; the full Excel export and the portfolio pack have stricter limits.
+- Exported files carry the exporting user's display name and the time on the closing page, so their origin is clear.
+- Formatting in long texts (bullets, bold, italic; v1.9.2) is drawn by the same in-browser engines.
 
 ---
 
-## 6. Architecture & Security Sign-Off Summary
+## 6. Security Testing & Engineering Practices
+
+| Practice | State (v1.9.2) |
+|---|---|
+| **Dependency scan** (`npm audit`, shipped components) | 0 critical, 0 high. Remaining moderate findings are in Microsoft's SharePoint Framework packages, which only Microsoft can update. |
+| **Browser penetration tests** (owner account) | v1.8.2: no exploitable path. v1.9.1: 7 checks passed — no calls outside the site, script input always shown as text (also in Present, Search and the export preview), `javascript:` links refused, no tokens in browser storage, no third-party scripts, script in the page address ignored, links to ppmcompass.com only on click. |
+| **Input safety** | Links accept only web addresses (or a SharePoint `/sites/` path); project images only .png, .jpg, .jpeg, .gif and .webp (no SVG, no sharing links); React escapes all output; the only raw HTML (the export preview's SVG) escapes all text and accepts hex colours only. |
+| **Automated tests** | 937 unit tests, run with the production build and packaging by GitHub Actions on every push. |
+| **Security workflow** | Gitleaks (secrets, full history), Semgrep (static analysis) and a CycloneDX SBOM in GitHub Actions; Dependabot alerts. |
+| **Accessibility** | Built toward WCAG 2.2 AA; live check of 22 screens in v1.9.1, its findings fixed in v1.9.2. |
+| **Not yet done** | An independent external penetration test (possible on customer request); a formal screen-reader audit. |
+
+---
+
+## 7. Architecture & Security Sign-Off Summary
 
 | Evaluation Criteria | Finding | IT Compliance Rating |
 |---|---|---|
-| **Data Hosting & Residency** | 100% in customer's SharePoint site collection. Zero external databases. | **COMPLIANT** (Full Data Sovereignty) |
-| **External Network Connections** | 0 outbound HTTP/HTTPS requests to external hosts. | **COMPLIANT** (Zero Data Egress) |
-| **Identity & Authentication** | Ambient Entra ID SSO. Zero service accounts or app secrets. | **COMPLIANT** (Zero-Trust Aligned) |
-| **Tenant API Permissions** | Zero `<WebApiPermissionRequests>`. No Graph API access requested. | **COMPLIANT** (Least Privilege) |
-| **Access Governance** | "Zero Member Access" model with automated broken role inheritance. | **COMPLIANT** (Hardened Surface) |
-| **Search & AI Governance** | Automated `NoCrawl` flag suppresses Microsoft 365 Copilot indexing. | **COMPLIANT** (Information Barrier) |
-| **Concurrency & Integrity** | Optimistic locking via `Modified` timestamps on all entity updates. | **COMPLIANT** (Data Integrity Assured) |
-| **Licensing Mechanism** | Air-gapped offline ECDSA P-256 public key verification. | **COMPLIANT** (Zero Telemetry) |
-| **Exit Strategy / Lockout** | Full read-only access and Excel/PDF/PPTX export permanently available. | **COMPLIANT** (Zero Vendor Lock-in) |
+| **Data Hosting & Residency** | All data in the customer's SharePoint site. No vendor database. | **COMPLIANT** (Data Sovereignty) |
+| **External Network Connections** | The app calls only its own SharePoint site. Outside links open only on a user's click. | **COMPLIANT** (No Data Sent Out) |
+| **Identity & Authentication** | Microsoft 365 single sign-on. No service accounts or app secrets. | **COMPLIANT** (Zero-Trust Aligned) |
+| **Tenant API Permissions** | No Web API permission requests. No Microsoft Graph access. | **COMPLIANT** (Least Privilege) |
+| **Access Governance** | SharePoint groups on a dedicated communication site; Members edit without delete; only Owners delete. App rules are convenience, not the boundary. | **COMPLIANT** (Standard SharePoint Controls) |
+| **Search & AI Governance** | Optional `Hidden` + `NoCrawl` on the PPM lists. | **COMPLIANT** (Discoverability Control) |
+| **Concurrency & Integrity** | ETag / `If-Match` on saves; one report per project and month enforced by SharePoint. | **COMPLIANT** (Data Integrity) |
+| **Licensing Mechanism** | Offline ECDSA P-256 signature check in the browser. | **COMPLIANT** (No Licence Server) |
+| **Exit Strategy / Lockout** | Read-only when a licence ends; data stays readable and exportable; lists remain usable without the app. | **COMPLIANT** (No Vendor Lock-in) |
