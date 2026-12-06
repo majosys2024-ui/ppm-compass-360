@@ -350,7 +350,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const partnerResImpl = document.getElementById('partner-res-impl');
   const partnerResRetainer = document.getElementById('partner-res-retainer');
-  const partnerResMargin = document.getElementById('partner-res-margin');
   const partnerResTotal = document.getElementById('partner-res-total');
 
   function updatePartnerCalculator() {
@@ -370,14 +369,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Retainer revenue = retainers * 3.500 €/mo * 12 months
     const retainerRevenue = retainers * 3500 * 12;
 
-    // Estimated software wholesale margin starting at 15% of license (scales upward with annual volume)
-    const softwareMargin = Math.round(clients * 4490 * 0.15);
-
-    const totalPracticeRevenue = implRevenue + retainerRevenue + softwareMargin;
+    const totalPracticeRevenue = implRevenue + retainerRevenue;
 
     if (partnerResImpl) partnerResImpl.textContent = implRevenue.toLocaleString('de-DE') + ' €';
     if (partnerResRetainer) partnerResRetainer.textContent = retainerRevenue.toLocaleString('de-DE') + ' €';
-    if (partnerResMargin) partnerResMargin.textContent = '+ ' + softwareMargin.toLocaleString('de-DE') + ' €';
     if (partnerResTotal) partnerResTotal.textContent = totalPracticeRevenue.toLocaleString('de-DE') + ' €';
   }
 
@@ -838,7 +833,7 @@ function updateModalTexts(targetKey, context) {
   // 4. Partner & Consulting Program
   else if (key === 'partner' || key.includes('tier') || key.includes('walkthrough') || ctx.includes('partner') || ctx.includes('white-label')) {
     if (modalTitle) modalTitle.textContent = 'Partner & Consultant Program Inquiry';
-    if (modalSubtitle) modalSubtitle.textContent = 'Connect with our team to discuss partner margins, client deployments, and advisory packages.';
+    if (modalSubtitle) modalSubtitle.textContent = 'Connect with our team to discuss partnership options, client deployments, and advisory packages.';
     if (submitBtn) submitBtn.innerHTML = 'Submit Partner Inquiry →';
   } 
   // 5. Security & Architecture Review
