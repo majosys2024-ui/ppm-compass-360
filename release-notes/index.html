@@ -617,7 +617,7 @@
             <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-200/70 dark:bg-amber-900 text-amber-900 dark:text-amber-200">Deployment Best Practice</span>
           </div>
           <p class="leading-relaxed">
-            After each update, a Site Owner runs Setup once (the app shows a reminder). Setup carries your existing SharePoint list data forward to the new release. However, because new versions frequently introduce structural additions to lists (such as new governance columns, calculated fields, or views), <strong>rollbacks to older package versions are not supported once upgraded</strong>.
+            When a release adds to the underlying SharePoint list structure (such as new lists, columns, calculated fields, or views), a Site Owner runs Setup once after updating (the app shows a reminder). Structural changes are always additive—carrying your lists, items, and history forward so nothing is lost—and <strong>rollbacks are not supported once those list additions are applied</strong>. For releases with no data-structure changes (such as 1.9.2), rolling back to the previous package is supported.
           </p>
           <p class="leading-relaxed text-amber-800/90 dark:text-amber-300/90 font-medium">
             We strongly suggest creating a dedicated sandbox or staging SharePoint site in your tenant to validate new releases before applying them to your production PMO sites.
@@ -1294,7 +1294,7 @@
         <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
           <div class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Can I roll back to an older version?</div>
           <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            No. Backward rollbacks are not supported. When a new release introduces structural changes to SharePoint lists (such as new columns, views, or calculations), the list schema moves forward. For this reason, we strongly suggest testing each new package on a staging/sandbox site before rolling it into production.
+            <strong>Yes, for releases with no data-structure changes</strong>—such as 1.9.2, where rolling back to the previous package is supported. Only when a release introduces additions to the underlying SharePoint lists (such as new columns, views, or calculations) does the schema move forward once Setup runs, at which point rollback is not supported. All structural changes to date are additive, so existing data and history are never lost. We still strongly recommend testing new releases on a staging/sandbox site before rolling into production.
           </p>
         </div>
 
