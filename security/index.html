@@ -33,6 +33,7 @@
 
   <!-- Microsoft Clarity Analytics -->
   <script src="/js/consent.js" defer></script>
+  <script src="/js/store-version.js" defer></script>
 </head>
 <body class="bg-[#fcfdfd] dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
 
@@ -323,11 +324,11 @@
         <div class="space-y-4">
           <div>
             <h3 class="font-bold text-slate-900 dark:text-white">How is PPM Compass 360 deployed?</h3>
-            <p>As a standard SPFx package (<code>.sppkg</code>) uploaded to your tenant or site-collection App Catalog. A SharePoint Administrator uploads it; a Site Owner adds the web part to a page and runs the first setup. Updates are new package versions uploaded the same way.</p>
+            <p>As a standard SPFx package (<code>.sppkg</code>), by one of two routes: install it from Microsoft Marketplace / the SharePoint Store, or upload the package we send you to your tenant or site-collection App Catalog. Either way a SharePoint Administrator approves it; a Site Owner adds the web part to a page and runs the first setup. Updates are new package versions uploaded the same way.</p>
           </div>
           <div>
             <h3 class="font-bold text-slate-900 dark:text-white">Is it available through Microsoft Marketplace?</h3>
-            <p>Not at the moment. Direct App Catalog deployment is the supported route today. Being listed in the Marketplace is separate from the technical ability to deploy an SPFx solution. Using SPFx does not imply Microsoft endorsement.</p>
+            <p>Yes. PPM Compass was reviewed and approved by Microsoft and is listed in <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline font-semibold">Microsoft Marketplace</a> (SharePoint Store). The store has <span data-ver="store">v1.9.0.2</span>; newer releases (currently <span data-ver="latest">v1.9.2</span>) are available directly from us for early adopters while Microsoft reviews each update. Both routes deploy the same kind of SPFx package to your App Catalog, with the same in-tenant data handling. Licensing and support are provided by PPM Compass.</p>
           </div>
         </div>
       </section>
