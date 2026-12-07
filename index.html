@@ -40,6 +40,8 @@
         "name": "PPM Compass 360",
         "applicationCategory": "BusinessApplication, ProjectManagementApplication",
         "operatingSystem": "Microsoft 365, SharePoint Online",
+        "installUrl": "https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview",
+        "sameAs": ["https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview"],
         "description": "Native Microsoft 365 PPM software and project portfolio management tool for SharePoint. Strategic PPM alignment, real-time RAG health radar, milestones, risks, and capacity planning with 100% in-tenant data sovereignty.",
         "offers": {
           "@type": "Offer",
@@ -84,6 +86,7 @@
 
   <!-- Microsoft Clarity Analytics -->
   <script src="/js/consent.js" defer></script>
+  <script src="/js/store-version.js" defer></script>
 </head>
 <body class="bg-[#fcfdfd] dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
 
@@ -266,6 +269,15 @@
   <!-- ==================== 1. HERO SECTION ==================== -->
   <section class="pt-16 sm:pt-24 pb-12 sm:pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     
+    <!-- Microsoft Marketplace listing (versions from /js/store-version.js) -->
+    <div class="mb-5">
+      <a href="#microsoft-marketplace" class="store-pill">
+        <span class="store-pill-tag">New</span>
+        <span>Approved by Microsoft · Now in Microsoft Marketplace</span>
+        <span class="store-pill-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
     <!-- Restrained Corporate Eyebrow -->
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-6 border border-slate-200 dark:border-slate-700">
       <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
@@ -312,6 +324,42 @@
       <span class="font-medium text-slate-700 dark:text-slate-200">Your portfolio data stays inside your Microsoft 365 / SharePoint environment.</span>
       <span class="hidden md:inline text-slate-300 dark:text-slate-600 font-bold">·</span>
       <span class="text-slate-500 dark:text-slate-400">No extra permissions · <a href="/security/" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Security details →</a></span>
+    </div>
+  </section>
+
+
+  <!-- ==================== 1a. MICROSOFT MARKETPLACE LISTING ==================== -->
+  <section id="microsoft-marketplace" class="pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16" aria-labelledby="marketplace-title">
+    <div class="store-band">
+      <div class="store-band-grid">
+        <div>
+          <span class="store-band-eyebrow"><span aria-hidden="true">★</span> Microsoft Marketplace · SharePoint Store</span>
+          <h2 id="marketplace-title">Reviewed and approved by Microsoft. Install it straight from the SharePoint Store.</h2>
+          <p>PPM Compass passed Microsoft's validation review and is listed in Microsoft Marketplace. Your SharePoint administrator can add it to your tenant from the store in a few clicks, the same SPFx package you would otherwise upload yourself, still running only inside your SharePoint.</p>
+          <ul class="store-checks">
+            <li>Microsoft reviewed the package, listing and policies before approval</li>
+            <li>Install from the SharePoint Store or upload the package to your App Catalog</li>
+            <li>Your data stays in your tenant, whichever route you choose</li>
+          </ul>
+          <div class="store-band-cta">
+            <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="store-btn store-btn-primary">View in Microsoft Marketplace <span aria-hidden="true">↗</span></a>
+            <a href="/release-notes/" class="store-btn store-btn-ghost">What's in each version</a>
+          </div>
+        </div>
+        <div class="store-versions">
+          <div class="store-ver">
+            <div class="store-ver-label">In Microsoft Marketplace</div>
+            <div class="store-ver-num"><span data-ver="store">v1.9.0.2</span></div>
+            <div class="store-ver-text">Approved by Microsoft. The version IT departments can install from the SharePoint Store.</div>
+          </div>
+          <div class="store-ver store-ver-early">
+            <div class="store-ver-label">Early-adopter release (direct from us)</div>
+            <div class="store-ver-num"><span data-ver="latest">v1.9.2</span></div>
+            <div class="store-ver-text">Our newest features, 1–2 releases ahead of the store while Microsoft reviews each update. <a href="/release-notes/">Release notes →</a></div>
+          </div>
+        </div>
+      </div>
+      <p class="store-note">Being listed in Microsoft Marketplace means Microsoft reviewed and approved the offer for its store. Licensing, support and the product itself are provided by PPM Compass.</p>
     </div>
   </section>
 
@@ -703,6 +751,9 @@
           </h3>
           
           <div class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+            <p>
+              <strong>Reviewed and approved by Microsoft</strong> for Microsoft Marketplace: install it from the SharePoint Store (<span data-ver="store">v1.9.0.2</span>) or get the newest release (<span data-ver="latest">v1.9.2</span>) directly from us. <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline font-semibold">View the listing ↗</a>
+            </p>
             <p>
               Distinct business units (e.g. R&amp;D, Manufacturing, Commercial) can each run their own SharePoint site with separate governance.
             </p>

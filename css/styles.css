@@ -600,3 +600,46 @@ header nav > a, header nav > a > span, header nav > div > button > span { white-
 @media (min-width: 768px) and (max-width: 899px) {
   header:not(:has(#mobile-menu)) nav > a[href="/who-is-this-for/"] { display: none !important; }
 }
+
+/* Microsoft Marketplace listing: hero pill, homepage band and version cards.
+   Version numbers come from /js/store-version.js (static text in the HTML is the fallback). */
+.store-pill{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .5rem;border-radius:9999px;background:#fff;border:1px solid #bfdbfe;box-shadow:0 1px 2px rgba(15,23,42,.06);font-size:.8rem;font-weight:600;color:#0f172a;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease}
+.store-pill:hover{border-color:#2563eb;box-shadow:0 4px 14px -6px rgba(37,99,235,.45)}
+.store-pill-tag{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .55rem;border-radius:9999px;background:#2563eb;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.store-pill-arrow{color:#2563eb}
+.dark .store-pill{background:#0f172a;border-color:#1e3a8a;color:#f1f5f9}
+.dark .store-pill:hover{border-color:#60a5fa}
+.dark .store-pill-arrow{color:#60a5fa}
+.store-band{position:relative;overflow:hidden;border-radius:1.25rem;padding:2rem;background:linear-gradient(135deg,#0b1f4d 0%,#1a4fa0 60%,#2563eb 100%);color:#fff;box-shadow:0 24px 50px -24px rgba(15,23,42,.55)}
+@media (min-width:640px){.store-band{padding:2.5rem}}
+.store-band-grid{display:grid;gap:2rem;align-items:center}
+@media (min-width:900px){.store-band-grid{grid-template-columns:1.25fr 1fr}}
+.store-band-eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfdbfe}
+.store-band h2{margin-top:.6rem;font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.store-band p{margin-top:.9rem;font-size:.95rem;line-height:1.6;color:#dbeafe}
+.store-band-cta{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.store-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border-radius:.6rem;font-size:.85rem;font-weight:700;text-decoration:none;transition:background .15s ease}
+.store-btn-primary{background:#fff;color:#0b1f4d}
+.store-btn-primary:hover{background:#dbeafe}
+.store-btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.store-btn-ghost:hover{background:rgba(255,255,255,.1)}
+.store-checks{margin-top:1.1rem;display:grid;gap:.4rem;font-size:.85rem;color:#e0e7ff}
+.store-checks li{display:flex;gap:.5rem;align-items:flex-start}
+.store-checks li::before{content:"✓";font-weight:800;color:#86efac}
+.store-versions{display:grid;gap:.75rem}
+.store-ver{border-radius:.9rem;padding:1rem 1.1rem;background:#fff;border:1px solid #e2e8f0;color:#0f172a}
+.store-ver-label{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.store-ver-num{margin-top:.2rem;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:1.5rem;font-weight:800;color:#1d4ed8}
+.store-ver-text{margin-top:.25rem;font-size:.8rem;line-height:1.5;color:#475569}
+.store-ver-text a{color:#2563eb;font-weight:600}
+.store-ver-early .store-ver-num{color:#047857}
+.store-band .store-ver{background:rgba(255,255,255,.97);border-color:transparent}
+.dark .store-ver{background:#0f172a;border-color:#1e293b;color:#f1f5f9}
+.dark .store-ver-label{color:#94a3b8}
+.dark .store-ver-num{color:#60a5fa}
+.dark .store-ver-early .store-ver-num{color:#34d399}
+.dark .store-ver-text{color:#cbd5e1}
+.dark .store-ver-text a{color:#60a5fa}
+.dark .store-band .store-ver{background:rgba(15,23,42,.92)}
+@media (min-width:640px){.store-versions-row{grid-template-columns:1fr 1fr}}
+.store-note{font-size:.72rem;line-height:1.5;color:#bfdbfe;margin-top:.9rem}
