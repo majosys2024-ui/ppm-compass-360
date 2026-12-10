@@ -6,7 +6,7 @@
   var V = {
     store: 'v1.9.0.2',
     'store-date': '7 December 2026',
-    latest: 'v1.9.2'
+    latest: 'v1.9.2.1'
   };
   var URL = 'https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview';
   function apply() {
