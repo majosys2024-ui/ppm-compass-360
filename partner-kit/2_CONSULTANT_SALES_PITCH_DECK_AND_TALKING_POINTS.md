@@ -84,7 +84,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 * **Slide Title:** The PPM Solution Your Team Won't Hate Using
 * **Key Bullets:**
   * **100% Native Microsoft 365:** Runs directly inside your existing SharePoint Online environment.
-  * **5-Minute Deployment:** Pre-compiled SPFx solution package (`.sppkg`) uploaded to your tenant App Catalog.
+  * **Deployment in Under 10 Minutes:** Pre-compiled SPFx solution package (`.sppkg`) uploaded to your tenant App Catalog.
   * **Flat Per-Site Licensing:** Unlimited users and unlimited stakeholders with **zero per-seat fees**.
   * **Fast Adoption:** Intuitive Fluent UI design with zero training barriers.
 * **Visual Concept:** Hero screenshot of the PPM Compass 360 web part running on a modern SharePoint page.
@@ -176,7 +176,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 * **Key Milestones:**
   * **Week 1 (Days 1–5): Foundation & Calibration**
     * Day 1–2: Intake charter audit and portfolio taxonomy calibration.
-    * Day 3: Deploy `.sppkg` package to tenant App Catalog (5-minute IT setup).
+    * Day 3: Deploy `.sppkg` package to tenant App Catalog (IT setup in under 10 minutes).
     * Day 4–5: Cleanse and migrate existing spreadsheets into SharePoint.
   * **Week 2 (Days 6–10): Rollout & Enablement**
     * Day 6–7: Configure 4-way RAG and 3×3 risk tolerance thresholds.
