@@ -84,7 +84,7 @@
             "name": "How does flat-rate SharePoint PPM compare to per-user SaaS pricing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Enterprise SaaS PPM typically costs $30-$65 per user per month. For a 250-person organization, this equates to $90,000-$195,000 annually. A flat-rate SharePoint solution like PPM Compass 360 charges a single flat fee per site (e.g. 4,490 €/year) for unlimited users, typically 70% to 85% less over 3 years once internal rollout time is included."
+              "text": "Enterprise SaaS PPM typically costs $30-$65 per user per month. For a 250-person organization, this equates to $90,000-$195,000 annually. A flat-rate SharePoint solution like PPM Compass 360 charges a single flat fee per site (e.g. 4,490 €/year) for unlimited users, typically at least 75% less over 3 years, internal rollout time included."
             }
           },
           {
@@ -282,7 +282,7 @@
         <span>2. 3-Year TCO Financial Models: 100 &amp; 250 Users</span>
       </h2>
       <p>
-        The following models compare total 3-year costs across three common deployment architectures, including implementation, direct software licensing, and administrative overhead. <span class="block mt-2 text-xs text-slate-500 dark:text-slate-400"><strong>Assumptions:</strong> Power Apps editors (PMs) on Power Apps Premium at $20/user/month; reviewers on the cheapest suitable option, a $5/user/month per-app plan (with Microsoft 365 E5, Power BI dashboards for reviewers may cost nothing extra); internal staff time at about 650 €/day. Dollar list prices are shown roughly 1:1 in euros. Every option also needs internal time for governance design and training; it is counted in the PPM Compass column, which needs no partner implementation.</span>
+        The following models compare total 3-year costs across three common deployment architectures, including implementation, direct software licensing, and administrative overhead. <span class="block mt-2 text-xs text-slate-500 dark:text-slate-400"><strong>Assumptions:</strong> Power Apps editors (PMs) on Power Apps Premium at $20/user/month; reviewers on the cheapest suitable option, a $5/user/month per-app plan (with Microsoft 365 E5, Power BI dashboards for reviewers may cost nothing extra); internal staff time at about 650 €/day. Dollar list prices are shown roughly 1:1 in euros. PMO governance design (processes, roles, reporting rules) is needed with any tool and is not counted in any column. The PPM Compass column counts the internal time for configuration, project import and user training; it needs no partner implementation.</span>
       </p>
 
       <!-- Cohort 1: 100 Users -->
@@ -309,7 +309,7 @@
                 <td class="p-3 font-medium">Implementation &amp; Setup</td>
                 <td class="p-3 font-mono">25.000 €</td>
                 <td class="p-3 font-mono">35.000 € <span class="text-[10px] text-slate-400">(Solutions/ALM)</span></td>
-                <td class="p-3 font-mono font-semibold text-emerald-600 dark:text-emerald-400">5.000 € <span class="text-[10px] text-slate-400">(internal: governance design, data migration, training; ~8 days)</span></td>
+                <td class="p-3 font-mono font-semibold text-emerald-600 dark:text-emerald-400">1.500 € <span class="text-[10px] text-slate-400">(internal: configuration, project import, training; ~2 days)</span></td>
               </tr>
               <tr>
                 <td class="p-3 font-medium">Years 2 &amp; 3 Licenses</td>
@@ -327,13 +327,13 @@
                 <td class="p-3 text-slate-900 dark:text-white">Total 3-Year TCO</td>
                 <td class="p-3 font-mono text-rose-600 dark:text-rose-400">169.000 €</td>
                 <td class="p-3 font-mono text-purple-600 dark:text-purple-400">90.500 €</td>
-                <td class="p-3 font-mono text-emerald-600 dark:text-emerald-400 text-sm">24.470 €</td>
+                <td class="p-3 font-mono text-emerald-600 dark:text-emerald-400 text-sm">20.970 €</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="text-[11px] text-slate-500 text-right">
-          Net 3-year savings with Native SharePoint PPM: <strong>66.030 € to 144.530 € (73%–86% reduction)</strong>.
+          Net 3-year savings with Native SharePoint PPM: <strong>69.530 € to 148.030 € (77%–88% reduction)</strong>.
         </p>
       </div>
 
@@ -361,7 +361,7 @@
                 <td class="p-3 font-medium">Implementation &amp; Integrations</td>
                 <td class="p-3 font-mono">45.000 €</td>
                 <td class="p-3 font-mono">60.000 €</td>
-                <td class="p-3 font-mono font-semibold text-emerald-600 dark:text-emerald-400">8.000 € <span class="text-[10px] text-slate-400">(internal, ~12 days)</span></td>
+                <td class="p-3 font-mono font-semibold text-emerald-600 dark:text-emerald-400">2.500 € <span class="text-[10px] text-slate-400">(internal, ~4 days)</span></td>
               </tr>
               <tr>
                 <td class="p-3 font-medium">Admin &amp; Storage Overhead</td>
@@ -373,7 +373,7 @@
                 <td class="p-3 text-slate-900 dark:text-white">Total 3-Year TCO</td>
                 <td class="p-3 font-mono text-rose-600 dark:text-rose-400">390.000 €</td>
                 <td class="p-3 font-mono text-purple-600 dark:text-purple-400">172.000 €</td>
-                <td class="p-3 font-mono text-emerald-600 dark:text-emerald-400 text-sm">29.470 €</td>
+                <td class="p-3 font-mono text-emerald-600 dark:text-emerald-400 text-sm">23.970 €</td>
               </tr>
             </tbody>
           </table>
@@ -447,10 +447,10 @@
       <div class="p-6 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/80 space-y-3">
         <div class="font-bold text-emerald-900 dark:text-emerald-200 text-base">First-Year Payback:</div>
         <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-          For an organization with 150 users (30 PMs, 120 reviewers), deploying PPM Compass 360 at <strong>4.490 €/year flat</strong> avoids approximately <strong>14.400 €/year in Power Apps licenses</strong> or <strong>54.000 €/year in SaaS subscriptions</strong>, plus an estimated <strong>30.000 € in implementation consulting fees</strong>. It still takes about 5.000 € of internal time to roll out.
+          For an organization with 150 users (30 PMs, 120 reviewers), deploying PPM Compass 360 at <strong>4.490 €/year flat</strong> avoids approximately <strong>14.400 €/year in Power Apps licenses</strong> or <strong>54.000 €/year in SaaS subscriptions</strong>, plus an estimated <strong>30.000 € in implementation consulting fees</strong>. Rolling it out takes about 1.500 € of internal time.
         </p>
         <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 pt-1">
-          ✓ Year 1 net savings: about 35.000 € against Power Apps, about 74.500 € against SaaS<br>
+          ✓ Year 1 net savings: about 38.400 € against Power Apps, about 78.000 € against SaaS<br>
           ✓ Breakeven: within the first year
         </div>
       </div>
