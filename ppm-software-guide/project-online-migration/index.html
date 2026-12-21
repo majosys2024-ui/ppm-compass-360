@@ -191,11 +191,10 @@
       <ul class="text-xs sm:text-sm space-y-2 list-disc list-inside text-slate-700 dark:text-slate-300 pt-1">
         <li><strong>Projects, milestones, risks, money and people</strong> move into PPM Compass; tasks and Gantt charts stay in Microsoft Project or Planner.</li>
         <li><strong>Everything is pasted from Excel</strong> and checked row by row before anything is saved.</li>
-        <li><strong>You can start today</strong> with version 1.9.2.1: projects, risks and finance as described here, and milestones from Planner and Jira with our <a href="/support/planner-export/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Excel template</a>.</li>
-        <li><strong>Coming in version 1.10:</strong> paste exports from Microsoft Project, Planner and Jira with little or no preparation. PPM Compass will know their column names, date formats and status words, and keep only the milestone rows.</li>
+        <li><strong>Exports from Microsoft Project, Planner and Jira can be pasted</strong> with little or no preparation. PPM Compass knows their column names, date formats and status words, and keeps only the milestone rows.</li>
         <li><strong>Your data stays in your own SharePoint site</strong>: no Dataverse, no Power Apps licences, no API permissions, no calls outside your tenant.</li>
       </ul>
-      <p class="text-xs text-slate-600 dark:text-slate-400">Steps that need version 1.10 are marked <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">Coming in 1.10</span>. Everything else works with 1.9.2.1.</p>
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300"><strong>This guide is for PPM Compass 1.10, which is coming soon.</strong> <button type="button" onclick="openContactModal('Project Online Migration - 1.10', 'general')" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline cursor-pointer">Tell us if you plan to move</button> and we’ll let you know when it is out.</p>
     </div>
 
     <!-- Section 1 -->
@@ -219,7 +218,7 @@
             <tr><td class="p-3.5">Risks and issues (project sites)</td><td class="p-3.5"><strong>PPM Compass:</strong> risks and issues with likelihood, impact, owner and mitigation</td></tr>
             <tr><td class="p-3.5">Status reports</td><td class="p-3.5"><strong>PPM Compass:</strong> monthly status reports from your first month on; keep the old ones as an export</td></tr>
             <tr><td class="p-3.5">Cost and budget</td><td class="p-3.5"><strong>PPM Compass:</strong> Finance import (approved budget, actuals, plan for the year, OPEX/CAPEX)</td></tr>
-            <tr><td class="p-3.5">Resource assignments</td><td class="p-3.5"><strong>PPM Compass:</strong> monthly allocations per person, on the Team tab</td></tr>
+            <tr><td class="p-3.5">Resource assignments</td><td class="p-3.5"><strong>PPM Compass:</strong> monthly allocations per person, pasted on the Team tab</td></tr>
             <tr><td class="p-3.5">Timesheets</td><td class="p-3.5">Not in PPM Compass. Keep them in your time tracking or HR tool.</td></tr>
             <tr><td class="p-3.5">Enterprise custom fields and workflows</td><td class="p-3.5">Map the ones you need to PPM Compass fields (phase, portfolio, priority, strategy link); the rest stay in your archive</td></tr>
           </tbody>
@@ -251,7 +250,7 @@
       </h2>
       <ol class="space-y-3 list-decimal list-inside">
         <li>Open the <strong>Project Center</strong> export you saved from Project Online in Excel.</li>
-        <li>In Excel, add the columns PPM Compass needs that Project Online didn't have: <strong>Project Number</strong> (your own key, for example <span class="font-mono">MIG-101</span>), <strong>Project Type</strong> (one of your site's types) and <strong>Sponsor</strong> (an e-mail address). Rename <em>Owner</em> to <strong>Project Leader</strong> and replace the names in it with e-mail addresses. Rename <em>Project Start Date</em> to <strong>Start Date</strong> and <em>Project Finish Date</em> to <strong>Target End Date</strong>. Add <strong>State</strong> (<em>Running</em>, <em>Not Started</em>) for projects already under way.</li>
+        <li>In Excel, add the columns PPM Compass needs that Project Online didn't have: <strong>Project Number</strong> (your own key, for example <span class="font-mono">MIG-101</span>), <strong>Project Type</strong> (one of your site's types) and <strong>Sponsor</strong> (an e-mail address). Replace the names in <strong>Owner</strong> with e-mail addresses. Keep <em>Project Name</em>, <em>Project Start Date</em> and <em>Project Finish Date</em> as they are: PPM Compass reads these column names. Add <strong>State</strong> (<em>Running</em>, <em>Not Started</em>) for projects already under way.</li>
         <li>In PPM Compass, select <strong>New Project</strong>, then <strong>Several projects? Paste them from Excel →</strong>. Copy the rows (header row included), paste them and select <strong>Check</strong>. Every row is checked before anything is saved: unknown types, portfolios or people are named per row.</li>
       </ol>
     </section>
@@ -262,20 +261,22 @@
         <span>🏁</span>
         <span>4. Milestones from each schedule</span>
       </h2>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Today, with version 1.9.2.1</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
           <div class="font-bold text-slate-900 dark:text-white">Microsoft Project</div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">PPM Compass doesn’t open <span class="font-mono">.mpp</span> files, so save the schedule from Microsoft Project as an Excel workbook. Keep only the milestone rows. Name the columns <strong>Name</strong>, <strong>Baseline date</strong>, <strong>Forecast date</strong> (the finish date) and <strong>Actual date</strong>. Delete the other columns, including <em>ID</em> and <em>Milestone</em>. Clear cells that say <em>NA</em>, and make sure the dates are plain dates without a weekday.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">English or German. PPM Compass doesn’t open <span class="font-mono">.mpp</span> files, so open the file in Microsoft Project. Add the columns <em>Baseline Finish</em> and <em>Actual Finish</em>, and the <em>Milestone</em> flag if you like. Then select the whole table and copy it, or save it as an Excel workbook.</p>
         </div>
         <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div class="font-bold text-slate-900 dark:text-white">Planner and Jira</div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Paste the export into our Excel template. It finds the milestones, translates the status words and gives you rows ready to paste. See <a href="/support/planner-export/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">milestones from Planner or Jira</a>.</p>
+          <div class="font-bold text-slate-900 dark:text-white">Planner</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Use <em>Export plan to Excel</em>. Give your milestones the label <em>Milestone</em> in Planner, and only those rows are taken. Premium plans need a few more steps, or use our Excel template: see <a href="/support/planner-export/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">how to export from Planner</a>.</p>
+        </div>
+        <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="font-bold text-slate-900 dark:text-white">Jira</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Export the issues as CSV and open the file in Excel. Rows with the issue type <em>Milestone</em> are taken. The same <a href="/support/planner-export/#jira" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Excel template</a> works for Jira too.</p>
         </div>
       </div>
-      <p>Then open the project in PPM Compass, go to <strong>Milestones</strong>, select <strong>Import / update from Excel</strong> and paste the rows, header row included.</p>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">Paste the export as it is <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">Coming in 1.10</span></h3>
-      <p>Version 1.10 will know these tools' column names (<em>Task Name</em>, <em>Finish</em>, <em>Baseline Finish</em>, <em>Summary</em>, <em>Vorgangsname</em>, <em>Ende</em> …), dates (<span class="font-mono">Fri 18.12.26</span>, <span class="font-mono">18/Dec/26 12:00 AM</span>), empty baselines (<span class="font-mono">NA</span>, <span class="font-mono">NV</span>) and status words (<em>Done</em>, <em>In progress</em>). When the export marks its milestones (a Milestone column, the issue type, a label or a duration of 0), only those rows will be imported, and the screen will say how many other rows it left out.</p>
+      <p>Then open the project in PPM Compass, go to <strong>Milestones</strong>, select <strong>Import / update from Excel</strong> and paste the rows as they are, header row included.</p>
+      <p>PPM Compass knows these tools' column names (<em>Task Name</em>, <em>Finish</em>, <em>Baseline Finish</em>, <em>Summary</em>, <em>Vorgangsname</em>, <em>Ende</em> …), dates (<span class="font-mono">Fri 18.12.26</span>, <span class="font-mono">18/Dec/26 12:00 AM</span>), empty baselines (<span class="font-mono">NA</span>, <span class="font-mono">NV</span>) and status words (<em>Done</em>, <em>In progress</em>). When the export marks its milestones (a Milestone column, the issue type, a label or a duration of 0), only those rows are imported, and the screen says how many other rows it left out. If it doesn’t recognise a column, you choose what it is under <strong>Match columns</strong>.</p>
       <div class="p-5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/20 space-y-2 text-xs">
         <p><strong>Dates with slashes</strong> are read in your browser's date order (month first in the US, day first in most of Europe). Export the schedule from a computer with the same regional settings.</p>
         <p><strong>Pasting the same schedule again later</strong> updates the milestones PPM Compass already knows (forecast, actual date, status) instead of adding them twice.</p>
@@ -318,7 +319,7 @@
       </h2>
       <ul class="space-y-3 list-disc list-inside">
         <li><strong>Finance:</strong> switch on Settings → Finance import, download the template, fill in the approved budget, actuals and the plan for the year (OPEX and CAPEX), and paste it. Each import is kept as a period, so the history grows from now on.</li>
-        <li><strong>People:</strong> with Resource management on, enter the monthly percentages per person on the Team tab. Pasting a block of months from Excel is <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">coming in 1.10</span>.</li>
+        <li><strong>People:</strong> with Resource management on, the Team tab and My allocations work like a spreadsheet. Paste a block of monthly percentages from Excel per project.</li>
         <li><strong>Status:</strong> the first monthly status report starts the history in PPM Compass. Keep the Project Online status reports as an export (PDF or Excel) for reference.</li>
       </ul>
     </section>
@@ -329,7 +330,7 @@
         <span>🧪</span>
         <span>7. Try it with our example data</span>
       </h2>
-      <p>A small fictional portfolio, modelled on each tool’s export. Use it on a test site. With version 1.9.2.1 you can paste the two <em>Ready to paste</em> sheets, and use the Planner and Jira files with our Excel template. The Microsoft Project files show what you can paste as it is with version 1.10. The people in it (<span class="font-mono">@example.com</span>) don't exist on your site, so replace the e-mail addresses with real ones from your site before you paste.</p>
+      <p>A small fictional portfolio, modelled on each tool’s export. Use it on a test site, or after <strong>Load sample data</strong> (Settings → General). The people in it (<span class="font-mono">@example.com</span>) don't exist on your site, so replace the e-mail addresses with real ones from your site before you paste.</p>
       <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
         <table class="w-full text-left text-xs border-collapse">
           <thead>
