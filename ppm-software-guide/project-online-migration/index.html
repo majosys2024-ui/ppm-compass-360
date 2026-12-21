@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moving from Project Online to PPM Compass: Self-Service Migration Guide</title>
+  <meta name="description" content="Project Online was retired on 30 September 2026. Move your project portfolio (projects, milestones, risks, finance) into PPM Compass on your own SharePoint site by pasting from Excel. Step-by-step guide with example data." />
+  <meta name="keywords" content="Project Online retirement, Project Online migration, Project Online alternative, SharePoint PPM, migrate Project Online to SharePoint, Microsoft Project milestones import, Planner export, PPM Compass" />
+  <link rel="canonical" href="https://ppmcompass.com/ppm-software-guide/project-online-migration/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ppmcompass.com/ppm-software-guide/project-online-migration/" />
+  <meta property="og:title" content="Moving from Project Online to PPM Compass" />
+  <meta property="og:description" content="A self-service guide with example data: projects, milestones, risks and finance from Project Online into your own SharePoint site." />
+  <meta property="og:image" content="https://ppmcompass.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moving from Project Online to PPM Compass" />
+  <meta name="twitter:description" content="Self-service migration guide with example data for projects, milestones, risks and finance." />
+  <meta name="twitter:image" content="https://ppmcompass.com/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ppmcompass.com/ppm-software-guide/project-online-migration/#article",
+        "headline": "Moving from Project Online to PPM Compass",
+        "description": "Self-service guide for moving a Project Online portfolio into PPM Compass on SharePoint, with example data.",
+        "author": { "@type": "Organization", "name": "PPM Compass", "url": "https://ppmcompass.com/" },
+        "publisher": { "@type": "Organization", "name": "MonVogo Ventures Inc.", "url": "https://ppmcompass.com/" },
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "mainEntityOfPage": "https://ppmcompass.com/ppm-software-guide/project-online-migration/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ppmcompass.com/" },
+          { "@type": "ListItem", "position": 2, "name": "PPM Software Guide", "item": "https://ppmcompass.com/ppm-software-guide/" },
+          { "@type": "ListItem", "position": 3, "name": "Moving from Project Online", "item": "https://ppmcompass.com/ppm-software-guide/project-online-migration/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+</head>
+<body class="bg-[#fcfdfd] dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==================== CORPORATE HEADER ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <img src="/favicon.svg" alt="PPM Compass Logo" class="w-8 h-8 rounded-lg object-contain shadow-xs group-hover:scale-105 transition-transform" />
+        <div class="flex flex-col">
+          <span class="font-extrabold text-slate-900 dark:text-white tracking-tight text-base leading-none">
+            PPM <span class="text-blue-600 dark:text-blue-400 font-bold">Compass 360</span>
+          </span>
+          <span class="text-[10px] text-slate-500 font-medium tracking-wide mt-0.5">For Microsoft 365</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <a href="/products/ppm-compass-360/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Products</a>
+        <a href="/who-is-this-for/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Who It's For</a>
+        <a href="/#interactive-demo" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Interactive Demo</a>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-bold transition py-2 focus:outline-none cursor-pointer">
+            <span>Resources</span>
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute right-0 sm:left-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl py-2 overflow-hidden">
+              <a href="/pricing/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>Pricing &amp; Licensing</span>
+                <span class="text-[10px] text-slate-400 font-normal">Flat site tier</span>
+              </a>
+              <a href="/release-notes/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>Release Notes</span>
+                <span class="text-[10px] text-slate-400 font-normal">Changelog</span>
+              </a>
+              <a href="/ppm-software-guide/" class="flex items-center justify-between px-4 py-2 bg-blue-50/60 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold">
+                <span>PPM Software Guide</span>
+                <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Pillar</span>
+              </a>
+              <a href="/blog/the-automation-trap/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>The Automation Trap</span>
+                <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">Article</span>
+              </a>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+              <a href="/support/" class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                Support &amp; Deployment
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openContactModal('Project Online Migration - Evaluation', 'trial')" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-xs cursor-pointer">
+          Start Free Evaluation
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2">
+      <a href="/products/ppm-compass-360/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">PPM Compass 360</a>
+      <a href="/who-is-this-for/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Who It's For</a>
+      <a href="/#interactive-demo" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Interactive Demo</a>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+        <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Resources</span>
+        <a href="/pricing/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Pricing &amp; Licensing</a>
+        <a href="/release-notes/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Release Notes</a>
+        <a href="/ppm-software-guide/" class="block px-3 py-1.5 rounded-md font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 text-xs">PPM Software Guide</a>
+        <a href="/support/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Support</a>
+      </div>
+      <button type="button" onclick="openContactModal('Mobile Menu - Free Evaluation', 'trial')" class="w-full px-3 py-2 rounded-md font-bold text-center bg-blue-600 text-white text-xs mt-3 cursor-pointer">
+        Start Free Evaluation
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ==================== BREADCRUMBS ==================== -->
+  <div class="bg-slate-50 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800/80 py-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <a href="/" class="hover:text-blue-600 dark:hover:text-blue-400">Home</a>
+        <span>›</span>
+        <a href="/ppm-software-guide/" class="hover:text-blue-600 dark:hover:text-blue-400">PPM Software Guide</a>
+        <span>›</span>
+        <span class="text-slate-900 dark:text-white font-medium">Moving from Project Online</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="pt-12 sm:pt-16 pb-10 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-blue-50/40 via-white to-white dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-[11px] font-bold uppercase tracking-wider mb-6">
+        <span>🧭</span>
+        <span>Migration Guide · Self-Service</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.18]">
+        Moving from Project Online to PPM Compass
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
+        Microsoft retired Project Online on 30 September 2026. Detailed schedules move to Microsoft Project or Planner, but the <strong>portfolio view</strong> goes with neither of them. This guide moves it into your own SharePoint site in an afternoon, by pasting from Excel. No scripts and no migration tool.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+        <span>⏱️ 8 min read</span>
+        <span>·</span>
+        <span>Updated December 2026</span>
+        <span>·</span>
+        <a href="#example-data" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Download the example data ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+
+    <!-- Summary Box -->
+    <div class="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/80 space-y-3">
+      <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-base">
+        <span>⚡</span>
+        <h2>In short</h2>
+      </div>
+      <ul class="text-xs sm:text-sm space-y-2 list-disc list-inside text-slate-700 dark:text-slate-300 pt-1">
+        <li><strong>Projects, milestones, risks, money and people</strong> move into PPM Compass; tasks and Gantt charts stay in Microsoft Project or Planner.</li>
+        <li><strong>Everything is pasted from Excel</strong> and checked row by row before anything is saved.</li>
+        <li><strong>You can start today</strong> with version 1.9.2.1: projects, risks and finance as described here, and milestones from Planner and Jira with our <a href="/support/planner-export/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Excel template</a>.</li>
+        <li><strong>Coming in version 1.10:</strong> paste exports from Microsoft Project, Planner and Jira with little or no preparation. PPM Compass will know their column names, date formats and status words, and keep only the milestone rows.</li>
+        <li><strong>Your data stays in your own SharePoint site</strong>: no Dataverse, no Power Apps licences, no API permissions, no calls outside your tenant.</li>
+      </ul>
+      <p class="text-xs text-slate-600 dark:text-slate-400">Steps that need version 1.10 are marked <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">Coming in 1.10</span>. Everything else works with 1.9.2.1.</p>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🗺️</span>
+        <span>1. What moves where</span>
+      </h2>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
+              <th class="p-3.5 font-bold">In Project Online</th>
+              <th class="p-3.5 font-bold">After the move</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr><td class="p-3.5">Project list (Project Center)</td><td class="p-3.5"><strong>PPM Compass:</strong> projects with type, phase, dates, sponsor and project leader</td></tr>
+            <tr><td class="p-3.5">Milestones in each schedule</td><td class="p-3.5"><strong>PPM Compass:</strong> milestones with baseline, forecast and actual dates</td></tr>
+            <tr><td class="p-3.5">Tasks, dependencies, Gantt</td><td class="p-3.5"><strong>Microsoft Project or Planner</strong> (PPM Compass is for steering, not task tracking)</td></tr>
+            <tr><td class="p-3.5">Risks and issues (project sites)</td><td class="p-3.5"><strong>PPM Compass:</strong> risks and issues with likelihood, impact, owner and mitigation</td></tr>
+            <tr><td class="p-3.5">Status reports</td><td class="p-3.5"><strong>PPM Compass:</strong> monthly status reports from your first month on; keep the old ones as an export</td></tr>
+            <tr><td class="p-3.5">Cost and budget</td><td class="p-3.5"><strong>PPM Compass:</strong> Finance import (approved budget, actuals, plan for the year, OPEX/CAPEX)</td></tr>
+            <tr><td class="p-3.5">Resource assignments</td><td class="p-3.5"><strong>PPM Compass:</strong> monthly allocations per person, on the Team tab</td></tr>
+            <tr><td class="p-3.5">Timesheets</td><td class="p-3.5">Not in PPM Compass. Keep them in your time tracking or HR tool.</td></tr>
+            <tr><td class="p-3.5">Enterprise custom fields and workflows</td><td class="p-3.5">Map the ones you need to PPM Compass fields (phase, portfolio, priority, strategy link); the rest stay in your archive</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🧰</span>
+        <span>2. Before you start</span>
+      </h2>
+      <ol class="space-y-3 list-decimal list-inside">
+        <li><strong>Install PPM Compass</strong> on a SharePoint communication site (30-day trial, no key needed) and run <strong>Setup</strong> once (Site Owner Tools → Health &amp; Setup). See <a href="/support/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Support &amp; Deployment</a>.</li>
+        <li><strong>Project types and phases.</strong> PPM Compass starts with three types (PRO, ORG, RES) and their phases. Rename them, or add your own in Site Owner Tools, before you import.</li>
+        <li><strong>Portfolios.</strong> If you group projects by portfolio, set the portfolios up first: the import checks every value.</li>
+        <li><strong>People.</strong> Sponsors, project leaders and risk owners are looked up on the site by e-mail address. Add them to the site's Members first.</li>
+        <li><strong>Collect the exports you kept.</strong> Project Online was retired on 30 September 2026, and Microsoft says its data can no longer be reached there. This guide works with exports saved before that date: the project list, the schedules, the risks and issues lists. Microsoft Project desktop still opens the <span class="font-mono">.mpp</span> files you saved, so you can export schedules from there.</li>
+        <li><strong>Not sure your export fits?</strong> Send us a small sample as Excel, CSV or XML, without names or confidential content, and we’ll help you map the columns.</li>
+      </ol>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>📁</span>
+        <span>3. Projects</span>
+      </h2>
+      <ol class="space-y-3 list-decimal list-inside">
+        <li>Open the <strong>Project Center</strong> export you saved from Project Online in Excel.</li>
+        <li>In Excel, add the columns PPM Compass needs that Project Online didn't have: <strong>Project Number</strong> (your own key, for example <span class="font-mono">MIG-101</span>), <strong>Project Type</strong> (one of your site's types) and <strong>Sponsor</strong> (an e-mail address). Rename <em>Owner</em> to <strong>Project Leader</strong> and replace the names in it with e-mail addresses. Rename <em>Project Start Date</em> to <strong>Start Date</strong> and <em>Project Finish Date</em> to <strong>Target End Date</strong>. Add <strong>State</strong> (<em>Running</em>, <em>Not Started</em>) for projects already under way.</li>
+        <li>In PPM Compass, select <strong>New Project</strong>, then <strong>Several projects? Paste them from Excel →</strong>. Copy the rows (header row included), paste them and select <strong>Check</strong>. Every row is checked before anything is saved: unknown types, portfolios or people are named per row.</li>
+      </ol>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🏁</span>
+        <span>4. Milestones from each schedule</span>
+      </h2>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Today, with version 1.9.2.1</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="font-bold text-slate-900 dark:text-white">Microsoft Project</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">PPM Compass doesn’t open <span class="font-mono">.mpp</span> files, so save the schedule from Microsoft Project as an Excel workbook. Keep only the milestone rows. Name the columns <strong>Name</strong>, <strong>Baseline date</strong>, <strong>Forecast date</strong> (the finish date) and <strong>Actual date</strong>. Delete the other columns, including <em>ID</em> and <em>Milestone</em>. Clear cells that say <em>NA</em>, and make sure the dates are plain dates without a weekday.</p>
+        </div>
+        <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <div class="font-bold text-slate-900 dark:text-white">Planner and Jira</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Paste the export into our Excel template. It finds the milestones, translates the status words and gives you rows ready to paste. See <a href="/support/planner-export/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">milestones from Planner or Jira</a>.</p>
+        </div>
+      </div>
+      <p>Then open the project in PPM Compass, go to <strong>Milestones</strong>, select <strong>Import / update from Excel</strong> and paste the rows, header row included.</p>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">Paste the export as it is <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">Coming in 1.10</span></h3>
+      <p>Version 1.10 will know these tools' column names (<em>Task Name</em>, <em>Finish</em>, <em>Baseline Finish</em>, <em>Summary</em>, <em>Vorgangsname</em>, <em>Ende</em> …), dates (<span class="font-mono">Fri 18.12.26</span>, <span class="font-mono">18/Dec/26 12:00 AM</span>), empty baselines (<span class="font-mono">NA</span>, <span class="font-mono">NV</span>) and status words (<em>Done</em>, <em>In progress</em>). When the export marks its milestones (a Milestone column, the issue type, a label or a duration of 0), only those rows will be imported, and the screen will say how many other rows it left out.</p>
+      <div class="p-5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/20 space-y-2 text-xs">
+        <p><strong>Dates with slashes</strong> are read in your browser's date order (month first in the US, day first in most of Europe). Export the schedule from a computer with the same regional settings.</p>
+        <p><strong>Pasting the same schedule again later</strong> updates the milestones PPM Compass already knows (forecast, actual date, status) instead of adding them twice.</p>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>⚠️</span>
+        <span>5. Risks and issues</span>
+      </h2>
+      <p>Open each project site's <strong>Risks</strong> (and <strong>Issues</strong>) list you exported to Excel. Project Online uses numbers where PPM Compass uses words, so convert them in Excel:</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
+              <th class="p-3.5 font-bold">Project Online</th>
+              <th class="p-3.5 font-bold">PPM Compass</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr><td class="p-3.5">Probability 0–33 % / 34–66 % / 67–100 %</td><td class="p-3.5">Likelihood <em>Low</em> / <em>Medium</em> / <em>High</em></td></tr>
+            <tr><td class="p-3.5">Impact 1–3 / 4–6 / 7–10</td><td class="p-3.5">Impact <em>Low</em> / <em>Medium</em> / <em>High</em></td></tr>
+            <tr><td class="p-3.5">Status <em>(1) Active</em></td><td class="p-3.5"><em>Open</em> (or <em>Mitigating</em> when the mitigation has started)</td></tr>
+            <tr><td class="p-3.5">Status <em>(2) Postponed</em></td><td class="p-3.5"><em>Monitoring</em></td></tr>
+            <tr><td class="p-3.5">Status <em>(3) Closed</em></td><td class="p-3.5"><em>Closed</em> (add the date resolved)</td></tr>
+            <tr><td class="p-3.5">Category <em>(1) Category1</em> …</td><td class="p-3.5">One of your site's risk categories</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Add a <strong>Type</strong> column (<em>Risk</em> or <em>Issue</em>) and use e-mail addresses for <strong>Owner</strong>. Then open the project, go to <strong>Risks &amp; Issues</strong>, select <strong>Import / update from Excel</strong> and paste the rows. A rating is suggested from likelihood and impact when you leave it empty. Anything the risk form would ask for and the export lacks is flagged for the next status report.</p>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>💶</span>
+        <span>6. Money, people and status</span>
+      </h2>
+      <ul class="space-y-3 list-disc list-inside">
+        <li><strong>Finance:</strong> switch on Settings → Finance import, download the template, fill in the approved budget, actuals and the plan for the year (OPEX and CAPEX), and paste it. Each import is kept as a period, so the history grows from now on.</li>
+        <li><strong>People:</strong> with Resource management on, enter the monthly percentages per person on the Team tab. Pasting a block of months from Excel is <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 text-[10px] font-bold whitespace-nowrap">coming in 1.10</span>.</li>
+        <li><strong>Status:</strong> the first monthly status report starts the history in PPM Compass. Keep the Project Online status reports as an export (PDF or Excel) for reference.</li>
+      </ul>
+    </section>
+
+    <!-- Section 7: Example data -->
+    <section id="example-data" class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🧪</span>
+        <span>7. Try it with our example data</span>
+      </h2>
+      <p>A small fictional portfolio, modelled on each tool’s export. Use it on a test site. With version 1.9.2.1 you can paste the two <em>Ready to paste</em> sheets, and use the Planner and Jira files with our Excel template. The Microsoft Project files show what you can paste as it is with version 1.10. The people in it (<span class="font-mono">@example.com</span>) don't exist on your site, so replace the e-mail addresses with real ones from your site before you paste.</p>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
+              <th class="p-3.5 font-bold">File</th>
+              <th class="p-3.5 font-bold">What it is</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr><td class="p-3.5"><a href="example-data/01_ProjectOnline_Project_List.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Project Online project list</a></td><td class="p-3.5">A Project Center export (<em>As exported</em>) and the same list ready to paste (<em>Ready to paste</em>)</td></tr>
+            <tr><td class="p-3.5"><a href="example-data/02_MS_Project_Schedule_EN.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Microsoft Project schedule (English)</a></td><td class="p-3.5">Tasks and milestones, US dates, <em>Milestone</em> flag</td></tr>
+            <tr><td class="p-3.5"><a href="example-data/03_MS_Project_Terminplan_DE.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Microsoft Project Terminplan (German)</a></td><td class="p-3.5">The same in German, with <em>NV</em> for missing dates</td></tr>
+            <tr><td class="p-3.5"><a href="example-data/04_Planner_Export.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Planner export</a></td><td class="p-3.5">A plan export with <em>Milestone</em> labels</td></tr>
+            <tr><td class="p-3.5"><a href="example-data/05_Jira_Export.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Jira export</a></td><td class="p-3.5">Issues with the issue type <em>Milestone</em></td></tr>
+            <tr><td class="p-3.5"><a href="example-data/06_ProjectOnline_Risks.xlsx" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Project Online risks</a></td><td class="p-3.5">A risks list as exported, and converted ready to paste</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-center">
+        <a href="PPM_Compass_Project_Online_example_data.zip" class="inline-flex items-center px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-xs">Download all six files (.zip)</a>
+      </div>
+    </section>
+
+    <!-- CTA Evaluation Box -->
+    <div class="p-8 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center space-y-4 shadow-xl">
+      <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+        Questions while moving?
+      </h3>
+      <p class="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto leading-relaxed">
+        Try PPM Compass in your own Microsoft 365 tenant with the 30-day trial, and write to us if something in your Project Online export doesn't fit.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="openContactModal('Project Online Migration - Footer CTA', 'trial')" class="px-6 py-3 rounded-lg bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition shadow-sm cursor-pointer">
+          Request a Free Evaluation →
+        </button>
+        <a href="/support/" class="px-5 py-3 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white font-semibold text-xs border border-blue-400/40 transition">
+          Support &amp; Deployment
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ==================== CORPORATE FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <img src="/favicon.svg" alt="PPM Compass Logo" class="w-5 h-5 object-contain" />
+          <span class="font-extrabold text-slate-900 dark:text-white">PPM Compass 360</span>
+          <span class="text-slate-400">·</span>
+          <span class="text-slate-500">Project Portfolio Management inside Microsoft 365 by MonVogo Ventures Inc.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-slate-500">
+          <a href="/products/ppm-compass-360/" class="hover:underline">Product Details</a>
+          <span>·</span>
+          <a href="/strategy/" class="hover:underline">Strategy</a>
+          <span>·</span>
+          <a href="/who-is-this-for/" class="hover:underline">Who It's For</a>
+          <span>·</span>
+          <a href="/pricing/" class="hover:underline">Pricing &amp; Licensing</a>
+          <span>·</span>
+          <a href="/release-notes/" class="hover:underline">Release Notes</a>
+          <span>·</span>
+          <a href="/ppm-software-guide/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">PPM Guide</a>
+          <span>·</span>
+          <a href="/support/" class="hover:underline">Support</a>
+          <span>·</span>
+          <a href="/security/" class="hover:underline">Security</a>
+          <span>·</span>
+          <a href="/privacy/" class="hover:underline">Privacy Policy</a>
+          <span>·</span>
+          <button type="button" onclick="ppmConsent.open()" class="hover:underline cursor-pointer">Cookie settings</button>
+          <span>·</span>
+          <a href="/terms/" class="hover:underline">Terms of Use</a>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center text-slate-400 text-[11px]">
+        © 2026 PPM Compass 360 · A product of MonVogo Ventures Inc. All rights reserved. Microsoft 365, SharePoint, and Power Apps are trademarks of Microsoft Corporation.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONTACT / EVALUATION MODAL ==================== -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative text-left">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Request a Free Evaluation</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">We typically respond within 24 hours.</p>
+        </div>
+        <button onclick="closeContactModal()" class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form action="https://api.web3forms.com/submit" method="POST" id="lead-form" class="mt-5 space-y-4 text-xs">
+        <input type="hidden" name="access_key" value="c913267c-6c38-4480-bd78-2b5b253a79d5" />
+        <input type="hidden" name="subject" id="form-subject" value="Evaluation Request - Project Online Migration Guide" />
+        <input type="hidden" name="from_name" value="PPM Compass 360 Portal" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Name *</label>
+            <input type="text" name="name" required placeholder="Jane Doe" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Work Email *</label>
+            <input type="email" name="email" required placeholder="jane@company.com" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Company / Organization</label>
+            <input type="text" name="company" placeholder="Acme Corp" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Preferred Option</label>
+            <select id="modal-plan-select" name="role" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="trial" selected>Free Evaluation (Locks in 10% Discount)</option>
+              <option value="general">Architecture Inquiry</option>
+              <option value="1year">PPM Compass Site License (4.490 €/yr · 4.040 € with 2026 Trial)</option>
+              <option value="3year">Multi-Year Options / Custom Discussion</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Question or Evaluation Focus</label>
+          <textarea name="message" rows="3" placeholder="Tell us about your portfolio size, Microsoft 365 setup, or questions..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button id="modal-submit-btn" type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+            Submit Request →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    function openContactModal(subject, plan) {
+      const modal = document.getElementById('contact-modal');
+      const subjInput = document.getElementById('form-subject');
+      const planSelect = document.getElementById('modal-plan-select');
+      if (subjInput && subject) subjInput.value = subject;
+      if (planSelect && plan) planSelect.value = plan;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
