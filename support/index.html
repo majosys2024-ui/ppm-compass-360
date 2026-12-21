@@ -298,9 +298,34 @@
     </div>
 
     <a href="/support/planner-export/" class="block mb-8 p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 transition">
-      <span class="font-bold text-sm text-slate-900 dark:text-white">How to export milestones from Planner →</span>
-      <span class="block mt-1 text-xs text-slate-600 dark:text-slate-300">With a free Excel template for basic and premium plans.</span>
+      <span class="font-bold text-sm text-slate-900 dark:text-white">How to bring in milestones from Planner or Jira →</span>
+      <span class="block mt-1 text-xs text-slate-600 dark:text-slate-300">With a free Excel template for Planner basic, Planner premium and Jira.</span>
     </a>
+
+    <!-- ==================== POWER AUTOMATE FLOWS ==================== -->
+    <div id="flows" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs mb-16">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">E-mail notifications</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">Ready-made Power Automate flows</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-2 text-sm leading-relaxed">PPM Compass itself sends no e-mail. If you want notifications, ask us for these flows. We prepare them with your site and list names, and they run in your own Microsoft 365 under an account you choose.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 text-xs">
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">Change Request Decision</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">E-mails the approver chosen on the request when a decision is needed, and tells the project leader when it is approved or rejected.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">Status Report Reminder</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">Reminds the project leader when a status report is due or overdue. Projects on hold are left out.</p>
+        </div>
+        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-sm text-slate-900 dark:text-white">Status Report Submitted</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">Tells the sponsor when a status report is submitted, and again when a reopened report is resubmitted.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-slate-600 dark:text-slate-300">Need a different notification? Tell us what should trigger it and who should get it. We build and test more flows on request.</p>
+      <button type="button" onclick="openContactModal('Power Automate Flows', 'general')" class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition cursor-pointer">Request the flows</button>
+    </div>
 
     <!-- ==================== 5-STEP DEPLOYMENT GUIDE ==================== -->
     <div id="deployment" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xs mb-16">
@@ -315,7 +340,7 @@
         <div class="mb-8 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <p class="font-bold text-slate-900 dark:text-white">Two ways to get the package</p>
           <p class="mt-1.5"><strong>Option A: Microsoft Marketplace (SharePoint Store), <span data-ver="store">v1.9.0.2</span>.</strong> Listed after Microsoft's marketplace certification. Open the <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 font-semibold underline">PPM Compass listing</a> and choose <strong>Get it now</strong>, or find PPM Compass under <strong>SharePoint Store</strong> in your tenant's Apps site. Once it is in your App Catalog, continue with step 3 below.</p>
-          <p class="mt-1.5"><strong>Option B: direct package from us, <span data-ver="latest">v1.10</span> (early-adopter release).</strong> The newest version, usually 1–2 releases ahead of the store. Follow steps 1–2 to upload it.</p>
+          <p class="mt-1.5"><strong>Option B: direct package from us, <span data-ver="latest">v1.9.2.1</span> (early-adopter release).</strong> The newest version, usually 1–2 releases ahead of the store. Follow steps 1–2 to upload it.</p>
           <p class="mt-1.5 text-slate-500 dark:text-slate-400">Either way, the 30-day trial starts at first setup; a license key from us unlocks it afterwards.</p>
         </div>
       </div>
@@ -470,7 +495,7 @@
         <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <h4 class="font-bold text-slate-900 dark:text-white text-sm">Are approval workflows and email reminders supported?</h4>
           <p class="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-xs">
-            <strong>Yes.</strong> Change request approval works in the app itself (switch it on in Settings). The app sends no e-mail, so notifications and reminders (for example, a monthly status report deadline) run as <strong>Power Automate</strong> flows on the PPM lists, which you set up with standard Microsoft 365 licences and no premium connectors.
+            <strong>Yes.</strong> Change request approval works in the app itself (switch it on in Settings). The app sends no e-mail, so notifications and reminders (for example, a monthly status report deadline) run as <strong>Power Automate</strong> flows on the PPM lists, with standard Microsoft 365 licences and no premium connectors. <a href="#flows" class="text-blue-600 dark:text-blue-400 underline font-semibold">Ask us for the ready-made flows</a>, or build your own.
           </p>
         </div>
 
