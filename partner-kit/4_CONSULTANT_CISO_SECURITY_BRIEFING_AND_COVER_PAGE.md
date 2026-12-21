@@ -16,7 +16,7 @@ Most Project Portfolio Management (PPM) solutions operate as third-party Softwar
 
 **PPM Compass 360 takes the opposite architectural approach:**
 * **100% In-Tenant Execution:** The solution is packaged as a standard Microsoft SharePoint Framework (SPFx) web part (`ppm-compass-360.sppkg`).
-* **Zero External Data Egress:** All project data, milestone schedules, risks, and financial figures remain strictly inside your existing Microsoft 365 SharePoint Online tenant.
+* **No Data Sent Out by the App:** All project data, milestone schedules, risks, and financial figures are stored in your existing Microsoft 365 SharePoint Online tenant. Data leaves it only when a user saves an Excel, PowerPoint or PDF export.
 * **No Vendor Cloud Infrastructure:** There are **zero external databases, zero background alerting servers, zero tracking pixels, and zero third-party telemetry endpoints**.
 * **Existing Identity & Compliance Boundaries:** All user authentication, data residency, retention, and encryption are governed 100% by your existing Microsoft 365 security perimeter, Azure Active Directory (Entra ID), and conditional access policies.
 
@@ -36,58 +36,32 @@ Most Project Portfolio Management (PPM) solutions operate as third-party Softwar
 
 ---
 
-## 3. Principle of Least Privilege: The "Zero Members" Permission Architecture
+## 3. Permission Model
 
-A common security vulnerability in legacy SharePoint applications is requiring regular users to belong to the broad "Members" or "Contribute" site group, exposing site pages, documents, and other lists to accidental deletion or tampering.
+SharePoint permissions decide what each person can do. The app never has more rights than the signed-in user. It runs on a dedicated communication site with the standard groups:
 
-PPM Compass 360 implements a strictly governed **Least-Privilege Security Model**:
-1. **Everyone Belongs to the Read-Only "Visitors" Group:**
-   * All regular project leaders, team members, and executive stakeholders are added exclusively to the native SharePoint read-only **Visitors** group.
-   * Standard users have **zero permission** to modify site pages, create libraries, or alter site navigation.
-2. **Automated Broken Role Inheritance on Operational Lists:**
-   * The application's built-in Site Owner administrative engine automatically breaks permission inheritance on the internal operational lists (`PPM_APP_*`).
-   * Project Leaders are dynamically granted scoped Contribute rights exclusively to the specific project items they own in `PPM_APP_Projects`, enforced programmatically through the application UI.
-3. **Hidden Underlying Lists:**
-   * Operational lists are marked `Hidden = true` from SharePoint Site Contents and Quick Launch navigation, preventing regular users from bypassing the governed user interface or altering list schemas directly.
-4. **Finance Separation of Duties:**
-   * The `PPM_APP_Financials` list is isolated with independent permissions, allowing central Finance/Controlling to publish approved budgets while restricting project managers to read-only visibility.
+* **Site Owners:** Full Control. They run Setup, change settings and permissions, and are the only ones who can delete data.
+* **Site Members:** add and edit project data, without delete.
+* **Site Visitors:** read. The finance list can be hidden from them. They can write only to a few lists, for example lessons.
+
+A Site Owner applies these rights in the app under **Security**. The recommended settings also hide the lists from Site Contents and exclude them from search.
+
+**Tell the client's IT team plainly:** rules inside the app, such as "only the project leader edits this project", are not a security boundary. Someone with edit rights on a list can change its items directly in SharePoint; version history records it.
 
 ---
 
-## 4. Deep-Dive Security Documentation Reference
+## 4. Security Documentation
 
-To support your comprehensive technical and security architecture review, your implementation partner has provided four (4) exhaustive architectural specifications:
-
-```
-it-docs/
-├── 1_PORTFOLIO365_ARCHITECTURE_AND_SECURITY_WHITEPAPER.md
-│   └── Complete architectural blueprint, component-level data flows, REST API endpoints, 
-│       permission matrix, storage retention caps, and compliance attestations.
-│
-├── 2_SECOPS_NETWORK_AND_PACKAGE_AUDIT_PLAYBOOK.md
-│   └── Step-by-step verification guide for network engineers to inspect browser DevTools, 
-│       confirm zero outbound HTTP requests, unpack .sppkg, and verify SHA-256 package hashes.
-│
-├── 3_SDLC_AND_RELEASE_MANAGEMENT_SPECIFICATION.md
-│   └── Software development lifecycle, automated unit testing suite (220+ tests), 
-│       static analysis policies, vulnerability scanning, and semantic versioning controls.
-│
-└── 4_INTERNAL_IT_SECURITY_AND_COMPLIANCE_FAQ.md
-    └── 20 direct answers to CISO, SecOps, and IT Admin questions regarding GDPR, data loss 
-        prevention (DLP), conditional access, list version caps, and disaster recovery.
-```
+The current information for IT (version 1.10) is one page: <https://ppmcompass.com/it-docs/>. It covers data flow, permissions, storage, Copilot, components, installation and updates. More detail is available on request from support@ppmcompass.com.
 
 ---
 
-## 5. 5-Minute SecOps Verification Procedure
+## 5. Quick Check for SecOps
 
-Your SecOps or network security team can verify our zero-egress architecture in less than 5 minutes using any standard web browser:
-
-1. Open the [PPM Compass 360 Interactive Demo](file:///Users/manu/Antigravity/Project1/website/index.html#interactive-demo) or deploy the evaluation `.sppkg` package to an isolated SharePoint test site.
-2. Open **Browser Developer Tools** (`F12` or `Cmd+Option+I`) and select the **Network** tab.
-3. Check the **Preserve log** checkbox and filter by `Fetch/XHR`.
-4. Interact with the application: toggle tabs, click projects, update RAG statuses, and filter the 3×3 risk matrix.
-5. **Verify:** Every single network request is directed exclusively to `*.sharepoint.com` over HTTPS. **Zero requests are dispatched to any external domain or third-party server.**
+1. Install the evaluation package on a SharePoint test site.
+2. Open the browser's developer tools (`F12`) and select the **Network** tab. Switch on **Preserve log**.
+3. Use the app: open projects, change a rating, filter the risk matrix.
+4. The app's data requests go to your own SharePoint site (`/_api/...`). SharePoint itself also loads Microsoft's page resources, for example from `*.cdn.office.net`. No request goes to the vendor.
 
 ---
 

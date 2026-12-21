@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>PPM Compass 1.10: information for IT</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  body{margin:0;background:#f6f8fb;color:#1f2937;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 6px;color:#1b3a6b}
+  h2{font-size:19px;margin:36px 0 10px;color:#1b3a6b}
+  p,ul{margin:0 0 12px} ul{padding-left:20px} li{margin:4px 0}
+  .meta{color:#4b5563;font-size:14px}
+  .note{background:#eaf1fc;border-radius:8px;padding:12px 16px;margin:18px 0}
+  .wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid #dbe2ec}
+  thead th{background:#eef2f8} tbody th{width:30%;font-weight:600}
+  code{font-size:14px;background:#eef2f8;padding:1px 4px;border-radius:4px}
+  a{color:#1a4fa0}
+  @media print{body{background:#fff;font-size:12px}main{padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>PPM Compass 1.10: information for IT</h1>
+<p class="meta">Package 1.10.0.0 · as of 21 December 2026 · Publisher: MonVogo Ventures Inc., Ottawa, Canada</p>
+<p class="note">Version 1.10 is coming soon; the current release is 1.9.2.1. This page is the publisher's own description, not a certification.</p>
+
+<h2>At a glance</h2>
+<div class="wrap"><table><tbody>
+<tr><th>What it is</th><td>One SharePoint Framework (SPFx) web part, delivered as an <code>.sppkg</code> file of about 1.2 MB. It runs in the user's browser on a SharePoint Online page.</td></tr>
+<tr><th>API permissions</th><td>None. No Microsoft Graph or Entra ID permissions, no app registration, no service account.</td></tr>
+<tr><th>Where the data is</th><td>In SharePoint lists on the site where the app is installed, in your own tenant.</td></tr>
+<tr><th>Connections made by the app</th><td>Only to that SharePoint site. No telemetry, licence server, AI service or vendor server.</td></tr>
+<tr><th>Vendor access</th><td>None. The app gives the publisher no credentials and no channel to your data.</td></tr>
+<tr><th>Custom script</th><td>Not needed.</td></tr>
+<tr><th>Not supported</th><td>SharePoint Server (on-premises), and running as a Teams app or tab.</td></tr>
+</tbody></table></div>
+
+<h2>Data flow</h2>
+<ul>
+<li>The code is inside the package and is served from your App Catalog, or from Microsoft's Office 365 CDN if your tenant uses it.</li>
+<li>The app reads and writes the site's lists through SharePoint REST, with the signed-in user's own session. Your sign-in, MFA and Conditional Access rules apply.</li>
+<li>SharePoint itself loads Microsoft's own page resources, as on every modern page.</li>
+<li>Excel, PowerPoint and PDF files are created in the browser and saved to the user's device. A Site Owner can limit who may export.</li>
+<li>Links to ppmcompass.com open only when someone clicks them. During the trial, <em>Request licence</em> opens a prepared e-mail in the user's own mail program.</li>
+<li><strong>Ask AI</strong> is optional and off by default. It copies a text to the clipboard after the user has seen it. The app doesn't contact an AI tool.</li>
+</ul>
+
+<h2>Permissions</h2>
+<p>SharePoint decides what a person can do. The app never has more rights than the signed-in user. Use a dedicated communication site.</p>
+<div class="wrap"><table>
+<thead><tr><th>Group</th><th>Rights with the recommended settings</th></tr></thead>
+<tbody>
+<tr><th>Site Owners</th><td>Full Control: Setup, settings, permissions and licence. Only Owners can delete data.</td></tr>
+<tr><th>Site Members</th><td>Add and edit project data, no delete.</td></tr>
+<tr><th>Site Visitors</th><td>Read. The finance list can be hidden from them. They can add and edit in a few lists only: lessons and actions; their own project requests and idea support, if requests are switched on; allocations and availability, if <em>Own allocation</em> is switched on.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A Site Owner sets these rights in the app under <em>Security</em>. New in 1.10: editing can be limited to people with a project or portfolio role.</li>
+<li><strong>Rules inside the app are not a security boundary.</strong> For example, "only the project leader edits this project" is an app rule. Someone with edit rights on a list can change its items directly in SharePoint. Version history records this, and <em>Check changes</em> (new in 1.10) lists important changes made outside the rules.</li>
+</ul>
+
+<h2>Data and storage</h2>
+<ul>
+<li>Setup creates up to 20 lists, depending on the modules in use. Their names start with <code>PPM_APP_</code>, <code>PPM_CFG_</code> or <code>PPM_FIN_</code>.</li>
+<li>Version history is switched on. Retention, audit, backup and eDiscovery follow your Microsoft 365 settings.</li>
+<li>The browser's local storage keeps display preferences, the user's sign-in name as part of a storage key, and text typed for a closure report or certificate. The app sets no cookies.</li>
+</ul>
+
+<h2>Search and Microsoft 365 Copilot</h2>
+<ul>
+<li>The recommended settings hide the lists from Site Contents and exclude them from the search index. This makes them harder to find but doesn't change who can open them.</li>
+<li>Copilot follows each person's SharePoint rights, not the app's rules. The <em>Security</em> page has a short checklist for Copilot.</li>
+<li>People may still see lists they opened themselves under "Recent" in Microsoft 365.</li>
+</ul>
+
+<h2>Components</h2>
+<p>SharePoint Framework 1.23.2, React 17, PnPjs 4.20, SheetJS 0.20.3 (Excel), jsPDF 4.2.1 (PDF) and PptxGenJS 4.0.1 (PowerPoint). Nothing is loaded from third-party servers at runtime.</p>
+<p>The dependency check (<code>npm audit</code>, runtime dependencies, 21 December 2026) showed no critical or high findings. The 16 moderate findings are in Microsoft's SharePoint Framework packages.</p>
+
+<h2>Install, update and remove</h2>
+<div class="wrap"><table><tbody>
+<tr><th>Install</th><td>A SharePoint administrator adds the package to the App Catalog. A Site Owner adds the web part to a page, runs Setup once and applies the recommended permissions.</td></tr>
+<tr><th>Update to 1.10</th><td>Upload the new package over the old one. A Site Owner then runs Setup once and applies <em>Security</em> once, because 1.10 adds lists and columns.</td></tr>
+<tr><th>Roll back</th><td>Upload the previous package. Lists and data stay as they are.</td></tr>
+<tr><th>Remove</th><td>Removing the app leaves all lists and data on the site until you delete them.</td></tr>
+<tr><th>Licence</th><td>A signed key for one site or tenant, checked in the browser without a network call. When a trial or licence ends, the app becomes read-only; the data stays readable and exportable.</td></tr>
+</tbody></table></div>
+
+<h2>Check it yourself</h2>
+<ol>
+<li>Rename a copy of the <code>.sppkg</code> file to <code>.zip</code> and open <code>AppManifest.xml</code>. It contains no <code>WebApiPermissionRequests</code>.</li>
+<li>On a test site, open the browser's developer tools, choose <em>Network</em> and use the app. Its data requests go to your own SharePoint site (<code>/_api/…</code>).</li>
+</ol>
+
+<h2>Contact</h2>
+<p>Security questions, questionnaires and vulnerability reports: <a href="mailto:support@ppmcompass.com">support@ppmcompass.com</a>. More technical detail is available on request. See also the <a href="/privacy/">privacy policy</a>.</p>
+</main>
+</body>
+</html>

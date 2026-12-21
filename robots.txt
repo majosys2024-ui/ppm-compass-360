@@ -4,7 +4,7 @@ Allow: /
 
 # Exclude internal sales enablement & private partner portal
 Disallow: /marketing/
-Disallow: /it-docs/
+Disallow: /partner-kit/
 Disallow: /partners/
 Disallow: /internal/
 Disallow: /_internal/
