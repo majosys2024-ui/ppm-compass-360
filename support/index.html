@@ -338,6 +338,7 @@
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
           PPM Compass 360 is packaged as a standard Microsoft SharePoint Framework client-side solution: <code class="font-mono text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">ppm-compass-360.sppkg</code>. Deployment requires SharePoint Administrator permissions and takes under 10 minutes.
         </p>
+        <p class="mb-8"><a href="/support/PPM-Compass-Installation-Guide.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">Installation guide with screenshots (PDF, 12 pages)</a></p>
         <div class="mb-8 p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
           <p class="font-bold text-slate-900 dark:text-white">Two ways to get the package</p>
           <p class="mt-1.5"><strong>Option A: Microsoft Marketplace (SharePoint Store), <span data-ver="store">v1.9.0.2</span>.</strong> Listed after Microsoft's marketplace certification. Open the <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 font-semibold underline">PPM Compass listing</a> and choose <strong>Get it now</strong>, or find PPM Compass under <strong>SharePoint Store</strong> in your tenant's Apps site. Once it is in your App Catalog, continue with step 3 below.</p>
@@ -369,7 +370,7 @@
           <div class="flex-1">
             <h4 class="font-bold text-slate-900 dark:text-white text-sm">Upload & Enable the Solution</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Drag and drop <code class="font-mono text-blue-600">ppm-compass-360.sppkg</code> into the <strong>Apps for SharePoint</strong> library. In the trust prompt dialog, check <strong>"Enable this app and add it to all sites"</strong> (or leave unchecked to add it only to specific site collections), then click <strong>Enable app</strong>.
+              Drag and drop <code class="font-mono text-blue-600">ppm-compass-360.sppkg</code> onto the <strong>Manage apps</strong> page. In the panel that opens, choose <strong>"Only enable this app"</strong>. If you see the tick box <strong>"Enable this app and add it to all sites"</strong> instead, clear it. The app then appears only on sites where an owner adds it. No scripts are needed. Then click <strong>Enable app</strong>.
             </p>
           </div>
         </div>
@@ -393,9 +394,9 @@
             4
           </div>
           <div class="flex-1">
-            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Add the Web Part to Any Modern Page</h4>
+            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Add the App to the Site and Put It on a Page</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Click <strong>Edit</strong> on your page, click the <strong>+</strong> icon to insert a web part, search for <strong>"PPM Compass 360"</strong>, select full-width or single-column layout, and click <strong>Republish</strong>.
+              On the site, open <strong>Site contents → + New → App</strong> and click <strong>Add</strong> on PPM Compass. Then click <strong>Edit</strong> on your page, click the <strong>+</strong> icon to insert a web part, search for <strong>"PPM"</strong>, select full-width or single-column layout, and publish the page.
             </p>
           </div>
         </div>
@@ -408,7 +409,7 @@
           <div class="flex-1">
             <h4 class="font-bold text-slate-900 dark:text-white text-sm">Guided One-Time Setup</h4>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              On first launch, a Site Owner runs the built-in Setup (about three minutes). It creates the complete portfolio data structure (projects, milestones, risks, change control and team allocations) with indexed columns, views and schemas. Then you are ready to manage projects.
+              On first launch, a Site Owner runs the built-in Setup (a few minutes; keep the page open). Enter at least one portfolio name, for example a department or programme, before you create the lists. Setup creates the complete portfolio data structure (projects, milestones, risks, change control and team allocations) with indexed columns, views and schemas. Then you are ready to manage projects.
             </p>
           </div>
         </div>
