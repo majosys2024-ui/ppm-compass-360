@@ -276,17 +276,17 @@ function applyCurrency(code) {
   // 5. Update contact modal plan dropdown option labels
   document.querySelectorAll('#modal-plan-select, select[name="role"]').forEach(planSelect => {
     const optTrial = planSelect.querySelector('option[value="trial"]');
-    if (optTrial) optTrial.textContent = 'Free Evaluation (Locks in 10% 2026 Discount)';
+    if (optTrial) optTrial.textContent = 'Free Evaluation (10% off the first year)';
     const opt1Year = planSelect.querySelector('option[value="1year"]');
-    if (opt1Year) opt1Year.textContent = `PPM Compass Site License (${c.p1Year}/yr · ${c.p1YearDiscounted}/yr with 2026 Trial)`;
+    if (opt1Year) opt1Year.textContent = `PPM Compass Site License (${c.p1Year}/yr · ${c.p1YearDiscounted}/yr first year with a trial by 31 March 2027)`;
     const optMultiYear = planSelect.querySelector('option[value="multiyear"], option[value="3year"]');
     if (optMultiYear) optMultiYear.textContent = 'Multi-Year Options / Custom Discussion';
     const optTenant = planSelect.querySelector('option[value="tenant"]');
-    if (optTenant) optTenant.textContent = `Multi-Site Tenant (${c.pTenant}/yr · ${c.pTenantDiscounted}/yr with 2026 Trial)`;
+    if (optTenant) optTenant.textContent = `Multi-Site Tenant (${c.pTenant}/yr · ${c.pTenantDiscounted}/yr first year with a trial by 31 March 2027)`;
   });
 
   document.querySelectorAll('#form-status').forEach(statusEl => {
-    statusEl.innerHTML = `🔒 Fixed transparent pricing. Starting a trial in 2026 automatically locks in your 10% first-year discount. ${c.modalTaxNote}`;
+    statusEl.innerHTML = `🔒 Fixed transparent pricing. Start a trial by 31 March 2027 for 10% off the first year. ${c.modalTaxNote}`;
   });
 
   // 6. Update ROI savings calculator

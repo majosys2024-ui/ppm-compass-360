@@ -193,7 +193,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 * **Key Bullets:**
   * **Enterprise PPM Suite:** $45k–$75k/year + $40k consulting setup.
   * **Power Apps Accelerators:** $18k–$25k/year in user licenses + ongoing developer maintenance.
-  * **PPM Compass 360:** **Flat 4.490 € / year** per site collection (or **4.040 €** first year with 2026 30-day trial 10% lock-in; **14.990 € / year** Multi-Site Tenant, excl. VAT).
+  * **PPM Compass 360:** **Flat 4.490 € / year** per site collection (or **4.040 €** first year with a trial started by 31 March 2027; **14.990 € / year** Multi-Site Tenant, excl. VAT).
   * **ROI & Breakeven:** Saves **$15,000 to $50,000+ every year** in software licensing fees alone.
 * **Visual Concept:** TCO Comparison Bar Chart showing Enterprise PPM vs Power Apps vs PPM Compass 360.
 * **Speaker Script:**

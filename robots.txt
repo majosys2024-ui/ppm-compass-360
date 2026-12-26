@@ -9,6 +9,10 @@ Disallow: /partners/
 Disallow: /internal/
 Disallow: /_internal/
 
+# Older release note PDFs: kept for direct links, not for search
+Disallow: /release-notes/whats-new-in-1.9.1.pdf
+Disallow: /release-notes/whats-new-in-1.9.2.pdf
+
 # Crawl-delay for polite crawling
 Crawl-delay: 1
 

@@ -100,7 +100,7 @@ The engagement is performed on a **Fixed-Fee basis**, billed against agreed comp
 | **Milestone 2: System Deployed & Data Migrated** | Solution activated in App Catalog; legacy projects imported. | 40% (`$5,000`) |
 | **Milestone 3: Enablement & Steering Review** | Training completed; first live review facilitated; handover. | 20% (`$2,500`) |
 
-*Note: Software licensing for PPM Compass 360 is billed separately (`4.490 € / yr` standard per site collection — `4.040 €` with the 2026 10% trial lock-in — or `14.990 € / yr` for unlimited Multi-Site Tenant deployment, excl. applicable VAT).*
+*Note: Software licensing for PPM Compass 360 is billed separately (`4.490 € / yr` standard per site collection — `4.040 €` in the first year with a trial started by 31 March 2027 — or `14.990 € / yr` for unlimited Multi-Site Tenant deployment, excl. applicable VAT).*
 
 ---
 
