@@ -294,11 +294,11 @@
         <!-- Upcoming Feature Preview Banner -->
         <div class="mt-5 p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50/70 dark:from-blue-950/40 dark:to-slate-900 border border-blue-200 dark:border-blue-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-left">
           <div class="flex items-center gap-2.5">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-600 text-white tracking-wider shrink-0">Roadmap Preview</span>
-            <span class="text-slate-800 dark:text-slate-200 font-medium">Staged ERP Financials Ingestion: Finance drops spreadsheets; PMO reviews real-time diffs before applying.</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-600 text-white tracking-wider shrink-0">Coming in 1.11</span>
+            <span class="text-slate-800 dark:text-slate-200 font-medium">Open the Excel file from Finance, check old and new values, then save.</span>
           </div>
           <a href="/erp-importer/" class="inline-flex items-center gap-1 font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 whitespace-nowrap shrink-0">
-            <span>Explore Interactive Mockup →</span>
+            <span>See the preview →</span>
           </a>
         </div>
       </div>
@@ -490,28 +490,6 @@
         </div>
       </div>
 
-      <!-- Feature Preview & Roadmap Card: Staged ERP Ingestion -->
-      <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-50/90 via-indigo-50/50 to-white dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-900 border border-blue-200 dark:border-blue-800/80 shadow-xs flex flex-col sm:flex-row items-start gap-4">
-        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300 flex items-center justify-center text-xl shrink-0">
-          📊
-        </div>
-        <div class="space-y-2 text-xs text-slate-700 dark:text-slate-300 flex-1">
-          <div class="font-bold text-sm text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
-            <span>Roadmap Concept: Staged ERP Financials Ingestion</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">Interactive Preview</span>
-          </div>
-          <p class="leading-relaxed">
-            We are designing an automated Excel-to-SharePoint importer for financial actuals matched by <strong>ERP Project ID</strong>. Finance drops monthly exports into a designated SharePoint folder; PMO leads review a real-time side-by-side variance diff before committing batch updates. Zero premium connector fees.
-          </p>
-          <div class="pt-1 flex flex-wrap items-center gap-3">
-            <a href="/erp-importer/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">
-              <span>Try Interactive Prototype &amp; Share Feedback →</span>
-            </a>
-            <span class="text-slate-500 dark:text-slate-400 text-[11px]">Human-in-the-loop review · 100% in-tenant SPFx</span>
-          </div>
-        </div>
-      </div>
-
       <!-- Release Documentation Standard Note -->
       
 
@@ -521,7 +499,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div class="flex flex-wrap items-center gap-3">
             <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-              <span class="text-sm sm:text-base font-semibold">Also in 1.11: Flip Through Projects, Formatted Texts, Tidier Exports &amp; Recently Completed Milestones</span>
+              <span class="text-sm sm:text-base font-semibold">Also in 1.11: reports and meetings</span>
             </h3>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Coming in January</span>
           </div>
@@ -531,112 +509,38 @@
           <p>If you use the version from Microsoft Marketplace, you get these improvements with version 1.11. Your projects, settings and licence key stay.</p>
         </div>
 
-        <!-- Highlights -->
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Highlights</h4>
           <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300">
             <li class="flex items-start gap-2.5">
-              <span class="text-blue-500 font-bold shrink-0 mt-0.5">▶️</span>
-              <span><strong>Flip through projects:</strong> All Projects and My Projects have a <em>▶ Flip through</em> button. It opens the projects one after the other, exactly as the list shows them (with your filter, search and sort order). A bar at the top shows <em>‹ Previous · 3 / 12 · Next ›</em>; the arrow keys flip too and Esc ends it. The tab you have open stays open as you move on, and the next project loads in the background.</span>
+              <span class="font-bold shrink-0 mt-0.5">▶️</span>
+              <span><strong>Flip through projects</strong>: go from one project to the next in the meeting, in the order of your list. The arrow keys work too.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-indigo-500 font-bold shrink-0 mt-0.5">✍️</span>
-              <span><strong>Bullets, bold and italic in long texts:</strong> in status reports, goal, scope and success criteria, risks, change requests and decisions, start a line with "- " for a bullet and write <code>**bold**</code> or <code>*italic*</code>. The app, PowerPoint and PDF show the formatting; tables and Excel show clean text, and the formatting survives <em>Update from Excel</em>.</span>
+              <span class="font-bold shrink-0 mt-0.5">✍️</span>
+              <span><strong>Bullets, bold and italic</strong>: in status reports, goals, risks, change requests and decisions. PowerPoint and PDF show the formatting; Excel shows clean text.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0 mt-0.5">📊</span>
-              <span><strong>Tidier PowerPoint and PDF exports:</strong> the project's priority appears on one-pagers and in the portfolio overview; the report month moves into the title band; the timeline uses the app's milestone icons and never lets them overlap; the key-figure cards show the last achieved milestone, the top issue first and the period of the finance figures. Long words and headings no longer get cut off.</span>
+              <span class="font-bold shrink-0 mt-0.5">📊</span>
+              <span><strong>Tidier PowerPoint and PDF</strong>: with the project priority, your milestone icons and the period of the finance figures. Long words and headings are no longer cut off.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-amber-500 font-bold shrink-0 mt-0.5">💶</span>
-              <span><strong>Financial Burn leads with the year:</strong> on My Portfolio and My Projects the card's title shows the Finance import months, for example <em>Financial Burn (04–09.2026)</em>. The big number is this year's spend against the year's latest estimate (<em>2026: 8.3M of 12M LE</em>), with the all-years total below. A red line appears only when projects are above their year estimate or the estimate at completion is above the approved budget.</span>
+              <span class="font-bold shrink-0 mt-0.5">✅</span>
+              <span><strong>Recently completed milestones</strong>: with their date and whether they were early, on time or late, in the app, on slides and in the status report.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-red-500 font-bold shrink-0 mt-0.5">🚧</span>
-              <span><strong>Active Blockers says what it counts:</strong> for example <em>81 high/critical issues · 144 flagged for sponsor · in 30 projects</em>.</span>
+              <span class="font-bold shrink-0 mt-0.5">📚</span>
+              <span><strong>The whole status history</strong>: export all reports and the trend of the whole project, oldest first.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0 mt-0.5">🏁</span>
-              <span><strong>Recently completed milestones</strong>: milestones completed since the last status report (and at least those of the last 30 days) show with their date and whether they were on time, early or how many days late against the baseline. On the <em>Overview</em> under the upcoming milestones; on PowerPoint, PDF and Present slides, where the milestone options now read <em>Recently completed + next 5 / next 10 / all open</em>, so the slide shows what was achieved before what comes next; and in the status report under Achievements, where <em>Add to achievements</em> adds one line per milestone. Cancelled milestones are left out.</span>
+              <span class="font-bold shrink-0 mt-0.5">💰</span>
+              <span><strong>Financial burn for this year</strong>: this year’s spend against the latest estimate, with the total of all years below.</span>
             </li>
             <li class="flex items-start gap-2.5">
-              <span class="text-blue-500 font-bold shrink-0 mt-0.5">📚</span>
-              <span><strong>The whole status history in the export</strong>: <em>Achievements and plan</em> can include <em>All reports (whole project)</em>, and <em>Status trend</em> can cover the <em>Whole project</em>, printed oldest first in tables of 12 reports. An older report stays in one piece on a page.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-amber-500 font-bold shrink-0 mt-0.5">📅</span>
-              <span><strong>Forecast but no baseline?</strong> When a milestone has a forecast date but no baseline, the form asks whether the baseline is the same and offers <em>Use forecast as baseline</em>, as long as the baseline can still be changed.</span>
+              <span class="font-bold shrink-0 mt-0.5">💾</span>
+              <span><strong>No lost typing</strong>: Cancel asks before it throws away what you changed.</span>
             </li>
           </ul>
-        </div>
-
-        <!-- Also new -->
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Also New &amp; Improved</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-            <li>• <strong>Overview:</strong> on wide screens Goal, Scope and Success sit side by side.</li>
-            <li>• <strong>Status report:</strong> the <em>Reason</em> box appears only when a rating is yellow or red (or another rule needs a reason). With all four ratings green, it stays out of the way.</li>
-            <li>• <strong>First status report</strong> starts on the last finished period (on 1 December: November), and points to an existing draft.</li>
-            <li>• <strong>My Projects and My Portfolio</strong> show the next milestones by forecast date, or by baseline date when there is no forecast.</li>
-            <li>• <strong>Risk matrix:</strong> the High / Medium / Low cards keep their own height and say what they count: <em>open risks by matrix zone</em>.</li>
-            <li>• <strong>Project header:</strong> smaller health chart and larger expand/collapse arrows (▸ ▾), also in All Projects and on the Change Requests tab.</li>
-            <li>• <strong>Faster start:</strong> the app's start file is about 13% smaller; some report pages load the first time you open them.</li>
-            <li>• <strong>Cancel asks before throwing away your typing</strong>: in the status report and in the milestone, risk/issue and change request panels, Cancel now asks <em>Save them before closing?</em> (Keep editing · Don't save · Save) when you changed something. In the status report, <em>Save draft</em> saves and closes.</li>
-            <li>• <strong>Lessons learned</strong> gets its own full-width row under Goal, Scope and Success on the Overview.</li>
-            <li>• <strong>Priority sorts by importance</strong> on All Projects: Critical, High, Medium, Low, and numbers in number order ("2" before "10"). Projects without a priority come last.</li>
-            <li>• <strong>Formatting in more places</strong>: bullets, bold and italic also work in strategy descriptions, in approver comments on change requests, and for risk actions and change request impact in exports.</li>
-            <li>• <strong>Strategy with a portfolio filter</strong>: objectives that no project serves stay visible as gaps in the Map, Coverage and the Executive story.</li>
-            <li>• <strong>Executive story</strong>: when initiatives need attention too, the sentence names both; <em>Needs attention</em> in the export carries the owner's latest comment.</li>
-            <li>• <strong>Smaller touches</strong>: your initials in the top bar when you have no profile photo; milestone icons recognise types however they are spelled, with a neutral ◆ for others; the risk matrix's High / Medium / Low boxes sit next to the matrix; <em>Estimate at completion</em> shows the site currency; <em>Export…</em> and <em>Present</em> show progress while they load; project import errors list the phases or portfolios your site has.</li>
-          </ul>
-        </div>
-
-        <!-- Fixes -->
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Fixes</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-            <li>• Exports read "1 risk · 1 issue" instead of "1 risks · 1 issues".</li>
-            <li>• All Milestones and All Risks &amp; Issues no longer show a portfolio name for a moment that does not exist on your site.</li>
-            <li>• Long texts with bullet points: a first line without a bullet stays next to its label ("Scope: …").</li>
-            <li>• My Projects with an empty portfolio says that none of your projects is in it, instead of "All your projects are Closed".</li>
-            <li>• <strong>Team:</strong> setting a person's only month to "none" no longer removes them from the team grid; they keep an empty row until you remove them.</li>
-            <li>• <strong>Team tab opened from a link</strong> (share link, reload, back button) no longer says "No team members yet".</li>
-            <li>• <strong>Portfolio and strategy owners</strong> without an e-mail address in SharePoint now show by name in Settings, and saving a strategy item no longer clears its owner.</li>
-            <li>• Formatting marks no longer show as plain text in the Overview's <em>Latest update</em> and <em>Lessons learned</em>, in Status History → <em>Compare</em> and in the "Last report" hint of a new status report.</li>
-            <li>• <strong>Sponsors who can only read the site</strong> no longer see <em>Mark as seen</em> and <em>Approve / Reject</em> fail with a technical message: they see a note to ask a Site Owner for member rights.</li>
-            <li>• Exports read "1 day" early or late, not "1 days".</li>
-          </ul>
-        </div>
-
-        <!-- Security -->
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Security &amp; Architecture</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="text-emerald-500 font-bold shrink-0 mt-0.5">🔒</span>
-              <span><strong>Unlocking a status report</strong> is limited to the PPM team, Site Owners and people who may edit the project (and a portfolio owner allowed to reopen); project editors only until the due date. Everyone else sees <em>View report</em>. Before, anyone could unlock a report before its due date.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-emerald-500 font-bold shrink-0 mt-0.5">🔒</span>
-              <span><strong>Licence identifiers hidden</strong>: the License tab hides the tenant and site identifiers until you click <em>Show identifiers</em> (the last four characters stay visible). <em>Copy</em> still copies the full values.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-emerald-500 font-bold shrink-0 mt-0.5">🔒</span>
-              <span><strong>Unchanged footprint:</strong> no Microsoft Graph or API permissions, no calls outside your SharePoint site. The PDF export still contains no address of an outside server.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- For Site Owners -->
-        <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">For Site Owners &amp; Administrators</h4>
-          <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-            <li>• <strong>After updating to 1.11:</strong> run Setup once, then <em>Security → Apply</em> once.</li>
-            <li>• <strong>New setting:</strong> Settings → Status reports → <em>Estimate at Completion</em> (on by default). Turn it off if project leaders shouldn't enter an estimate at completion; values already entered are kept.</li>
-            <li>• <strong>New sites:</strong> the setup wizard no longer fills in sample portfolios. Enter at least one portfolio of your own before <em>Create the lists</em>. Existing sites keep their portfolios.</li>
-            <li>• <strong>Sponsors with read-only access</strong>: Settings shows a hint under <em>Edit rights</em> (and under <em>Approve CRs in the app</em> when it is on) with the number of sponsors who can only read the site. They need to be Site Members to mark items as seen or approve change requests in the app.</li>
-            <li>• <strong>People &amp; access</strong>: the Visitors card explains that, with own allocation on, visitors also update their own time.</li>
-          </ul>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-4">Version 1.11 also has many fixes and small improvements.</p>
         </div>
       </article>
 
@@ -653,7 +557,7 @@
             <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <li>• Guided status reports that lock when submitted, with suggested ratings and a rating guide from the PMO</li>
               <li>• Health radar, milestone trend and arrows that show what got better or worse</li>
-              <li>• Full-screen presentation; move from project to project in the meeting</li>
+              <li>• Full-screen presentation</li>
               <li>• Sponsors see what needs them and mark it as seen</li>
             </ul>
           </div>
@@ -679,7 +583,7 @@
             <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
               <li>• PowerPoint, PDF and Excel with a preview of every page</li>
               <li>• Portfolio pack for steering meetings</li>
-              <li>• Formatted texts, your own currency, English and German</li>
+              <li>• Your own currency, English and German</li>
             </ul>
           </div>
           <div>
