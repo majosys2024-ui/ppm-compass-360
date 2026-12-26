@@ -7,7 +7,7 @@ const CURRENCY_CONFIG = {
     flag: '🇪🇺',
     taxNoteShort: 'exclude applicable VAT in respective locations.',
     taxNoteLong: 'exclude applicable Value Added Tax (VAT) or local sales taxes based on your billing country.',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable VAT/taxes. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable VAT/taxes. We use your details only to answer you.',
     pTrial: '0 €',
     p1Year: '4.490 €',
     p1YearDiscounted: '4.040 €',
@@ -17,17 +17,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License (14.990 €)',
     calcPpmAnnual: 4490,
-    calcPowerAppsPerPm: 20,
-    calcPowerAppsPerViewer: 10,
-    calcPowerAppsStorage: 2000,
-    calcEnterpriseBlendedPm: 55,
-    calcEnterpriseBlendedViewer: 20,
-    calcEnterpriseRetainer: 12000,
-    formatMoney: (n) => n.toLocaleString('de-DE') + ' €',
-    compTable: {
-      powerapps: ['8.400 €', '18.000 €', '42.000 €', '70.000+ €'],
-      enterprise: ['24.300 €', '54.000 €', '135.000 €', '200.000+ €']
-    }
+    formatMoney: (n) => n.toLocaleString('de-DE') + ' €'
   },
   USD: {
     code: 'USD',
@@ -36,7 +26,7 @@ const CURRENCY_CONFIG = {
     flag: '🇺🇸',
     taxNoteShort: 'exclude applicable sales tax based on state/country.',
     taxNoteLong: 'exclude applicable state sales tax or local taxes based on your billing address.',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable sales taxes. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable sales taxes. We use your details only to answer you.',
     pTrial: '$0',
     p1Year: '$4,990',
     p1YearDiscounted: '$4,490',
@@ -46,17 +36,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License ($17,500)',
     calcPpmAnnual: 4990,
-    calcPowerAppsPerPm: 20,
-    calcPowerAppsPerViewer: 10,
-    calcPowerAppsStorage: 2000,
-    calcEnterpriseBlendedPm: 55,
-    calcEnterpriseBlendedViewer: 20,
-    calcEnterpriseRetainer: 12000,
-    formatMoney: (n) => '$' + n.toLocaleString('en-US'),
-    compTable: {
-      powerapps: ['$9,600', '$20,400', '$47,600', '$80,000+'],
-      enterprise: ['$27,500', '$61,500', '$153,000', '$225,000+']
-    }
+    formatMoney: (n) => '$' + n.toLocaleString('en-US')
   },
   GBP: {
     code: 'GBP',
@@ -65,7 +45,7 @@ const CURRENCY_CONFIG = {
     flag: '🇬🇧',
     taxNoteShort: 'exclude applicable UK VAT.',
     taxNoteLong: 'exclude applicable UK Value Added Tax (VAT).',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable VAT. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable VAT. We use your details only to answer you.',
     pTrial: '£0',
     p1Year: '£3,790',
     p1YearDiscounted: '£3,410',
@@ -75,17 +55,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License (£12,900)',
     calcPpmAnnual: 3790,
-    calcPowerAppsPerPm: 16,
-    calcPowerAppsPerViewer: 8,
-    calcPowerAppsStorage: 1600,
-    calcEnterpriseBlendedPm: 45,
-    calcEnterpriseBlendedViewer: 16,
-    calcEnterpriseRetainer: 10000,
-    formatMoney: (n) => '£' + n.toLocaleString('en-GB'),
-    compTable: {
-      powerapps: ['£7,200', '£15,500', '£36,000', '£60,000+'],
-      enterprise: ['£21,000', '£46,500', '£116,000', '£170,000+']
-    }
+    formatMoney: (n) => '£' + n.toLocaleString('en-GB')
   },
   AUD: {
     code: 'AUD',
@@ -94,7 +64,7 @@ const CURRENCY_CONFIG = {
     flag: '🇦🇺',
     taxNoteShort: 'exclude applicable GST in Australia/NZ.',
     taxNoteLong: 'exclude applicable Goods and Services Tax (GST) or regional taxes.',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable GST/taxes. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable GST/taxes. We use your details only to answer you.',
     pTrial: 'A$0',
     p1Year: 'A$7,490',
     p1YearDiscounted: 'A$6,740',
@@ -104,17 +74,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License (A$26,900)',
     calcPpmAnnual: 7490,
-    calcPowerAppsPerPm: 30,
-    calcPowerAppsPerViewer: 15,
-    calcPowerAppsStorage: 3000,
-    calcEnterpriseBlendedPm: 85,
-    calcEnterpriseBlendedViewer: 30,
-    calcEnterpriseRetainer: 18000,
-    formatMoney: (n) => 'A$' + n.toLocaleString('en-AU'),
-    compTable: {
-      powerapps: ['A$13,500', 'A$29,000', 'A$68,000', 'A$110,000+'],
-      enterprise: ['A$39,000', 'A$87,000', 'A$218,000', 'A$320,000+']
-    }
+    formatMoney: (n) => 'A$' + n.toLocaleString('en-AU')
   },
   CAD: {
     code: 'CAD',
@@ -123,7 +83,7 @@ const CURRENCY_CONFIG = {
     flag: '🇨🇦',
     taxNoteShort: 'exclude applicable GST/HST/QST by province.',
     taxNoteLong: 'exclude applicable GST, HST, or provincial sales taxes based on your Canadian location.',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable GST/HST/QST. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable GST/HST/QST. We use your details only to answer you.',
     pTrial: 'C$0',
     p1Year: 'C$6,990',
     p1YearDiscounted: 'C$6,290',
@@ -133,17 +93,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License (C$24,900)',
     calcPpmAnnual: 6990,
-    calcPowerAppsPerPm: 28,
-    calcPowerAppsPerViewer: 14,
-    calcPowerAppsStorage: 2800,
-    calcEnterpriseBlendedPm: 80,
-    calcEnterpriseBlendedViewer: 28,
-    calcEnterpriseRetainer: 17000,
-    formatMoney: (n) => 'C$' + n.toLocaleString('en-CA'),
-    compTable: {
-      powerapps: ['C$13,500', 'C$29,000', 'C$68,000', 'C$110,000+'],
-      enterprise: ['C$39,000', 'C$87,000', 'C$218,000', 'C$320,000+']
-    }
+    formatMoney: (n) => 'C$' + n.toLocaleString('en-CA')
   },
   CHF: {
     code: 'CHF',
@@ -152,7 +102,7 @@ const CURRENCY_CONFIG = {
     flag: '🇨🇭',
     taxNoteShort: 'exclude applicable Swiss VAT (MWST).',
     taxNoteLong: 'exclude applicable Swiss Value Added Tax (MWST).',
-    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable Swiss VAT. Zero spam guarantee.',
+    modalTaxNote: 'Direct invoice via MonVogo Ventures Inc. All prices exclude applicable Swiss VAT. We use your details only to answer you.',
     pTrial: 'CHF 0',
     p1Year: 'CHF 4,190',
     p1YearDiscounted: 'CHF 3,770',
@@ -162,17 +112,7 @@ const CURRENCY_CONFIG = {
     pTenantFormula: 'Unlimited Sites · Architecture Consulting Included',
     btnTenant: 'Order Tenant License (CHF 14,900)',
     calcPpmAnnual: 4190,
-    calcPowerAppsPerPm: 19,
-    calcPowerAppsPerViewer: 9,
-    calcPowerAppsStorage: 1900,
-    calcEnterpriseBlendedPm: 52,
-    calcEnterpriseBlendedViewer: 19,
-    calcEnterpriseRetainer: 11500,
-    formatMoney: (n) => 'CHF ' + n.toLocaleString('de-CH'),
-    compTable: {
-      powerapps: ['CHF 8,000', 'CHF 17,000', 'CHF 40,000', 'CHF 66,000+'],
-      enterprise: ['CHF 23,000', 'CHF 51,000', 'CHF 128,000', 'CHF 190,000+']
-    }
+    formatMoney: (n) => 'CHF ' + n.toLocaleString('de-CH')
   }
 };
 
@@ -259,20 +199,6 @@ function applyCurrency(code) {
     el.textContent = c.name;
   });
 
-  // 4. Update comparison table competitor benchmarks
-  if (c.compTable) {
-    c.compTable.powerapps.forEach((val, idx) => {
-      document.querySelectorAll(`[data-curr-comp="powerapps-${idx+1}"]`).forEach(el => {
-        el.textContent = val;
-      });
-    });
-    c.compTable.enterprise.forEach((val, idx) => {
-      document.querySelectorAll(`[data-curr-comp="enterprise-${idx+1}"]`).forEach(el => {
-        el.textContent = val;
-      });
-    });
-  }
-
   // 5. Update contact modal plan dropdown option labels
   document.querySelectorAll('#modal-plan-select, select[name="role"]').forEach(planSelect => {
     const optTrial = planSelect.querySelector('option[value="trial"]');
@@ -301,86 +227,30 @@ document.addEventListener('DOMContentLoaded', () => {
   window.setCurrency(detectedCurrency);
 
   // --- 1. Interactive ROI / Power Apps Licensing Savings Calculator ---
-  const pmSlider = document.getElementById('calc-pms');
-  const viewersSlider = document.getElementById('calc-viewers');
-  const pmCountLabel = document.getElementById('calc-pms-val');
-  const viewersCountLabel = document.getElementById('calc-viewers-val');
-
-  const annualPowerAppsCost = document.getElementById('calc-powerapps-annual');
-  const annualEnterpriseCost = document.getElementById('calc-enterprise-annual');
-  const annualPpmCost = document.getElementById('calc-ppm-annual');
-  const totalSavingsLabel = document.getElementById('calc-total-savings');
+  const usersSlider = document.getElementById('calc-users');
+  const priceSlider = document.getElementById('calc-price');
 
   window.updateRoiCalculator = function() {
-    if (!pmSlider || !viewersSlider) return;
-
-    const pms = parseInt(pmSlider.value, 10);
-    const viewers = parseInt(viewersSlider.value, 10);
+    if (!usersSlider || !priceSlider) return;
     const curr = CURRENCY_CONFIG[window.currentPpmCurrency] || CURRENCY_CONFIG.EUR;
-
-    if (pmCountLabel) pmCountLabel.textContent = pms;
-    if (viewersCountLabel) viewersCountLabel.textContent = viewers;
-
-    const powerAppsAnnual = (pms * curr.calcPowerAppsPerPm * 12) + (viewers * curr.calcPowerAppsPerViewer * 12) + curr.calcPowerAppsStorage;
-    const enterpriseAnnual = (pms * curr.calcEnterpriseBlendedPm * 12) + (viewers * curr.calcEnterpriseBlendedViewer * 12) + curr.calcEnterpriseRetainer;
-    const ppmAnnual = curr.calcPpmAnnual;
-
-    const savings = Math.max(0, powerAppsAnnual - ppmAnnual);
-
-    if (annualPowerAppsCost) annualPowerAppsCost.textContent = curr.formatMoney(powerAppsAnnual);
-    if (annualEnterpriseCost) annualEnterpriseCost.textContent = curr.formatMoney(enterpriseAnnual);
-    if (annualPpmCost) annualPpmCost.textContent = curr.p1Year + ' (Flat)';
-    if (totalSavingsLabel) totalSavingsLabel.textContent = curr.formatMoney(savings) + ' / year';
+    const users = parseInt(usersSlider.value, 10);
+    const price = parseInt(priceSlider.value, 10);
+    const perUser = users * price * 12;
+    const diff = perUser - curr.calcPpmAnnual;
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('calc-users-val', users);
+    set('calc-price-val', curr.formatMoney(price));
+    set('calc-per-user', curr.formatMoney(perUser));
+    set('calc-ppm-annual', curr.formatMoney(curr.calcPpmAnnual));
+    set('calc-diff-label', diff >= 0 ? 'PPM Compass costs less by' : 'The licence per user costs less by');
+    set('calc-diff', curr.formatMoney(Math.abs(diff)));
+    set('calc-even', 'At this price, PPM Compass costs less from ' + (Math.floor(curr.calcPpmAnnual / (price * 12)) + 1) + ' people.');
   };
 
-  if (pmSlider && viewersSlider) {
-    pmSlider.addEventListener('input', window.updateRoiCalculator);
-    viewersSlider.addEventListener('input', window.updateRoiCalculator);
+  if (usersSlider && priceSlider) {
+    usersSlider.addEventListener('input', window.updateRoiCalculator);
+    priceSlider.addEventListener('input', window.updateRoiCalculator);
     window.updateRoiCalculator();
-  }
-
-  // --- 1b. Interactive Partner Practice Revenue Calculator (partners.html) ---
-  const partnerClientsSlider = document.getElementById('partner-calc-clients');
-  const partnerFeeSlider = document.getElementById('partner-calc-fee');
-  const partnerRetainersSlider = document.getElementById('partner-calc-retainers');
-
-  const partnerClientsVal = document.getElementById('partner-calc-clients-val');
-  const partnerFeeVal = document.getElementById('partner-calc-fee-val');
-  const partnerRetainersVal = document.getElementById('partner-calc-retainers-val');
-
-  const partnerResImpl = document.getElementById('partner-res-impl');
-  const partnerResRetainer = document.getElementById('partner-res-retainer');
-  const partnerResTotal = document.getElementById('partner-res-total');
-
-  function updatePartnerCalculator() {
-    if (!partnerClientsSlider || !partnerFeeSlider || !partnerRetainersSlider) return;
-
-    const clients = parseInt(partnerClientsSlider.value, 10);
-    const fee = parseInt(partnerFeeSlider.value, 10);
-    const retainers = parseInt(partnerRetainersSlider.value, 10);
-
-    if (partnerClientsVal) partnerClientsVal.textContent = clients;
-    if (partnerFeeVal) partnerFeeVal.textContent = fee.toLocaleString('de-DE') + ' €';
-    if (partnerRetainersVal) partnerRetainersVal.textContent = retainers;
-
-    // Implementation revenue = clients * fee
-    const implRevenue = clients * fee;
-
-    // Retainer revenue = retainers * 3.500 €/mo * 12 months
-    const retainerRevenue = retainers * 3500 * 12;
-
-    const totalPracticeRevenue = implRevenue + retainerRevenue;
-
-    if (partnerResImpl) partnerResImpl.textContent = implRevenue.toLocaleString('de-DE') + ' €';
-    if (partnerResRetainer) partnerResRetainer.textContent = retainerRevenue.toLocaleString('de-DE') + ' €';
-    if (partnerResTotal) partnerResTotal.textContent = totalPracticeRevenue.toLocaleString('de-DE') + ' €';
-  }
-
-  if (partnerClientsSlider && partnerFeeSlider && partnerRetainersSlider) {
-    partnerClientsSlider.addEventListener('input', updatePartnerCalculator);
-    partnerFeeSlider.addEventListener('input', updatePartnerCalculator);
-    partnerRetainersSlider.addEventListener('input', updatePartnerCalculator);
-    updatePartnerCalculator();
   }
 
   // --- 2. FAQ Accordion ---

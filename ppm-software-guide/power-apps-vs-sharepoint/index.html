@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Microsoft Power Apps vs. SharePoint Online for PPM: Architecture & Licensing Comparison (2026)</title>
-  <meta name="description" content="In-depth technical and financial comparison of building or buying Project Portfolio Management (PPM) on Microsoft Power Apps (Dataverse) vs. Native SharePoint Online (SPFx). Licensing, governance, and architecture analyzed." />
+  <meta name="description" content="Power Apps with Dataverse or an app on SharePoint for portfolio management? Licences, data, access rights and maintenance side by side, with sources." />
   <meta name="keywords" content="Power Apps vs SharePoint PPM, Power Apps project portfolio management, SharePoint Online PPM, Microsoft 365 PPM architecture, Dataverse PPM cost, Power Apps licensing $20, SharePoint SPFx PPM, PMO Microsoft 365" />
   <link rel="canonical" href="https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/" />
 
@@ -12,93 +12,101 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/" />
   <meta property="og:title" content="Microsoft Power Apps vs. SharePoint Online for PPM (2026 Comparison)" />
-  <meta property="og:description" content="Technical, licensing, and governance breakdown: Power Apps (Dataverse) vs. Native SharePoint SPFx for enterprise Project Portfolio Management." />
+  <meta property="og:description" content="Power Apps with Dataverse or an app on SharePoint for portfolio management? Licences, data, access rights and maintenance side by side, with sources." />
   <meta property="og:image" content="https://ppmcompass.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Power Apps vs. SharePoint for PPM: Architecture & Cost Breakdown" />
-  <meta name="twitter:description" content="Detailed analysis of Microsoft 365 PPM options: Power Apps licensing traps, Dataverse storage costs, and native SharePoint SPFx advantages." />
+  <meta name="twitter:description" content="Power Apps with Dataverse or an app on SharePoint for portfolio management? Licences, data, access rights and maintenance side by side, with sources." />
   <meta name="twitter:image" content="https://ppmcompass.com/og-image.png" />
 
   <!-- Structured Data: Article, FAQPage, BreadcrumbList -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/#article",
-        "headline": "Microsoft Power Apps vs. SharePoint Online for PPM: Architecture & Licensing Comparison",
-        "description": "Technical and financial analysis of Power Apps vs. Native SharePoint Online for Project Portfolio Management in Microsoft 365.",
-        "author": {
-          "@type": "Organization",
-          "name": "PPM Compass 360",
-          "url": "https://ppmcompass.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "MonVogo Ventures Inc.",
-          "url": "https://ppmcompass.com/"
-        },
-        "datePublished": "2026-10-03",
-        "dateModified": "2026-10-03",
-        "mainEntityOfPage": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/#article",
+      "headline": "Microsoft Power Apps vs. SharePoint Online for PPM: Architecture & Licensing Comparison",
+      "description": "Technical and financial analysis of Power Apps vs. Native SharePoint Online for Project Portfolio Management in Microsoft 365.",
+      "author": {
+        "@type": "Organization",
+        "name": "PPM Compass",
+        "url": "https://ppmcompass.com/"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ppmcompass.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "PPM Software Guide",
-            "item": "https://ppmcompass.com/ppm-software-guide/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Power Apps vs. SharePoint PPM",
-            "item": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/"
-          }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonVogo Ventures Inc.",
+        "url": "https://ppmcompass.com/"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do all users need a Power Apps license to view PPM dashboards?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Under Microsoft licensing terms, any user who reads, creates, or updates data in Microsoft Dataverse through a Model-Driven or Canvas Power App requires a Power Apps Premium license ($20/user/month) or a per-app license. Read-only viewers (such as executives and steering committee members) are not exempt."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why do organizations build PPM on native SharePoint instead of Power Apps?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Native SharePoint solutions built with SPFx leverage existing Microsoft 365 E3/E5/Business licenses with zero additional per-seat fees. They eliminate Dataverse storage costs, avoid Power Automate throttling caps, and deploy in hours without complex ALM pipelines."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can SharePoint Online handle large enterprise project portfolios?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. While SharePoint has a default 5,000-item view threshold, modern architecture using indexed fields, batch REST querying, and compact year-based allocation storage easily scales to tens of thousands of active projects and milestones without performance degradation."
-            }
+      "datePublished": "2026-10-03",
+      "dateModified": "2026-12-26",
+      "mainEntityOfPage": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ppmcompass.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PPM Software Guide",
+          "item": "https://ppmcompass.com/ppm-software-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Power Apps vs. SharePoint PPM",
+          "item": "https://ppmcompass.com/ppm-software-guide/power-apps-vs-sharepoint/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do people who only read need a Power Apps licence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To open an app built on Dataverse, yes: every user needs a suitable licence. People can also get the information as a PDF or in a Power BI report, which has its own licence."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we put a Power App on a SharePoint page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The licence rules stay the same: whoever opens the app needs the licence for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can SharePoint lists hold a large portfolio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A SharePoint list can hold 30 million items. The well-known limit of 5,000 is about how many items one query may read without an index. PPM Compass uses indexed columns and reads in steps. Version 1.11 was tested with more than 1,300 projects and 35,000 milestones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the SharePoint Framework supported by Microsoft?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is Microsoft’s own development model for extending SharePoint, Teams and Viva Connections."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <!-- Favicons -->
@@ -119,7 +127,7 @@
         <img src="/favicon.svg" alt="PPM Compass Logo" class="w-8 h-8 rounded-lg object-contain shadow-xs group-hover:scale-105 transition-transform" />
         <div class="flex flex-col">
           <span class="font-extrabold text-slate-900 dark:text-white tracking-tight text-base leading-none">
-            PPM <span class="text-blue-600 dark:text-blue-400 font-bold">Compass 360</span>
+            PPM <span class="text-blue-600 dark:text-blue-400 font-bold">Compass</span>
           </span>
           <span class="text-[10px] text-slate-500 font-medium tracking-wide mt-0.5">For Microsoft 365</span>
         </div>
@@ -175,7 +183,7 @@
 
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2">
-      <a href="/products/ppm-compass-360/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">PPM Compass 360</a>
+      <a href="/products/ppm-compass-360/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">PPM Compass</a>
       <a href="/who-is-this-for/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Who It's For</a>
       <a href="/#interactive-demo" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Interactive Demo</a>
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
@@ -217,13 +225,13 @@
       </h1>
 
       <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto font-normal">
-        An engineering, financial, and governance comparison for IT leaders and PMO Directors deciding whether to deploy Project Portfolio Management on <strong>Microsoft Power Apps (Dataverse)</strong> or <strong>Native SharePoint Online (SPFx)</strong>.
+        Two ways to run portfolio management in Microsoft 365, compared for PMO and IT: licences, data, access rights and maintenance.
       </p>
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
-        <span>⏱️ 10 min read</span>
+        <span>⏱️ 4 min read</span>
         <span>·</span>
-        <span>Updated October 2026</span>
+        <span>Updated December 2026</span>
         <span>·</span>
         <a href="/ppm-software-guide/" class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">Part of the PPM Software Guide Hub →</a>
       </div>
@@ -233,256 +241,17 @@
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
 
-    <!-- Executive Summary Box -->
-    <div class="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/80 space-y-3">
-      <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-base">
-        <span>⚡</span>
-        <h2>Executive Summary &amp; Key Findings</h2>
-      </div>
-      <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        Both Power Apps and SharePoint Online run inside the Microsoft cloud, but their architectural foundations, licensing models, and Total Cost of Ownership (TCO) are radically different:
-      </p>
-      <ul class="text-xs sm:text-sm space-y-2 list-disc list-inside text-slate-700 dark:text-slate-300 pt-1">
-        <li><strong>The Viewer Licensing Tax:</strong> Power Apps requires dedicated per-user licensing ($20/user/month) for every user who interacts with Dataverse—including casual viewers, resource managers, and steering committee members. Native SharePoint PPM operates entirely under existing Microsoft 365 E3/E5 seats.</li>
-        <li><strong>Architecture Footprint:</strong> Power Apps requires Dataverse capacity provisioning, ALM environment pipelines, and Power Automate flow quotas. Native SharePoint SPFx runs client-side inside standard site collections.</li>
-        <li><strong>Implementation Velocity:</strong> Power Apps PPM implementations typically take 3 to 9 months with specialized consultancy. Native SPFx apps deploy to your tenant App Catalog in less than 1 hour.</li>
-      </ul>
-    </div>
+    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><h2 class="text-base font-bold text-slate-900 dark:text-white">In short</h2><ul class="mt-4 space-y-2 list-disc pl-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"><li>Both run in the Microsoft cloud. Power Apps is a platform for building your own apps. The SharePoint Framework is a way to add finished apps to SharePoint.</li><li>Portfolio apps on Dataverse need a Power Apps licence for every user. Apps on SharePoint lists use the Microsoft 365 licences you have.</li><li>Choose Power Apps if you want to build and adapt a lot yourself. Choose an app on SharePoint if you want a ready product for many readers.</li></ul></div>
 
-    <!-- Section 1: The Two Architectural Models -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>🏗️</span>
-        <span>1. Architectural Overview: How They Work</span>
-      </h2>
-      <p>
-        Organizations seeking to consolidate their project portfolio inside Microsoft 365 generally encounter two distinct technical architectures. Understanding the plumbing behind each option is essential before making multi-year platform commitments.
-      </p>
+    <section class="space-y-6 scroll-mt-24"><h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">1. How they work</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Power Apps with Dataverse</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">You or a partner build an app with Microsoft’s low-code tools. The data is in Dataverse, a database in your Microsoft cloud. Power Automate runs the workflows. Access is set with Dataverse security roles.</p></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">App on SharePoint (SPFx)</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">A finished app runs in the browser on a SharePoint page. The data is in SharePoint lists on the same site. Access follows the site’s Owners, Members and Visitors. PPM Compass works this way.</p></div></div></section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Power Apps Card -->
-        <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span class="font-bold text-slate-900 dark:text-white">Model-Driven Power Apps</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Dataverse</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Constructed using the Microsoft Power Platform. Business data is housed inside <strong>Microsoft Dataverse</strong> (formerly Common Data Service). Application logic is coordinated via Power Automate cloud flows and canvas/model-driven user interfaces.
-          </p>
-          <div class="text-xs space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div><strong>Storage:</strong> Dataverse relational database</div>
-            <div><strong>Workflow Engine:</strong> Power Automate Premium</div>
-            <div><strong>Client Layer:</strong> Power Apps Web Player</div>
-            <div><strong>Access Control:</strong> Dataverse Security Roles + Entra ID</div>
-          </div>
-        </div>
+    <section class="space-y-6 scroll-mt-24"><h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">2. Licences</h2><p>For apps that use Dataverse, Microsoft offers <a href="https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">Power Apps Premium</a> for $20 per user and month, and <a href="https://www.microsoft.com/en-us/licensing/news/power-apps-premium-price-update" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">$22 from 1 January 2027</a>. There is also pay-as-you-go: $10 per active user, app and month. The older subscription per app is no longer sold through every channel. The Power Apps rights included in Microsoft 365 do not cover apps built on full Dataverse.</p><div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900"><table class="w-full text-left text-xs sm:text-sm" style="min-width:680px"><thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800"><tr><th scope="col" class="p-4">People who open the app</th><th scope="col" class="p-4">Power Apps Premium at $22</th><th scope="col" class="p-4">Pay-as-you-go at $10</th><th scope="col" class="p-4">PPM Compass, one site</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-800"><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">25</th><td class="p-4 text-slate-600 dark:text-slate-300">$6,600 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$3,000 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$4,990 a year</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">50</th><td class="p-4 text-slate-600 dark:text-slate-300">$13,200 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$6,000 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$4,990 a year</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">150</th><td class="p-4 text-slate-600 dark:text-slate-300">$39,600 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$18,000 a year</td><td class="p-4 text-slate-600 dark:text-slate-300">$4,990 a year</td></tr></tbody></table></div><p class="text-xs text-slate-500 dark:text-slate-400">Licences at US list price, read on 26 December 2026, without tax and discounts. The Power Apps figures do not include the app itself. Pay-as-you-go assumes that everybody opens one app every month.</p></section>
 
-        <!-- SharePoint SPFx Card -->
-        <div class="p-6 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/20 space-y-4">
-          <div class="flex items-center justify-between pb-3 border-b border-blue-100 dark:border-blue-900">
-            <span class="font-bold text-slate-900 dark:text-white">Native SharePoint SPFx</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">Pure Client-Side</span>
-          </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Constructed using the official <strong>SharePoint Framework (SPFx)</strong>. Executes entirely in the user's browser, querying standard SharePoint Online lists via native REST APIs within your tenant's existing storage boundary.
-          </p>
-          <div class="text-xs space-y-1.5 pt-2 border-t border-blue-100 dark:border-blue-900">
-            <div><strong>Storage:</strong> SharePoint Online site lists</div>
-            <div><strong>Workflow Engine:</strong> Client-side TypeScript &amp; native triggers</div>
-            <div><strong>Client Layer:</strong> Modern SharePoint page / web part</div>
-            <div><strong>Access Control:</strong> Native SharePoint permission groups</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="space-y-6 scroll-mt-24"><h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">3. Side by side</h2><div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900"><table class="w-full text-left text-xs sm:text-sm" style="min-width:680px"><thead class="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800"><tr><th scope="col" class="p-4">Topic</th><th scope="col" class="p-4">Power Apps with Dataverse</th><th scope="col" class="p-4">PPM Compass on SharePoint</th></tr></thead><tbody class="divide-y divide-slate-200 dark:divide-slate-800"><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Where the data is</th><td class="p-4 text-slate-600 dark:text-slate-300">Dataverse in your Microsoft cloud</td><td class="p-4 text-slate-600 dark:text-slate-300">SharePoint lists on your own site</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Licence</th><td class="p-4 text-slate-600 dark:text-slate-300">Per user</td><td class="p-4 text-slate-600 dark:text-slate-300">Per site, unlimited users</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Changes</th><td class="p-4 text-slate-600 dark:text-slate-300">Very flexible: you can build almost anything</td><td class="p-4 text-slate-600 dark:text-slate-300">Settings, own lists of choices and modules to switch on; the product itself comes from us</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Access rights</th><td class="p-4 text-slate-600 dark:text-slate-300">Security roles, down to rows and columns</td><td class="p-4 text-slate-600 dark:text-slate-300">SharePoint groups for the site; roles in the app guide who edits what</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Who looks after it</th><td class="p-4 text-slate-600 dark:text-slate-300">Your Power Platform team or a partner</td><td class="p-4 text-slate-600 dark:text-slate-300">A Site Owner; we deliver the updates</td></tr><tr class="align-top"><th scope="row" class="p-4 font-bold text-slate-900 dark:text-white">Workflows</th><td class="p-4 text-slate-600 dark:text-slate-300">Power Automate, included in the platform</td><td class="p-4 text-slate-600 dark:text-slate-300">Approvals in the app; e-mails with Power Automate flows, on request</td></tr></tbody></table></div></section>
 
-    <!-- Section 2: The Licensing Trap -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>💳</span>
-        <span>2. The Hidden Cost: The Power Apps "Viewer License Tax"</span>
-      </h2>
-      <p>
-        The single most significant surprise for organizations adopting Power Apps for PMO governance is Microsoft's licensing enforcement model. In traditional project management, 80% of system participants are <em>infrequent consumers</em>: project team members logging progress, resource managers reviewing allocations, and executives reading monthly steering summaries.
-      </p>
+    <section class="space-y-6 scroll-mt-24"><h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">4. Which one should you choose?</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Power Apps, if</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">you have people who build and maintain apps, your users already have Premium licences, you need detailed row-level rights, or the app must work closely with Dynamics 365.</p></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">An app on SharePoint, if</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">you want a ready product, many people only read, your data should be in SharePoint, and you do not want to maintain an app yourself.</p></div></div></section>
 
-      <div class="p-5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/30 space-y-3">
-        <h3 class="font-bold text-rose-900 dark:text-rose-200 text-sm flex items-center gap-2">
-          <span>⚠️</span>
-          <span>Microsoft Licensing Rule: No Free Read-Only Access in Dataverse</span>
-        </h3>
-        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-          Under Microsoft's Power Apps licensing terms, access to Dataverse-backed applications is <strong>strictly per-named-user</strong>. There is no concept of a free SharePoint Visitor or Read-Only viewer. Even an executive who opens a portfolio dashboard once a month to view RAG status must have an active <strong>Power Apps Premium license ($20/user/month)</strong> or a per-app pass.
-        </p>
-      </div>
-
-      <p>
-        In contrast, a native SharePoint Online SPFx application like <a href="/products/ppm-compass-360/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">PPM Compass 360</a> uses Microsoft 365's included SharePoint entitlements. Anyone with an existing Microsoft 365 Business Standard, E3, or E5 license can view or edit project registers based on their site group membership, with <strong>zero incremental licensing fees</strong>.
-      </p>
-
-      <!-- Cost Table Comparison -->
-      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
-              <th class="p-3.5 font-bold">User Cohort</th>
-              <th class="p-3.5 font-bold">Power Apps ($20/mo)</th>
-              <th class="p-3.5 font-bold">Native SharePoint (PPM Compass 360)</th>
-              <th class="p-3.5 font-bold text-emerald-600 dark:text-emerald-400">Annual Savings</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr>
-              <td class="p-3.5 font-medium">50 Users (Small PMO)</td>
-              <td class="p-3.5 font-mono">12.000 € / yr</td>
-              <td class="p-3.5 font-mono text-blue-600 dark:text-blue-400 font-semibold">4.490 € flat</td>
-              <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">7.510 € (63%)</td>
-            </tr>
-            <tr class="bg-slate-50/50 dark:bg-slate-900/30">
-              <td class="p-3.5 font-medium">150 Users (Mid Enterprise)</td>
-              <td class="p-3.5 font-mono">36.000 € / yr</td>
-              <td class="p-3.5 font-mono text-blue-600 dark:text-blue-400 font-semibold">4.490 € flat</td>
-              <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">31.510 € (88%)</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-medium">300 Users (Large Enterprise)</td>
-              <td class="p-3.5 font-mono">72.000 € / yr</td>
-              <td class="p-3.5 font-mono text-blue-600 dark:text-blue-400 font-semibold">4.490 € flat</td>
-              <td class="p-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">67.510 € (94%)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="text-right">
-        <a href="/ppm-software-guide/ppm-total-cost-of-ownership/" class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline">
-          View full 3-year TCO financial analysis with maintenance &amp; implementation fees →
-        </a>
-      </div>
-    </section>
-
-    <!-- Section 3: Technical Comparison Matrix -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>⚖️</span>
-        <span>3. Feature &amp; Capability Comparison</span>
-      </h2>
-      <p>
-        Beyond licensing fees, how do the two architectures compare in maintenance, security compliance, and daily usability?
-      </p>
-
-      <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-        <table class="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-700">
-              <th class="p-3.5 font-bold">Criteria</th>
-              <th class="p-3.5 font-bold">Model-Driven Power Apps</th>
-              <th class="p-3.5 font-bold">Native SharePoint SPFx (PPM Compass 360)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            <tr>
-              <td class="p-3.5 font-semibold">Hosting Model</td>
-              <td class="p-3.5">Dedicated Power Platform Environment</td>
-              <td class="p-3.5">Inside your existing SharePoint site collection</td>
-            </tr>
-            <tr class="bg-slate-50/50 dark:bg-slate-900/30">
-              <td class="p-3.5 font-semibold">Data Storage</td>
-              <td class="p-3.5">Microsoft Dataverse (database &amp; log capacity costs)</td>
-              <td class="p-3.5">Native SharePoint Lists (included in M365 storage)</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-semibold">External Data Egress</td>
-              <td class="p-3.5 text-amber-600 dark:text-amber-400">Connectors can route data through Azure cloud APIs</td>
-              <td class="p-3.5 text-emerald-600 dark:text-emerald-400 font-semibold">Zero egress (100% in-browser client execution)</td>
-            </tr>
-            <tr class="bg-slate-50/50 dark:bg-slate-900/30">
-              <td class="p-3.5 font-semibold">Permission Model</td>
-              <td class="p-3.5">Complex Dataverse security roles &amp; business units</td>
-              <td class="p-3.5">Standard SharePoint groups (Owners, Members, Visitors)</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-semibold">Deployment Time</td>
-              <td class="p-3.5">12 to 24 weeks (solutions, pipelines, ALM)</td>
-              <td class="p-3.5 font-semibold text-blue-600 dark:text-blue-400">Under 1 hour (Upload .sppkg &amp; run Setup)</td>
-            </tr>
-            <tr class="bg-slate-50/50 dark:bg-slate-900/30">
-              <td class="p-3.5 font-semibold">Mobile &amp; Teams</td>
-              <td class="p-3.5">Requires Power Apps mobile client / Power Apps Teams app</td>
-              <td class="p-3.5">Responsive browser web part + native Teams tab embedding</td>
-            </tr>
-            <tr>
-              <td class="p-3.5 font-semibold">Long-Term Maintenance</td>
-              <td class="p-3.5">Ongoing Power Platform updates, connector deprecated APIs</td>
-              <td class="p-3.5 font-semibold text-emerald-600 dark:text-emerald-400">Zero infrastructure maintenance; stable SPFx standard</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section 4: When to Choose What -->
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>🧭</span>
-        <span>4. Decision Framework: When to Choose Power Apps vs. SharePoint</span>
-      </h2>
-      <p>
-        Every organization has different technical constraints. Here is an honest guideline to help your team determine the correct architectural path:
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 space-y-3">
-          <div class="font-bold text-slate-900 dark:text-white text-sm">Choose Power Apps (Dataverse) if:</div>
-          <ul class="text-xs space-y-2 list-disc list-inside text-slate-600 dark:text-slate-300">
-            <li>You already have company-wide Power Apps Premium licenses for all employees.</li>
-            <li>You require complex N-to-N database relationships integrated directly into Dynamics 365 ERP or CRM.</li>
-            <li>You have a dedicated internal Power Platform development team capable of managing ALM deployment pipelines and Dataverse capacity governance.</li>
-            <li>Your user base is small (under 20 users) where flat site licensing does not produce significant savings.</li>
-          </ul>
-        </div>
-
-        <div class="p-5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-blue-950/20 space-y-3">
-          <div class="font-bold text-slate-900 dark:text-white text-sm">Choose Native SharePoint (PPM Compass 360) if:</div>
-          <ul class="text-xs space-y-2 list-disc list-inside text-slate-600 dark:text-slate-300">
-            <li>You want <strong>unlimited users without per-seat add-on license taxes</strong>.</li>
-            <li>You want complete <strong>data sovereignty</strong> where all project data resides inside your existing tenant boundaries without external servers.</li>
-            <li>You need rapid time-to-value: operational dashboards and registers running in days, not months.</li>
-            <li>You want your steering committees and casual stakeholders to review project health without needing administrative license provisioning.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: FAQ -->
-    <section class="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-        <span>❓</span>
-        <span>Frequently Asked Questions</span>
-      </h2>
-
-      <div class="space-y-4">
-        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
-          <h3 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">Can't we just embed a Power App into a SharePoint page?</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Yes, but embedding a Power App into a SharePoint page does <strong>not</strong> bypass licensing requirements. When an end user views the page, the embedded Power App iframe checks their Entra ID credentials. If they lack a Power Apps Premium or per-app license, they will see a license error screen and cannot view the PPM data.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
-          <h3 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">How does native SharePoint PPM handle the 5,000-item list limit?</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            The SharePoint 5,000-item limit is a <em>view threshold</em>, not a storage capacity limit (a single list can hold 30 million items). Solutions like PPM Compass 360 use indexed columns, OData batch querying, and optimized yearly allocation data models to query lists with tens of thousands of items without triggering threshold errors.
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
-          <h3 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">Is SPFx an officially supported Microsoft technology?</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Yes. The SharePoint Framework (SPFx) is Microsoft's primary, first-party development model for extending SharePoint, Microsoft Teams, and Microsoft Viva. It is natively supported and maintained directly by Microsoft engineering.
-          </p>
-        </div>
-      </div>
-    </section>
+    <section class="space-y-6 scroll-mt-24"><h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Frequently asked questions</h2><div class="space-y-4"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Do people who only read need a Power Apps licence?</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">To open an app built on Dataverse, yes: every user needs a suitable licence. People can also get the information as a PDF or in a Power BI report, which has its own licence.</p></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Can we put a Power App on a SharePoint page?</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Yes. The licence rules stay the same: whoever opens the app needs the licence for it.</p></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Can SharePoint lists hold a large portfolio?</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Yes. A SharePoint list can hold 30 million items. The well-known limit of 5,000 is about how many items one query may read without an index. PPM Compass uses indexed columns and reads in steps. Version 1.11 was tested with more than 1,300 projects and 35,000 milestones.</p></div><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs"><h3 class="text-base font-bold text-slate-900 dark:text-white">Is the SharePoint Framework supported by Microsoft?</h3><p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Yes. It is Microsoft’s own development model for extending SharePoint, Teams and Viva Connections.</p></div></div></section>
 
     <!-- Next Reading Links -->
     <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
@@ -490,7 +259,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <a href="/ppm-software-guide/ppm-total-cost-of-ownership/" class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-500 transition block">
           <div class="font-bold text-slate-900 dark:text-white mb-1">💰 PPM Total Cost of Ownership (TCO)</div>
-          <span class="text-slate-500 dark:text-slate-400">See 3-year financial models comparing Power Apps, SaaS, and flat-fee SharePoint.</span>
+          <span class="text-slate-500 dark:text-slate-400">What to count, published prices and an example.</span>
         </a>
         <a href="/ppm-software-guide/project-vs-portfolio-management/" class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-500 transition block">
           <div class="font-bold text-slate-900 dark:text-white mb-1">⚖️ Project vs. Portfolio Management</div>
@@ -518,7 +287,7 @@
         Evaluate Native SharePoint PPM in Your Tenant
       </h3>
       <p class="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto leading-relaxed">
-        Test PPM Compass 360 in your own Microsoft 365 environment with a fully functional 30-day trial package. Zero external servers, zero Power Apps licenses required.
+        Test PPM Compass in your own Microsoft 365 environment with a fully functional 30-day trial package. No external servers and no Power Apps licence needed.
       </p>
       <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
         <button onclick="openContactModal('Power Apps vs SharePoint - Footer CTA', 'trial')" class="px-6 py-3 rounded-lg bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition shadow-sm cursor-pointer">
@@ -538,7 +307,7 @@
       <div class="flex flex-col md:flex-row justify-between items-center gap-6">
         <div class="flex items-center gap-2">
           <img src="/favicon.svg" alt="PPM Compass Logo" class="w-5 h-5 object-contain" />
-          <span class="font-extrabold text-slate-900 dark:text-white">PPM Compass 360</span>
+          <span class="font-extrabold text-slate-900 dark:text-white">PPM Compass</span>
           <span class="text-slate-400">·</span>
           <span class="text-slate-500">Project Portfolio Management inside Microsoft 365 by MonVogo Ventures Inc.</span>
         </div>
@@ -567,7 +336,7 @@
         </div>
       </div>
       <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center text-slate-400 text-[11px]">
-        © 2026 PPM Compass 360 · A product of MonVogo Ventures Inc. All rights reserved. Microsoft 365, SharePoint, and Power Apps are trademarks of Microsoft Corporation.
+        © 2026 PPM Compass · A product of MonVogo Ventures Inc. All rights reserved. Microsoft 365, SharePoint, and Power Apps are trademarks of Microsoft Corporation.
       </div>
     </div>
   </footer>
@@ -586,7 +355,7 @@
       <form action="https://api.web3forms.com/submit" method="POST" id="lead-form" class="mt-5 space-y-4 text-xs">
         <input type="hidden" name="access_key" value="c913267c-6c38-4480-bd78-2b5b253a79d5" />
         <input type="hidden" name="subject" id="form-subject" value="Evaluation Request - Power Apps vs SharePoint Guide" />
-        <input type="hidden" name="from_name" value="PPM Compass 360 Portal" />
+        <input type="hidden" name="from_name" value="PPM Compass Portal" />
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
