@@ -271,14 +271,14 @@
     
     <!-- Microsoft Marketplace listing (versions from /js/store-version.js) -->
     <div class="mb-5">
-      <a href="#microsoft-marketplace" class="store-pill">
-        <span class="store-pill-tag">New</span>
-        <span>Now available on Microsoft Marketplace</span>
-        <span class="store-pill-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="#next-version" class="store-pill next-pill">
+      <a href="#next-version" class="store-pill">
         <span class="store-pill-tag next-pill-tag">Coming</span>
         <span>Version 1.11 in January</span>
+        <span class="store-pill-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="#microsoft-marketplace" class="store-pill next-pill">
+        <span class="store-pill-tag">New</span>
+        <span>Now available on Microsoft Marketplace</span>
         <span class="store-pill-arrow" aria-hidden="true">→</span>
       </a>
     </div>
@@ -333,45 +333,6 @@
   </section>
 
 
-  <!-- ==================== 1a. MICROSOFT MARKETPLACE LISTING ==================== -->
-  <section id="microsoft-marketplace" class="pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16" aria-labelledby="marketplace-title">
-    <div class="store-band">
-      <div class="store-band-grid">
-        <div>
-          <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="ms-badge" aria-label="PPM Compass is available on Microsoft Marketplace (opens the listing)">
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
-            <span class="ms-badge-text"><small>Available on</small><strong>Microsoft Marketplace</strong></span>
-          </a>
-          <h2 id="marketplace-title">Now available on Microsoft Marketplace. Install it straight from the SharePoint Store.</h2>
-          <p>PPM Compass passed Microsoft's marketplace certification and is listed in Microsoft Marketplace. Your SharePoint administrator can add it to your tenant from the store in a few clicks, the same SPFx package you would otherwise upload yourself, still running only inside your SharePoint.</p>
-          <ul class="store-checks">
-            <li>Listed after Microsoft checked the package, listing and policies against its marketplace certification requirements</li>
-            <li>Install from the SharePoint Store or upload the package to your App Catalog</li>
-            <li>Your data stays in your tenant, whichever route you choose</li>
-          </ul>
-          <div class="store-band-cta">
-            <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="store-btn store-btn-primary">View in Microsoft Marketplace <span aria-hidden="true">↗</span></a>
-            <a href="/release-notes/" class="store-btn store-btn-ghost">What's in each version</a>
-          </div>
-        </div>
-        <div class="store-versions">
-          <div class="store-ver">
-            <div class="store-ver-label">In Microsoft Marketplace</div>
-            <div class="store-ver-num"><span data-ver="store">v1.9.0.2</span></div>
-            <div class="store-ver-text">The version IT departments can install from the SharePoint Store.</div>
-          </div>
-          <div class="store-ver store-ver-early">
-            <div class="store-ver-label">Early-adopter release (direct from us)</div>
-            <div class="store-ver-num"><span data-ver="latest">v1.9.2.1</span></div>
-            <div class="store-ver-text">Our newest features, 1–2 releases ahead of the store while Microsoft reviews each update. <a href="/release-notes/">Release notes →</a></div>
-          </div>
-        </div>
-      </div>
-      <p class="store-note">Being listed in Microsoft Marketplace means the offer passed Microsoft's marketplace certification. It does not mean Microsoft endorses PPM Compass. Licensing, support and the product itself are provided by PPM Compass.</p>
-    </div>
-  </section>
-
-
   <!-- ==================== 1a2. NEXT VERSION (announcement) ==================== -->
   <section id="next-version" class="pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16" aria-labelledby="next-title">
     <div class="next-band">
@@ -417,10 +378,49 @@
           </div>
         </div>
       <div class="next-cta">
-        <button type="button" onclick="openContactModal('Version 1.11 - Early access request', 'trial')" class="store-btn next-btn">Ask about early access</button>
+        <button type="button" onclick="openContactModal('Version 1.11 - Tell me when it is available', 'trial')" class="store-btn next-btn">Tell me when it is available</button>
         <a href="/release-notes/#next-version" class="store-btn next-btn-ghost">See the release notes</a>
       </div>
       <p class="next-note">Coming from 1.9: install the new package, run Setup once and then Security → Apply once. Your projects, settings and licence key stay. Most pages load in 2–3 seconds with about 50 projects; your network and tenant make a difference. Also tested with more than 1,300 projects and 35,000 milestones.</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== 1a. MICROSOFT MARKETPLACE LISTING ==================== -->
+  <section id="microsoft-marketplace" class="pb-12 sm:pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16" aria-labelledby="marketplace-title">
+    <div class="store-band">
+      <div class="store-band-grid">
+        <div>
+          <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="ms-badge" aria-label="PPM Compass is available on Microsoft Marketplace (opens the listing)">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+            <span class="ms-badge-text"><small>Available on</small><strong>Microsoft Marketplace</strong></span>
+          </a>
+          <h2 id="marketplace-title">Now available on Microsoft Marketplace. Install it straight from the SharePoint Store.</h2>
+          <p>PPM Compass passed Microsoft's marketplace certification and is listed in Microsoft Marketplace. Your SharePoint administrator can add it to your tenant from the store in a few clicks, the same SPFx package you would otherwise upload yourself, still running only inside your SharePoint.</p>
+          <ul class="store-checks">
+            <li>Listed after Microsoft checked the package, listing and policies against its marketplace certification requirements</li>
+            <li>Install from the SharePoint Store or upload the package to your App Catalog</li>
+            <li>Your data stays in your tenant, whichever route you choose</li>
+          </ul>
+          <div class="store-band-cta">
+            <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="store-btn store-btn-primary">View in Microsoft Marketplace <span aria-hidden="true">↗</span></a>
+            <a href="/release-notes/" class="store-btn store-btn-ghost">What's in each version</a>
+          </div>
+        </div>
+        <div class="store-versions">
+          <div class="store-ver">
+            <div class="store-ver-label">In Microsoft Marketplace</div>
+            <div class="store-ver-num"><span data-ver="store">v1.9.0.2</span></div>
+            <div class="store-ver-text">The version IT departments can install from the SharePoint Store.</div>
+          </div>
+          <div class="store-ver store-ver-early">
+            <div class="store-ver-label">Coming in January</div>
+            <div class="store-ver-num">v1.11</div>
+            <div class="store-ver-text">Project requests, ranking, gate reviews, import from Excel and benefits. <a href="#next-version">See what is new →</a></div>
+          </div>
+        </div>
+      </div>
+      <p class="store-note">Being listed in Microsoft Marketplace means the offer passed Microsoft's marketplace certification. It does not mean Microsoft endorses PPM Compass. Licensing, support and the product itself are provided by PPM Compass.</p>
     </div>
   </section>
 
@@ -813,7 +813,7 @@
           
           <div class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
             <p>
-              <strong>Available on Microsoft Marketplace</strong> after Microsoft's marketplace certification: install it from the SharePoint Store (<span data-ver="store">v1.9.0.2</span>) or get the newest release (<span data-ver="latest">v1.9.2.1</span>) directly from us. <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline font-semibold">View the listing ↗</a>
+              <strong>Available on Microsoft Marketplace</strong> after Microsoft's marketplace certification: install it from the SharePoint Store (<span data-ver="store">v1.9.0.2</span>). Version 1.11 is coming in January. <a href="https://marketplace.microsoft.com/en-us/product/WA200013694?tab=Overview" data-store-link target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline font-semibold">View the listing ↗</a>
             </p>
             <p>
               Distinct business units (e.g. R&amp;D, Manufacturing, Commercial) can each run their own SharePoint site with separate governance.
