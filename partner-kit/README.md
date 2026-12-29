@@ -1,12 +1,12 @@
-# PPM Compass 360 - Partner Enablement Kit
-**Target Audience:** Certified PMO & PPM Implementation Partners, Management Consultants, Advisory Practices  
-**Solution:** PPM Compass 360 (Microsoft 365 In-Tenant SPFx Web Part)  
+# PPM Compass - Partner Enablement Kit
+**Target Audience:** PMO & PPM Implementation Partners, Management Consultants, Advisory Practices  
+**Solution:** PPM Compass (Microsoft 365 In-Tenant SPFx Web Part)  
 
 ---
 
 ## Welcome to the Partner Enablement Kit
 
-This directory contains the complete operational, commercial, and technical toolkit designed to help consulting practices bundle PPM Compass 360 into high-margin advisory engagements.
+This directory contains the complete operational, commercial, and technical toolkit designed to help consulting practices bundle PPM Compass into high-margin advisory engagements.
 
 When your clients are stuck in spreadsheet chaos, this toolkit enables you to deliver structured PMO governance on the Microsoft 365 SharePoint Online they already own—with zero per-seat software taxes and 5-minute IT approval.
 
@@ -25,7 +25,7 @@ When your clients are stuck in spreadsheet chaos, this toolkit enables you to de
 
 ## Information for the Client's IT Team
 
-Architecture, permissions, data flow, installation and updates for version 1.10: <https://ppmcompass.com/it-docs/>
+Architecture, permissions, data flow, installation and updates for version 1.11: <https://ppmcompass.com/it-docs/>
 
 ---
 

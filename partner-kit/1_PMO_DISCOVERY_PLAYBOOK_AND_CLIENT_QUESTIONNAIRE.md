@@ -2,7 +2,7 @@
 **Document ID:** `PK-DOC-01`  
 **Purpose:** Client Stakeholder Intake & Governance Calibration Guide for Implementation Partners  
 **Target Audience:** PMO Consultants, Project Portfolio Managers, Transformation Advisory Leads  
-**Compatible Solution:** PPM Compass 360 (Native SPFx for Microsoft 365)  
+**Compatible Solution:** PPM Compass (Native SPFx for Microsoft 365)  
 
 ---
 
@@ -15,7 +15,7 @@ As an implementation partner, your mission during the discovery phase is to:
 2. **Standardize Project Taxonomy:** Establish clear portfolio categories, phases, and ownership boundaries.
 3. **Calibrate 4-Way RAG Health:** Replace subjective "gut feel" colors with agreed mathematical or operational criteria.
 4. **Define the 3×3 Risk & Issue Thresholds:** Establish uniform likelihood/impact boundaries aligned with corporate risk tolerance.
-5. **Plan the 2-Week Migration:** Map existing spreadsheet columns to PPM Compass 360 SharePoint fields.
+5. **Plan the 2-Week Migration:** Map existing spreadsheet columns to PPM Compass SharePoint fields.
 
 ---
 
@@ -44,7 +44,7 @@ Conduct this 45-minute structured interview with the client's Executive Sponsor,
 
 ## 3. Phase 2: Portfolio Taxonomy & Phase-Gate Calibration
 
-Work with the sponsor to configure the organization's business units and stage gates. PPM Compass 360 supports multi-portfolio switching and custom project lifecycles.
+Work with the sponsor to configure the organization's business units and stage gates. PPM Compass supports multi-portfolio switching and custom project lifecycles.
 
 ### Worksheet 1: Business Unit / Portfolio Categorization
 Define the top-level portfolio groupings (e.g., up to 6–8 business units):
@@ -73,7 +73,7 @@ Confirm which phase gate lifecycle applies across portfolios:
 
 ## 4. Phase 3: 4-Way RAG Health Calibration Worksheet
 
-Subjective project health reporting causes political friction. In PPM Compass 360, health is tracked across **four explicit dimensions** plus overall status: **Timeline**, **Budget**, **Resources**, and **Scope/Quality**.
+Subjective project health reporting causes political friction. In PPM Compass, health is tracked across **four explicit dimensions** plus overall status: **Timeline**, **Budget**, **Resources**, and **Scope/Quality**.
 
 Use this calibration matrix to establish organizational consensus before launch:
 
@@ -94,7 +94,7 @@ Use this calibration matrix to establish organizational consensus before launch:
 
 ## 5. Phase 4: 3×3 Risk & Issue Tolerance Calibration
 
-PPM Compass 360 enforces a standardized **3×3 Likelihood × Impact scoring matrix** (Low = 1, Medium = 2, High = 3). Calibrate client definitions:
+PPM Compass enforces a standardized **3×3 Likelihood × Impact scoring matrix** (Low = 1, Medium = 2, High = 3). Calibrate client definitions:
 
 ```
                   LIKELIHOOD SCALE
@@ -117,7 +117,7 @@ P           ├─────────────┼───────�
    * **Low (1):** Unlikely (< 20% probability).
    * **Medium (2):** Possible (20% – 60% probability).
    * **High (3):** Probable / Anticipated (> 60% probability).
-3. **Issue Escalation Rule:** When an active risk materializes, the Project Leader clicks **"Convert to Issue"** in PPM Compass 360. This preserves the historical risk record while creating an active blocker requiring sponsor unblocking.
+3. **Issue Escalation Rule:** When an active risk materializes, the Project Leader clicks **"Convert to Issue"** in PPM Compass. This preserves the historical risk record while creating an active blocker requiring sponsor unblocking.
 
 ---
 
@@ -125,7 +125,7 @@ P           ├─────────────┼───────�
 
 During Week 1 of your consulting engagement, gather the client's current project spreadsheets and map columns into the native `PPM_APP_Projects` list:
 
-| Client Legacy Spreadsheet Column | PPM Compass 360 Target Field | Data Type | Notes / Value Mapping |
+| Client Legacy Spreadsheet Column | PPM Compass Target Field | Data Type | Notes / Value Mapping |
 | :--- | :--- | :--- | :--- |
 | Project ID / Reference # | `ProjectCode` (`Title`) | Single Line Text | e.g. `PRJ-101`, `MED-201` |
 | Project Name / Initiative Title | `ProjectTitle` | Single Line Text | Descriptive project title |

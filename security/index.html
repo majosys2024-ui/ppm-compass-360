@@ -250,7 +250,7 @@
           </div>
         </div>
         <ul class="space-y-1.5 text-sm">
-          <li>• The app code is inside the <code>.sppkg</code> package and is served from your own App Catalog.</li>
+          <li>• The app code is inside the <code>.sppkg</code> package and is served from your own App Catalog. If your tenant uses Microsoft's Office 365 CDN, SharePoint may deliver it from there.</li>
           <li>• No back end, no external database, no relay or proxy.</li>
           <li>• Supported hosts: SharePoint pages and full-page apps. It does not need custom script enabled on the site.</li>
         </ul>
@@ -267,14 +267,15 @@
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
               <tr><td class="p-3">Upload the package</td><td class="p-3">IT</td><td class="p-3">SharePoint Administrator (or App Catalog owner)</td><td class="p-3">Standard for any SPFx solution</td></tr>
-              <tr><td class="p-3">First setup</td><td class="p-3">Site Owner</td><td class="p-3">Full Control on the PPM site</td><td class="p-3">Creates the PPM lists, columns and views</td></tr>
+              <tr><td class="p-3">First setup; again only when an update asks for it</td><td class="p-3">Site Owner</td><td class="p-3">Full Control on the PPM site</td><td class="p-3">Creates and updates the PPM lists, columns and views</td></tr>
               <tr><td class="p-3">Apply list security (optional)</td><td class="p-3">Site Owner</td><td class="p-3">Full Control on the PPM site</td><td class="p-3">Sets Members to edit without delete and Visitors to read</td></tr>
+              <tr><td class="p-3">Editing rights by role (optional)</td><td class="p-3">Site Owner</td><td class="p-3">Full Control on the PPM site</td><td class="p-3">Limits editing to people with a role on a project, portfolio or strategy item</td></tr>
               <tr><td class="p-3">Create and edit project data</td><td class="p-3">Site Members</td><td class="p-3">Contribute Without Delete on PPM lists</td><td class="p-3">Daily work</td></tr>
-              <tr><td class="p-3">View</td><td class="p-3">Site Visitors</td><td class="p-3">Read</td><td class="p-3">Reporting; financial figures can be hidden from Visitors</td></tr>
+              <tr><td class="p-3">View</td><td class="p-3">Site Visitors</td><td class="p-3">Read</td><td class="p-3">Reporting; financial figures can be hidden from Visitors. Visitors can add lessons and actions and, where switched on, project requests, idea support and their own allocation</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-4">Access is managed with SharePoint's standard Owners, Members and Visitors groups. Roles inside the app (for example Project Leader) never change SharePoint permissions.</p>
+        <p class="mt-4">Access is managed with SharePoint's standard Owners, Members and Visitors groups. Roles inside the app (for example Project Leader) do not change SharePoint permissions by themselves; a Site Owner applies permissions in the app. SharePoint permissions are the security boundary. Rules inside the app guide users but do not replace them.</p>
       </section>
 
       <!-- 3 Network & data -->
@@ -284,9 +285,10 @@
           <div><dt class="font-bold text-slate-900 dark:text-white">Outbound calls</dt><dd>Only to your SharePoint site. SharePoint itself loads Microsoft's own page assets.</dd></div>
           <div><dt class="font-bold text-slate-900 dark:text-white">Customer data leaving the tenant</dt><dd>None is sent to PPM Compass or any third party.</dd></div>
           <div><dt class="font-bold text-slate-900 dark:text-white">Analytics, telemetry, tracking</dt><dd>None in the app. No cookies are set by the app.</dd></div>
-          <div><dt class="font-bold text-slate-900 dark:text-white">AI / LLM services</dt><dd>None called by the app.</dd></div>
+          <div><dt class="font-bold text-slate-900 dark:text-white">AI / LLM services</dt><dd>None called by the app. <em>Ask AI</em> (off by default) only copies a text the user has seen to the clipboard.</dd></div>
           <div><dt class="font-bold text-slate-900 dark:text-white">Where data is stored</dt><dd>SharePoint lists on your PPM site, with list version history. Retention, backup and eDiscovery follow your Microsoft 365 settings.</dd></div>
-          <div><dt class="font-bold text-slate-900 dark:text-white">In the browser</dt><dd>UI preferences only (language, selected portfolios, saved filters, column widths, zoom), on that device.</dd></div>
+          <div><dt class="font-bold text-slate-900 dark:text-white">In the browser</dt><dd>Display preferences, the user's sign-in name, text typed for a closure report or certificate, and a copy of installed language texts. They stay on that device.</dd></div>
+          <div><dt class="font-bold text-slate-900 dark:text-white">Imports</dt><dd>Excel files the user chooses are read in the browser only: values, no formulas or macros. Changes are shown before anything is saved.</dd></div>
           <div><dt class="font-bold text-slate-900 dark:text-white">Exports</dt><dd>Excel, PowerPoint and PDF files are created in the browser and saved to the user's device, under your own policies.</dd></div>
           <div><dt class="font-bold text-slate-900 dark:text-white">If you remove the app</dt><dd>Your lists and data stay on the site until you delete them.</dd></div>
         </dl>
@@ -297,14 +299,14 @@
         <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">4. Third-Party Components</h2>
         <p class="mb-3">All libraries are bundled into the package. None is downloaded at runtime and none contacts an external service.</p>
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-          <li>• Microsoft SharePoint Framework 1.23.2</li>
-          <li>• React 17 and Fluent UI 8 (user interface)</li>
-          <li>• PnPjs 4 (SharePoint REST client)</li>
-          <li>• SheetJS (Excel export)</li>
+          <li>• Microsoft SharePoint Framework</li>
+          <li>• React (user interface)</li>
+          <li>• PnPjs (SharePoint REST client)</li>
+          <li>• SheetJS (Excel export and import)</li>
           <li>• PptxGenJS (PowerPoint export)</li>
           <li>• jsPDF (PDF export)</li>
         </ul>
-        <p class="mt-3 text-xs">Dependencies are monitored with automated vulnerability alerts. A full component list is available on request.</p>
+        <p class="mt-3 text-xs">Dependencies are monitored with automated vulnerability alerts. A component list with versions is available on request.</p>
       </section>
 
       <!-- 5 Licence -->

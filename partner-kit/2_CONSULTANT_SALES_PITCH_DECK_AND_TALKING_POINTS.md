@@ -2,7 +2,7 @@
 **Document ID:** `PK-DOC-02`  
 **Purpose:** 14-Slide C-Suite Client Pitch Deck, Speaker Script & Objection Handling Kit  
 **Target Audience:** Management Consultants, PMO Advisors, Fractional Portfolio Directors  
-**Product:** PPM Compass 360 (Microsoft 365 In-Tenant SPFx Solution)  
+**Product:** PPM Compass (Microsoft 365 In-Tenant SPFx Solution)  
 
 ---
 
@@ -13,7 +13,7 @@ SLIDE 01: Title & Executive Context
 SLIDE 02: The Real Cost of Spreadsheet & Slide Deck Governance
 SLIDE 03: The Enterprise PPM Paradox (Why Heavy Tools Fail)
 SLIDE 04: The Power Apps "Per-User Fee" Dilemma
-SLIDE 05: Introducing Pragmatic Governance with PPM Compass 360
+SLIDE 05: Introducing Pragmatic Governance with PPM Compass
 SLIDE 06: Architecture: 100% In-Tenant Data Sovereignty
 SLIDE 07: Feature Spotlight: Objective 4-Way RAG Health
 SLIDE 08: Feature Spotlight: Phase Gates & Baseline Schedule Drift
@@ -35,7 +35,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 * **Slide Title:** Establishing Practical Project Portfolio Governance
 * **Subtitle:** Moving from Spreadsheet Chaos to Real-Time Portfolio Clarity in Microsoft 365
 * **Presenter:** `[Consultant Name / Advisory Firm Logo]`
-* **Visual Concept:** Minimalist split visual: Left side shows tangled desktop Excel files and conflicting PowerPoint slides; right side shows clean modern PPM Compass 360 portfolio dashboard.
+* **Visual Concept:** Minimalist split visual: Left side shows tangled desktop Excel files and conflicting PowerPoint slides; right side shows clean modern PPM Compass portfolio dashboard.
 * **Speaker Script:**
   > *"Thank you for your time today. Most leadership teams we advise find themselves at an inflection point: they are managing 20, 40, or 80 critical initiatives across the company, but their visibility relies on outdated desktop spreadsheets and manual slide decks compiled late the night before steering meetings. Today, we're sharing a proven, 2-week path to establish lasting portfolio governance—without buying bloated enterprise software and without inflicting administrative misery on your project leads."*
 
@@ -80,16 +80,16 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 
 ---
 
-### SLIDE 05: Introducing Pragmatic Governance with PPM Compass 360
+### SLIDE 05: Introducing Pragmatic Governance with PPM Compass
 * **Slide Title:** The PPM Solution Your Team Won't Hate Using
 * **Key Bullets:**
   * **100% Native Microsoft 365:** Runs directly inside your existing SharePoint Online environment.
   * **Deployment in Under 10 Minutes:** Pre-compiled SPFx solution package (`.sppkg`) uploaded to your tenant App Catalog.
   * **Flat Per-Site Licensing:** Unlimited users and unlimited stakeholders with **zero per-seat fees**.
-  * **Fast Adoption:** Intuitive Fluent UI design with zero training barriers.
-* **Visual Concept:** Hero screenshot of the PPM Compass 360 web part running on a modern SharePoint page.
+  * **Fast Adoption:** Clear design in the familiar SharePoint environment.
+* **Visual Concept:** Hero screenshot of the PPM Compass web part running on a modern SharePoint page.
 * **Speaker Script:**
-  > *"PPM Compass 360 bridges the gap perfectly. It delivers the structured governance of an enterprise PPM—4-way RAG, phase gates, 3×3 risk matrices, and executive financial tracking—while running 100% inside your existing SharePoint Online tenant. There are no external databases, no new logins, and absolutely zero per-user seat fees."*
+  > *"PPM Compass bridges the gap perfectly. It delivers the structured governance of an enterprise PPM—4-way RAG, phase gates, 3×3 risk matrices, and executive financial tracking—while running 100% inside your existing SharePoint Online tenant. There are no external databases, no new logins, and absolutely zero per-user seat fees."*
 
 ---
 
@@ -102,7 +102,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
   * **5-Minute IT Security Approval:** Passes enterprise SecOps audits without DPA revisions or firewall holes.
 * **Visual Concept:** Architecture diagram showing browser communicating strictly over HTTPS with SharePoint Online inside the corporate tenant boundary.
 * **Speaker Script:**
-  > *"For your IT and Information Security team, this is an immediate green light. Unlike SaaS PPM platforms that store your strategic roadmaps and budgets on third-party servers, PPM Compass 360 has zero external egress. All project data resides strictly inside your own SharePoint lists under your existing Azure Active Directory security and compliance policies."*
+  > *"For your IT and Information Security team, this is an immediate green light. Unlike SaaS PPM platforms that store your strategic roadmaps and budgets on third-party servers, PPM Compass has zero external egress. All project data resides strictly inside your own SharePoint lists under your existing Azure Active Directory security and compliance policies."*
 
 ---
 
@@ -115,7 +115,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
   * **Executive Consistency:** Leadership sees exactly *why* a project is struggling at a single glance.
 * **Visual Concept:** Screenshot of the 4 RAG boxes (`TIMELINE`, `BUDGET`, `RESOURCES`, `SCOPE/QUAL.`) with distinct status chips.
 * **Speaker Script:**
-  > *"In most organizations, 'Amber' is a political hiding place. PPM Compass 360 splits project health into four objective dimensions: Timeline, Budget, Resources, and Scope. A project can have Green timeline and scope, but Red resources because a lead architect resigned. This gives the executive sponsor immediate clarity on where their intervention is needed."*
+  > *"In most organizations, 'Amber' is a political hiding place. PPM Compass splits project health into four objective dimensions: Timeline, Budget, Resources, and Scope. A project can have Green timeline and scope, but Red resources because a lead architect resigned. This gives the executive sponsor immediate clarity on where their intervention is needed."*
 
 ---
 
@@ -128,7 +128,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
   * **High-Level Visual Timeline:** Built-in collision-avoidance algorithm renders milestones cleanly without overlapping text.
 * **Visual Concept:** Close-up of the Milestones tab showing baseline dates, forecast dates, slip badges (+12d), and the interactive staggered timeline.
 * **Speaker Script:**
-  > *"Projects rarely fail overnight; they fail one slipping milestone at a time. PPM Compass 360 locks the baseline milestone dates agreed during charter sign-off, and contrasts them against current forecasts. If a phase gate drifts by 10 days, the system immediately flags the variance so the team can recover schedule before the client deadline is missed."*
+  > *"Projects rarely fail overnight; they fail one slipping milestone at a time. PPM Compass locks the baseline milestone dates agreed during charter sign-off, and contrasts them against current forecasts. If a phase gate drifts by 10 days, the system immediately flags the variance so the team can recover schedule before the client deadline is missed."*
 
 ---
 
@@ -161,7 +161,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 ### SLIDE 11: Instant Board Reporting & One-Click Excel Snapshots
 * **Slide Title:** Friction-Free Executive Reporting & AI Readiness
 * **Key Bullets:**
-  * **Locked Monthly Audits:** Project leads publish monthly status summaries that lock cryptographically for audit compliance.
+  * **Locked Monthly Audits:** Project leads publish monthly status summaries that lock once submitted.
   * **1-Click Executive 1-Pagers:** Export PDF and PowerPoint slide summaries directly from the project drawer.
   * **Entire Project Snapshot (Excel):** Export complete project registers, milestones, risks, and financial history with one click.
   * **Copilot & AI Ready:** Feed clean Excel snapshots directly into Microsoft 365 Copilot for automated board briefing summaries—with zero write hazard to your live data.
@@ -184,7 +184,7 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
     * Day 10: Facilitate the first live monthly Executive Steering Committee review.
 * **Visual Concept:** Gantt-style 2-week sprint roadmap with clear deliverables and milestones.
 * **Speaker Script:**
-  > *"Because PPM Compass 360 is already built and deploys natively into your SharePoint Online, we don't spend months writing code. Over a 2-week fixed sprint, our advisory team configures your taxonomy, migrates your active projects, trains your project leaders, and facilitates your very first executive steering review using the live system."*
+  > *"Because PPM Compass is already built and deploys natively into your SharePoint Online, we don't spend months writing code. Over a 2-week fixed sprint, our advisory team configures your taxonomy, migrates your active projects, trains your project leaders, and facilitates your very first executive steering review using the live system."*
 
 ---
 
@@ -193,11 +193,11 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 * **Key Bullets:**
   * **Enterprise PPM Suite:** $45k–$75k/year + $40k consulting setup.
   * **Power Apps Accelerators:** $18k–$25k/year in user licenses + ongoing developer maintenance.
-  * **PPM Compass 360:** **Flat 4.490 € / year** per site collection (or **4.040 €** first year with a trial started by 31 March 2027; **14.990 € / year** Multi-Site Tenant, excl. VAT).
+  * **PPM Compass:** **Flat 4.490 € / year** per site collection (or **4.040 €** first year with a trial started by 31 March 2027; **14.990 € / year** Multi-Site Tenant, excl. VAT).
   * **ROI & Breakeven:** Saves **$15,000 to $50,000+ every year** in software licensing fees alone.
-* **Visual Concept:** TCO Comparison Bar Chart showing Enterprise PPM vs Power Apps vs PPM Compass 360.
+* **Visual Concept:** TCO Comparison Bar Chart showing Enterprise PPM vs Power Apps vs PPM Compass.
 * **Speaker Script:**
-  > *"When you look at total cost of ownership, the numbers speak for themselves. While SaaS PPM vendors charge $20 to $60 per user per month, PPM Compass 360 is a flat annual license per site collection. Whether you have 10 people or 500 people accessing the PMO hub, your software cost remains completely flat. Every dollar saved goes into actual project delivery."*
+  > *"When you look at total cost of ownership, the numbers speak for themselves. While SaaS PPM vendors charge $20 to $60 per user per month, PPM Compass is a flat annual license per site collection. Whether you have 10 people or 500 people accessing the PMO hub, your software cost remains completely flat. Every dollar saved goes into actual project delivery."*
 
 ---
 
@@ -217,15 +217,15 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
 
 ### Objection 1: "Why not just use Microsoft Planner or Microsoft Lists?"
 * **Consultant Answer:** 
-  > *"Planner and raw Microsoft Lists are task management tools, not portfolio governance systems. They don't support 4-way RAG tracking, baseline vs. forecast schedule drift, separation of duties for financial Capex/Opex, or locked monthly status audits. You end up with 30 disconnected task boards and still have to copy data into spreadsheets to see the big picture. PPM Compass 360 gives you the portfolio roll-up while using the same underlying SharePoint infrastructure."*
+  > *"Planner and raw Microsoft Lists are task management tools, not portfolio governance systems. They don't support 4-way RAG tracking, baseline vs. forecast schedule drift, separation of duties for financial Capex/Opex, or locked monthly status audits. You end up with 30 disconnected task boards and still have to copy data into spreadsheets to see the big picture. PPM Compass gives you the portfolio roll-up while using the same underlying SharePoint infrastructure."*
 
 ### Objection 2: "Can our internal IT department just build this in Power Apps?"
 * **Consultant Answer:**
-  > *"They certainly could, but it typically takes 3 to 6 months of internal developer time and requires ongoing bug fixes and maintenance. More importantly, building on Power Apps triggers Microsoft's per-user license requirement: every project manager and viewer requires a $20/month Power Apps license, costing $15,000 to $25,000 every single year. PPM Compass 360 is ready today, fully tested, and carries zero per-user fees."*
+  > *"They certainly could, but it typically takes 3 to 6 months of internal developer time and requires ongoing bug fixes and maintenance. More importantly, building on Power Apps triggers Microsoft's per-user license requirement: every project manager and viewer requires a $20/month Power Apps license, costing $15,000 to $25,000 every single year. PPM Compass is ready today, fully tested, and carries zero per-user fees."*
 
 ### Objection 3: "Is our data safe? Does anything leave our tenant?"
 * **Consultant Answer:**
-  > *"Nothing leaves your tenant. PPM Compass 360 is built using Microsoft's official SharePoint Framework (SPFx). It executes 100% in the user's web browser and communicates strictly with standard SharePoint lists in your own tenant via native REST APIs. There is zero external data egress, zero external database hosting, and zero telemetry tracking."*
+  > *"Nothing leaves your tenant. PPM Compass is built using Microsoft's official SharePoint Framework (SPFx). It executes 100% in the user's web browser and communicates strictly with standard SharePoint lists in your own tenant via native REST APIs. There is zero external data egress, zero external database hosting, and zero telemetry tracking."*
 
 ### Objection 4: "Our project managers are resistant to heavy new tools. Will they actually use this?"
 * **Consultant Answer:**

@@ -3,7 +3,7 @@
 **Engagement Type:** Fixed-Fee Advisory & Implementation Sprint ($8,000 – $18,000)  
 **Provider:** `[Consultancy / Advisory Firm Name]`  
 **Client:** `[Client Organization Name]`  
-**Technology Platform:** PPM Compass 360 (Microsoft 365 In-Tenant SPFx Solution)  
+**Technology Platform:** PPM Compass (Microsoft 365 In-Tenant SPFx Solution)  
 
 ---
 
@@ -15,7 +15,7 @@ Currently, project tracking is fragmented across personal spreadsheets, email th
 
 This **2-Week "First Governance" Launch Sprint** delivers:
 1. **Taxonomy & Governance Standardization:** Portfolio categorization, phase-gate lifecycle, and objective 4-way RAG criteria.
-2. **Technical Deployment:** Upload, activation, and permission configuration of the PPM Compass 360 solution package inside the Client's Microsoft 365 SharePoint Online tenant.
+2. **Technical Deployment:** Upload, activation, and permission configuration of the PPM Compass solution package inside the Client's Microsoft 365 SharePoint Online tenant.
 3. **Legacy Data Cleansing & Migration:** Onboarding of up to `[30 / 50 / 75]` active projects into the centralized PMO hub.
 4. **Stakeholder Enablement:** Hands-on training for Project Leaders, Portfolio Managers, and Executive Sponsors.
 5. **Initial Steering Committee Facilitation:** Co-running the first live executive portfolio review using the native "My Portfolio" dashboard.
@@ -100,7 +100,7 @@ The engagement is performed on a **Fixed-Fee basis**, billed against agreed comp
 | **Milestone 2: System Deployed & Data Migrated** | Solution activated in App Catalog; legacy projects imported. | 40% (`$5,000`) |
 | **Milestone 3: Enablement & Steering Review** | Training completed; first live review facilitated; handover. | 20% (`$2,500`) |
 
-*Note: Software licensing for PPM Compass 360 is billed separately (`4.490 € / yr` standard per site collection — `4.040 €` in the first year with a trial started by 31 March 2027 — or `14.990 € / yr` for unlimited Multi-Site Tenant deployment, excl. applicable VAT).*
+*Note: Software licensing for PPM Compass is billed separately (`4.490 € / yr` standard per site collection — `4.040 €` in the first year with a trial started by 31 March 2027 — or `14.990 € / yr` for unlimited Multi-Site Tenant deployment, excl. applicable VAT).*
 
 ---
 
