@@ -673,7 +673,7 @@ function updateModalTexts(targetKey, context) {
   // 1. General Contact / Message (from footer, about, general query)
   if (key === 'general' || key === 'contact' || key === 'other' || ctx.includes('contact') || ctx.includes('about')) {
     if (modalTitle) modalTitle.textContent = 'Get in Touch';
-    if (modalSubtitle) modalSubtitle.textContent = 'Have questions about PPM Compass 360 or need assistance? We typically reply within 24 hours.';
+    if (modalSubtitle) modalSubtitle.textContent = 'Have questions about PPM Compass or need assistance? We typically reply within 24 hours.';
     if (submitBtn) submitBtn.innerHTML = 'Send Message →';
   } 
   // 2. Free Evaluation
@@ -733,7 +733,7 @@ window.openContactModal = function(context, plan) {
   const planSelect = document.getElementById('modal-plan-select') || modal.querySelector('select[name="role"]');
 
   if (subjectInput && context) {
-    subjectInput.value = 'PPM Compass 360: ' + context;
+    subjectInput.value = 'PPM Compass: ' + context;
   }
 
   let targetPlan = plan;

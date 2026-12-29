@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
 /* Budget Planner interactive demo — self-contained (no external files). Mirrors the SPFx app's look
-   (PPM Compass 360 visual language). All data is sample data held in memory; nothing is sent anywhere. */
+   (PPM Compass visual language). All data is sample data held in memory; nothing is sent anywhere. */
 :root{
   --brand:#1a4fa0;--brandDark:#163f82;--brandLight:#e8f0fc;--green:#16a34a;--greenBg:#e7f6ec;--amber:#d97706;--amberBg:#fdf3e3;
   --red:#dc2626;--redBg:#fbe9e9;--violet:#7c3aed;--violetBg:#f1eafe;--gray:#eceef1;--border:#e1e5eb;--input:#cfd6e0;--text:#1f2430;--muted:#6b7280;--frame:#eef2f7;--card:#fff;
@@ -568,7 +568,7 @@ function render() {
   if (S.screen === 'home' || S.screen === 'all') h += home(S.screen === 'all', t);
   else if (S.screen === 'tasks') h += tasksScreen(t);
   else if (S.screen === 'project') h += workspace();
-  h += `<div class="footer">For status reports, milestones, risks and resources across all your projects, see <a href="/products/ppm-compass-360/"><b>PPM Compass 360</b></a> · <a href="/products/budget-planner/">Budget Planner Details</a></div>`;
+  h += `<div class="footer">For status reports, milestones, risks and resources across all your projects, see <a href="/products/ppm-compass-360/"><b>PPM Compass</b></a> · <a href="/products/budget-planner/">Budget Planner Details</a></div>`;
   app.innerHTML = h;
   document.getElementById('layer').innerHTML = (S.panel ? panel() : '') + (S.modal ? modal() : '');
 }

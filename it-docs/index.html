@@ -26,12 +26,12 @@
 <body>
 <main>
 <h1>PPM Compass: information for IT</h1>
-<p class="meta">As of 21 December 2026 · Publisher: MonVogo Ventures Inc., Ottawa, Canada</p>
-<p class="note">This page describes version 1.11, which comes in January; Microsoft Marketplace has 1.9.0.2 today. This page is the publisher's own description, not a certification.</p>
+<p class="meta">Version 1.11 (in Microsoft Marketplace review; the store has 1.9.0.2) · as of 29 December 2026 · Publisher: MonVogo Ventures Inc., Ottawa, Canada</p>
+<p class="note">This page is the publisher's own description, not a certification.</p>
 
 <h2>At a glance</h2>
 <div class="wrap"><table><tbody>
-<tr><th>What it is</th><td>One SharePoint Framework (SPFx) web part, delivered as an <code>.sppkg</code> file of about 1.2 MB. It runs in the user's browser on a SharePoint Online page.</td></tr>
+<tr><th>What it is</th><td>One SharePoint Framework (SPFx) web part, delivered as an <code>.sppkg</code> file of about 1.3 MB. It runs in the user's browser on a SharePoint Online page.</td></tr>
 <tr><th>API permissions</th><td>None. No Microsoft Graph or Entra ID permissions, no app registration, no service account.</td></tr>
 <tr><th>Where the data is</th><td>In SharePoint lists on the site where the app is installed, in your own tenant.</td></tr>
 <tr><th>Connections made by the app</th><td>Only to that SharePoint site. No telemetry, licence server, AI service or vendor server.</td></tr>
@@ -58,7 +58,8 @@
 <tr><th>Site Owners</th><td>Full Control: Setup, settings, permissions and licence. Only Owners can delete data.</td></tr>
 <tr><th>Site Members</th><td>Add and edit project data, no delete.</td></tr>
 <tr><th>Site Visitors</th><td>Read. The finance list can be hidden from them. They can add and edit in a few lists only: lessons and actions; their own project requests and idea support, if requests are switched on; allocations and availability, if <em>Own allocation</em> is switched on.</td></tr>
-</tbody></table></div>
+</tbody></table>
+<figure style="margin:16px 0"><img src="/it-docs/img/visitor_project_read_only.png" width="2193" height="623" loading="lazy" style="box-sizing:border-box;width:100%;height:auto;border:1px solid #d0d5dd;border-radius:6px" alt="Project page for a person with read access: no Edit button, and a line that says a site owner can add them to the Members"><figcaption style="font-size:.88em;opacity:.8;margin-top:4px">A project leader who is only a Visitor: the project is open for reading, there is no Edit button, and the app says what to do. Fictional names.</figcaption></figure></div>
 <ul>
 <li>A Site Owner sets these rights in the app under <em>Security</em>. New in 1.11: editing can be limited to people with a project or portfolio role.</li>
 <li><strong>Rules inside the app are not a security boundary.</strong> For example, "only the project leader edits this project" is an app rule. Someone with edit rights on a list can change its items directly in SharePoint. Version history records this, and <em>Check changes</em> (new in 1.11) lists important changes made outside the rules.</li>
@@ -68,7 +69,7 @@
 <ul>
 <li>Setup creates up to 20 lists, depending on the modules in use. Their names start with <code>PPM_APP_</code>, <code>PPM_CFG_</code> or <code>PPM_FIN_</code>.</li>
 <li>Version history is switched on. Retention, audit, backup and eDiscovery follow your Microsoft 365 settings.</li>
-<li>The browser's local storage keeps display preferences, the user's sign-in name as part of a storage key, and text typed for a closure report or certificate. The app sets no cookies.</li>
+<li>The browser's local storage keeps display preferences, the user's sign-in name as part of a storage key, text typed for a closure report or certificate, and a copy of installed language texts. The app sets no cookies.</li>
 </ul>
 
 <h2>Search and Microsoft 365 Copilot</h2>
@@ -80,13 +81,13 @@
 
 <h2>Components</h2>
 <p>SharePoint Framework 1.23.2, React 17, PnPjs 4.20, SheetJS 0.20.3 (Excel), jsPDF 4.2.1 (PDF) and PptxGenJS 4.0.1 (PowerPoint). Nothing is loaded from third-party servers at runtime.</p>
-<p>The dependency check (<code>npm audit</code>, runtime dependencies, 21 December 2026) showed no critical or high findings. The 16 moderate findings are in Microsoft's SharePoint Framework packages.</p>
+<p>The dependency check (<code>npm audit</code>, runtime dependencies, 26 December 2026) showed no critical or high findings. The 19 moderate findings are in Microsoft's SharePoint Framework packages.</p>
 
 <h2>Install, update and remove</h2>
 <div class="wrap"><table><tbody>
 <tr><th>Install</th><td>A SharePoint administrator adds the package to the App Catalog. A Site Owner adds the web part to a page, runs Setup once and applies the recommended permissions.</td></tr>
-<tr><th>Update to 1.11</th><td>Upload the new package over the old one. A Site Owner then runs Setup once and applies <em>Security</em> once, because it adds lists and columns.</td></tr>
-<tr><th>Roll back</th><td>Upload the previous package. Lists and data stay as they are.</td></tr>
+<tr><th>Update to 1.11</th><td>Upload the new package over the old one. A Site Owner then runs Setup once and applies <em>Security</em> once, because 1.11 adds lists and columns.</td></tr>
+<tr><th>Roll back</th><td>Upload the previous package. Lists and data stay. Going back from 1.11, older versions show stopped projects as open again.</td></tr>
 <tr><th>Remove</th><td>Removing the app leaves all lists and data on the site until you delete them.</td></tr>
 <tr><th>Licence</th><td>A signed key for one site or tenant, checked in the browser without a network call. When a trial or licence ends, the app becomes read-only; the data stays readable and exportable.</td></tr>
 </tbody></table></div>
