@@ -99,10 +99,10 @@ SLIDE 14: Conclusion, Pilot Next Steps & Live Demo
   * **No External Servers:** Operates entirely client-side as React/TypeScript in the user's browser.
   * **No Telemetry or Ad Trackers:** Zero background beaconing, zero third-party cookies.
   * **Native REST APIs:** Reads and writes directly to standard SharePoint lists using the user's M365 identity.
-  * **5-Minute IT Security Approval:** Passes enterprise SecOps audits without DPA revisions or firewall holes.
+  * **Short IT Review:** No API permissions, no data leaves your tenant.
 * **Visual Concept:** Architecture diagram showing browser communicating strictly over HTTPS with SharePoint Online inside the corporate tenant boundary.
 * **Speaker Script:**
-  > *"For your IT and Information Security team, this is an immediate green light. Unlike SaaS PPM platforms that store your strategic roadmaps and budgets on third-party servers, PPM Compass has zero external egress. All project data resides strictly inside your own SharePoint lists under your existing Azure Active Directory security and compliance policies."*
+  > *"For your IT and Information Security team, this keeps the review short. Unlike SaaS PPM platforms that store your strategic roadmaps and budgets on third-party servers, PPM Compass has zero external egress. All project data resides strictly inside your own SharePoint lists under your existing Azure Active Directory security and compliance policies."*
 
 ---
 
