@@ -12,6 +12,7 @@
  *   data-project project number to open when data-page="project" (e.g. PPM-101)
  *   data-tab     overview | history | milestones | crs | decisions | risks | financials | team
  *   data-chrome  sharepoint (default) | none
+ *   data-lang    en (default) | de
  *   data-height  px height of the scrolling app area (default 760; "auto" = no inner scroll)
  * Also exposes window.PPMCompassDemo.mount(el, options) and .go(page, projectNumber, tab).
  */
@@ -1809,6 +1810,10 @@
   function de(s) { return I18N_DE[s] || null; }
   function deOr(s) { return I18N_DE[s] || s; }
   var DE_RULES = [
+    [/^All years: (.+) of (.+) approved(?: \((.+)\))?$/, function (m) { return 'Alle Jahre: ' + m[1] + ' von ' + m[2] + ' genehmigt' + (m[3] ? ' (' + m[3] + ')' : ''); }],
+    [/^(.*): (.+) of (.+) LE$/, function (m) { return m[1] + ': ' + m[2] + ' von ' + m[3] + ' LE'; }],
+    [/^(⚠\s*)?Estimate at completion (\d+%) over approved$/, function (m) { return (m[1] || '') + 'Prognose Gesamtkosten ' + m[2] + ' über genehmigt'; }],
+    [/^(\d+) high\/critical issues · (\d+) flagged for sponsor · in (\d+) projects?$/, function (m) { return m[1] + ' hohe/kritische Probleme · ' + m[2] + ' für Sponsor markiert · in ' + m[3] + (m[3] === '1' ? ' Projekt' : ' Projekten'); }],
     [/^(\d+) issues? flagged for your attention as sponsor$/, function (m) { return m[1] + (m[1] === '1' ? ' Issue' : ' Issues') + ' zur Kenntnis für Sie als Sponsor'; }],
     [/^note for you as sponsor in the (\w+) (\d{4}) report$/, function (m) { return 'Hinweis für Sie als Sponsor im Bericht ' + (MONTH_DE_FULL[m[1]] || m[1]) + ' ' + m[2]; }],
     [/^Note for the sponsor in the (\w+) (\d{4}) report$/, function (m) { return 'Hinweis für den Sponsor im Bericht ' + (MONTH_DE_FULL[m[1]] || m[1]) + ' ' + m[2]; }],
@@ -2687,7 +2692,7 @@
   function mount(el, opts) {
     DATA = window.PPM_DEMO_DATA;
     if (!DATA) { el.innerHTML = '<div style="padding:16px;font:13px sans-serif;color:#b91c1c">PPM demo: window.PPM_DEMO_DATA not found. Load ppm-demo-data.js first.</div>'; return; }
-    ROOT = el; S = freshState(); prep191(); ST_COMMENTS = DATA.strategy && DATA.strategy.comments || [];
+    ROOT = el; S = freshState(); if (el.getAttribute('data-lang') === 'de') S.lang = 'de'; prep191(); ST_COMMENTS = DATA.strategy && DATA.strategy.comments || [];
     // v1.9.1 -- a few utility classes the precompiled site CSS doesn't have.
     if (!document.getElementById('ppm-demo-191-css')) { var st = document.createElement('style'); st.id = 'ppm-demo-191-css'; st.textContent = '.ppm-demo{container-type:inline-size}@container (max-width:1120px){.ppm-srch input{display:none}.ppm-srch{padding:0 6px!important}}@media(max-width:640px){.ppm-demo .ppm-scroll [data-menu]{max-width:78vw}}.ppm-demo .bg-\\[\\#fff8e6\\]{background-color:#fff8e6}.ppm-demo .border-\\[\\#c7d3e8\\]{border-color:#c7d3e8}.ppm-demo .pb-2\\.5{padding-bottom:.625rem}.ppm-demo .rounded-none{border-radius:0}.ppm-demo .text-\\[\\#7a4a06\\]{color:#7a4a06}.ppm-demo .underline{text-decoration:underline}.ppm-demo .whitespace-pre-line{white-space:pre-line}.ppm-demo .ppm-ul{list-style:disc;padding-left:1.15rem;margin:2px 0}.ppm-demo .ppm-closed{background:#fff!important;border:1px solid #6b7280;color:#4b5563}.dark .ppm-demo .ppm-closed{background:#1e293b!important;border-color:#94a3b8;color:#cbd5e1}.ppm-demo .ppm-gss{display:grid;gap:10px}@media (min-width:1024px){.ppm-demo .ppm-gss{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}.ppm-demo .normal-case{text-transform:none}.ppm-demo .tracking-normal{letter-spacing:0}.ppm-demo .tabular-nums{font-variant-numeric:tabular-nums}.ppm-demo .opacity-40{opacity:.4}@media (min-width:768px){.ppm-demo .md\\:grid-cols-\\[1\\.15fr_1fr\\]{grid-template-columns:1.15fr 1fr}}'; document.head.appendChild(st); }
     OPTS = Object.assign({ chrome: el.getAttribute('data-chrome') || 'sharepoint', height: el.getAttribute('data-height') || 760 }, opts || {});
