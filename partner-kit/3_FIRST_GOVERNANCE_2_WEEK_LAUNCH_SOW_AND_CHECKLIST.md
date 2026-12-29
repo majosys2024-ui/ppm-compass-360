@@ -33,8 +33,8 @@ This **2-Week "First Governance" Launch Sprint** delivers:
 
 ### Phase 2: Technical Deployment & Data Migration (Days 4–5)
 * **D2.1 In-Tenant SPFx Deployment:** Guide Client SharePoint Admin through uploading `ppm-compass-360.sppkg` to the Tenant App Catalog and activating on the target PMO site collection.
-* **D2.2 Workspace Provisioning:** Trigger automatic provisioning of operational SharePoint lists (`PPM_APP_Projects`, `PPM_APP_Milestones`, `PPM_APP_RisksIssues`, `PPM_APP_Financials`, etc.).
-* **D2.3 Security & Role Inheritance:** Configure broken role inheritance via built-in Site Owner tools, ensuring standard users belong exclusively to read-only Visitors site group.
+* **D2.2 Workspace Provisioning:** Trigger automatic provisioning of operational SharePoint lists (`PPM_APP_Projects`, `PPM_APP_Milestones`, `PPM_APP_RisksIssues`, `PPM_FIN_ProjectFinancials`, etc.).
+* **D2.3 Security & Role Inheritance:** Add project leaders, deputies and sponsors to the Site Members group and readers to the Site Visitors group, then apply the list permissions with the built-in Security & Permissions page.
 * **D2.4 Data Migration:** Cleanse, transform, and import up to `[50]` active project charters and milestone schedules from legacy Excel workbooks.
 
 ### Phase 3: Rollout, Enablement & Steering Review (Days 6–10)

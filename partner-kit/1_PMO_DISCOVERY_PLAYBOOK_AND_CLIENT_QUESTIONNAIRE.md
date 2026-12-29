@@ -37,7 +37,7 @@ Conduct this 45-minute structured interview with the client's Executive Sponsor,
 | :--- | :--- | :--- |
 | **Q6.** Does the organization use Microsoft 365 E3 or E5 licensing? | Confirms SharePoint Online & Power Automate entitlement at no extra cost. | |
 | **Q7.** Does IT have strict policies against external cloud data storage (Data Egress)? | Validates the 100% In-Tenant SharePoint architecture value proposition. | |
-| **Q8.** Who owns project financials? (Project Managers or central Finance/Controlling)? | Verifies need for read-only Finance separation of duties (`PPM_APP_Financials`). | |
+| **Q8.** Who owns project financials? (Project Managers or central Finance/Controlling)? | Verifies need for read-only Finance separation of duties (`PPM_FIN_ProjectFinancials`). | |
 | **Q9.** How are Change Requests (CRs) currently approved? | Identifies need for automated Teams/Outlook approval workflows. | |
 
 ---
@@ -140,7 +140,7 @@ During Week 1 of your consulting engagement, gather the client's current project
 | Scope / Quality RAG | `ScopeHealth` | Choice | `Green`, `Amber`, `Red` |
 | Planned Start Date | `StartDate` | Date Only | Initial kick-off date |
 | Target Completion Date | `TargetDate` | Date Only | Current approved forecast date |
-| Approved Budget | `ApprovedBudget` | Currency | Optional: Or maintain in `PPM_APP_Financials` |
+| Approved Budget | `ApprovedBudget` | Currency | Optional: Or maintain in `PPM_FIN_ProjectFinancials` |
 | Total Actual Spend YTD | `ActualSpendYTD` | Currency | Maintained by Finance or PM |
 | Executive Summary / Goals | `ProjectDescription` | Multi-line Text | Strategic objective overview |
 
