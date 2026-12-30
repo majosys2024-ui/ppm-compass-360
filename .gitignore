@@ -4,3 +4,8 @@ Thumbs.db
 _internal/
 internal/
 
+
+# Cloudflare build
+dist/
+node_modules/
+.wrangler/

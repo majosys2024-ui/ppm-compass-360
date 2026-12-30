@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers hosting for ppmcompass.com. See HOSTING.md.
+  "name": "ppmcompass-website",
+  "compatibility_date": "2026-12-01",
+  // Preview address (…workers.dev). Set to false once ppmcompass.com runs on Cloudflare.
+  "workers_dev": true,
+  "build": { "command": "node tools/build-site.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

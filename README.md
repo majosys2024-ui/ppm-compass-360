@@ -40,14 +40,9 @@ This repository houses the complete public website and interactive demo for PPM 
 
 ---
 
-## Live Website & GitHub Pages Deployment
+## Hosting
 
-This static site is pre-configured for **GitHub Pages** deployment with clean URLs:
-
-1. In your GitHub repository, navigate to **Settings > Pages**.
-2. Under **Build and deployment > Branch**, select `main` (or `master`) and directory `/(root)`.
-3. Custom domain routing is handled via [`CNAME`](file:///Users/manu/Antigravity/Project1/CNAME) pointing to `ppmcompass.com`.
-4. Enforce **HTTPS** in the repository settings.
+A push to `main` publishes the website. The move from GitHub Pages to Cloudflare is described in [HOSTING.md](HOSTING.md).
 
 ---
 
