@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankey-Diagramm im Portfoliomanagement | PPM Compass</title>
+  <meta name="description" content="Wie fliesst das Budget von der Strategie zu den Projekten? Ein Sankey-Diagramm zeigt Ziele ohne Projekt und wo das meiste Geld liegt." />
+  <meta name="keywords" content="Sankey-Diagramm, Strategie-Fluss, Budgetfluss, strategisches Portfoliomanagement, Projektportfoliomanagement, PMO, PPM-Software" />
+  <link rel="canonical" href="https://ppmcompass.com/de/strategie/fluss-diagramm/" />
+  <link rel="alternate" hreflang="en" href="https://ppmcompass.com/ppm-software-guide/strategy-flow-diagram/" />
+  <link rel="alternate" hreflang="de" href="https://ppmcompass.com/de/strategie/fluss-diagramm/" />
+  <link rel="alternate" hreflang="x-default" href="https://ppmcompass.com/ppm-software-guide/strategy-flow-diagram/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:locale" content="de_CH" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ppmcompass.com/de/strategie/fluss-diagramm/" />
+  <meta property="og:title" content="Sankey-Diagramm im Portfoliomanagement | PPM Compass" />
+  <meta property="og:description" content="Wie fliesst das Budget von der Strategie zu den Projekten? Ein Sankey-Diagramm zeigt Ziele ohne Projekt und wo das meiste Geld liegt." />
+  <meta property="og:image" content="https://ppmcompass.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sankey-Diagramm im Portfoliomanagement | PPM Compass" />
+  <meta name="twitter:description" content="Wie fliesst das Budget von der Strategie zu den Projekten? Ein Sankey-Diagramm zeigt Ziele ohne Projekt und wo das meiste Geld liegt." />
+  <meta name="twitter:image" content="https://ppmcompass.com/og-image.png" />
+
+  <!-- Structured Data: Article, FAQPage, BreadcrumbList -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ppmcompass.com/de/strategie/fluss-diagramm/#article",
+      "headline": "Sankey-Diagramm im Portfoliomanagement: von der Strategie bis zum Projekt",
+      "description": "Leitfaden zum Sankey-Diagramm im strategischen Portfoliomanagement: wie das Budget von der Strategie zu den Projekten fliesst.",
+      "author": {
+        "@type": "Organization",
+        "name": "PPM Compass",
+        "url": "https://ppmcompass.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MonVogo Ventures Inc.",
+        "url": "https://ppmcompass.com/"
+      },
+      "datePublished": "2026-10-03",
+      "dateModified": "2026-12-31",
+      "mainEntityOfPage": "https://ppmcompass.com/de/strategie/fluss-diagramm/",
+      "inLanguage": "de"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://ppmcompass.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PPM-Software-Leitfaden",
+          "item": "https://ppmcompass.com/ppm-software-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Leitfaden zum Fluss-Diagramm",
+          "item": "https://ppmcompass.com/de/strategie/fluss-diagramm/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist ein Sankey-Diagramm im strategischen Portfoliomanagement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es zeigt mit Bändern, wie sich Budget oder Projekte von der Strategie über Ziele und Initiativen auf die Projekte verteilen. Je breiter das Band, desto mehr Budget oder Projekte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist ein Projekt ohne Ziel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein aktives Projekt, das Budget und Arbeitszeit braucht, aber keinem Ziel und keiner Initiative zugeordnet ist. PPM Compass zeigt solche Projekte in der Ansicht «Abdeckung»."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie zeigt das Fluss-Diagramm ein Ziel ohne Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Ziel steht mit gestricheltem Rahmen und dem Hinweis «kein Projekt» im Diagramm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie verhindert PPM Compass, dass Budgets doppelt gezählt werden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein Projekt kann bis zu 3 Bezüge haben, aber genau einer ist primär. Im Fluss-Diagramm zählt das Budget nur beim primären Bezug."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <script src="/js/consent.js" defer></script>
+</head>
+<body class="bg-[#fcfdfd] dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/de/" class="flex items-center gap-3 group">
+        <img src="/favicon.svg" alt="PPM Compass Logo" class="w-8 h-8 rounded-lg object-contain shadow-xs group-hover:scale-105 transition-transform" />
+        <div class="flex flex-col">
+          <span class="font-extrabold text-slate-900 dark:text-white tracking-tight text-base leading-none">
+            PPM <span class="text-blue-600 dark:text-blue-400 font-bold">Compass</span>
+          </span>
+          <span class="text-[10px] text-slate-500 font-medium tracking-wide mt-0.5">Für Microsoft 365</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-semibold text-slate-600 dark:text-slate-300">
+        <a href="/de/ppm-compass/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Produkte</a>
+        <a href="/who-is-this-for/" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Für wen?</a>
+        <a href="/de/#interactive-demo" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Interaktive Demo</a>
+
+        <div class="relative group">
+          <button type="button" class="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-bold transition py-2 focus:outline-none cursor-pointer">
+            <span>Ressourcen</span>
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="absolute right-0 sm:left-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+            <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl py-2 overflow-hidden">
+              <a href="/pricing/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>Preise &amp; Lizenzen</span>
+                <span class="text-[10px] text-slate-400 font-normal">Pro Website</span>
+              </a>
+              <a href="/release-notes/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>Versionshinweise</span>
+                <span class="text-[10px] text-slate-400 font-normal">Änderungen</span>
+              </a>
+              <a href="/ppm-software-guide/" class="flex items-center justify-between px-4 py-2 bg-blue-50/60 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold">
+                <span>PPM-Software-Leitfaden</span>
+                <span class="text-[9px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Übersicht</span>
+              </a>
+              <a href="/blog/the-automation-trap/" class="flex items-center justify-between px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                <span>Die Automatisierungsfalle</span>
+                <span class="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase">Artikel</span>
+              </a>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
+              <a href="/support/" class="block px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 font-medium">
+                Support &amp; Installation
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/ppm-software-guide/strategy-flow-diagram/" hreflang="en" lang="en" data-lang-switch title="This page in English" class="text-xs font-semibold px-2.5 py-1 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-50 transition">EN</a>
+        <button type="button" onclick="openContactModal('Strategy Flow - Evaluation', 'trial')" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-xs cursor-pointer">
+          Kostenlos testen
+        </button>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2">
+      <a href="/de/ppm-compass/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">PPM Compass</a>
+      <a href="/who-is-this-for/" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Für wen?</a>
+      <a href="/de/#interactive-demo" class="block px-3 py-2 rounded-md font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Interaktive Demo</a>
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+        <span class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">Ressourcen</span>
+        <a href="/pricing/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Preise &amp; Lizenzen</a>
+        <a href="/release-notes/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Versionshinweise</a>
+        <a href="/ppm-software-guide/" class="block px-3 py-1.5 rounded-md font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-900/20 text-xs">PPM-Software-Leitfaden</a>
+        <a href="/support/" class="block px-3 py-1.5 rounded-md font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs">Support</a>
+      </div>
+      <button type="button" onclick="openContactModal('Mobile Menu - Free Evaluation', 'trial')" class="w-full px-3 py-2 rounded-md font-bold text-center bg-blue-600 text-white text-xs mt-3 cursor-pointer">
+        Kostenlos testen
+      </button>
+    </div>
+  </header>
+
+  <div class="bg-slate-50 dark:bg-slate-900/40 border-b border-slate-200/80 dark:border-slate-800/80 py-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <a href="/de/" class="hover:text-blue-600 dark:hover:text-blue-400">Startseite</a>
+        <span>›</span>
+        <a href="/ppm-software-guide/" class="hover:text-blue-600 dark:hover:text-blue-400">PPM-Software-Leitfaden</a>
+        <span>›</span>
+        <span class="text-slate-900 dark:text-white font-medium">Strategie-Fluss (Sankey-Diagramm)</span>
+      </nav>
+    </div>
+  </div>
+
+  <section class="pt-12 sm:pt-16 pb-10 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-blue-50/40 via-white to-white dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-950">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 mb-4">
+        <span>🌊 Strategisches Portfoliomanagement</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+        Sankey-Diagramm im Portfoliomanagement: von der Strategie bis zum Projekt
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        So sehen PMO und Lenkungsausschuss, wie das Budget von den Zielen der Geschäftsleitung bis zu den einzelnen Projekten fliesst, welche Ziele noch kein Projekt haben und wo das meiste Geld liegt.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex items-center gap-1.5">
+          <span>📅 Stand: Dezember 2026</span>
+        </div>
+        <span>·</span>
+        <div class="flex items-center gap-1.5">
+          <span>⏱️ 4 Minuten Lesezeit</span>
+        </div>
+        <span>·</span>
+        <div class="flex items-center gap-1.5">
+          <span>🎯 Strategie und Steuerung</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-12">
+
+    <div class="p-6 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 space-y-3">
+      <h2 class="text-base font-bold text-blue-900 dark:text-blue-200 flex items-center gap-2">
+        <span>💡</span>
+        <span>Das Wichtigste in Kürze</span>
+      </h2>
+      <ul class="text-xs sm:text-sm space-y-2 list-disc list-inside text-slate-700 dark:text-slate-300">
+        <li><strong>Was es ist:</strong> Ein <strong>Sankey-Diagramm</strong> (im Portfoliomanagement auch <em>Strategie-Fluss</em> oder <em>Budgetfluss</em>) zeigt mit Bändern, wie sich Geld über mehrere Ebenen verteilt. Je breiter das Band, desto mehr Budget oder desto mehr Projekte.</li>
+        <li><strong>Vier Ebenen:</strong> Das Diagramm zeigt <em>Strategien → Ziele → Initiativen → Projekte</em>.</li>
+        <li><strong>Lücken finden:</strong> Das Modul Strategie zeigt <strong>Projekte ohne Ziel</strong> (in der Ansicht «Abdeckung») und <strong>Ziele ohne Projekt</strong> (dort und im Fluss-Diagramm).</li>
+        <li><strong>Nichts doppelt gezählt:</strong> Trägt ein Projekt zu mehreren Zielen bei, zählt sein Budget im Diagramm nur einmal, beim primären Bezug.</li>
+        <li><strong>Für die Sitzung gemacht:</strong> Zweige lassen sich zuklappen (⊖ / ⊕), und ein Klick zeigt, was zu einem Ziel oder Projekt gehört.</li>
+      </ul>
+    </div>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🎯</span>
+        <span>1. Warum Tabellen nicht genügen</span>
+      </h2>
+      <p>
+        <strong>Viele strategische Initiativen erreichen ihr Ziel nicht.</strong> Oft liegt es weder an der Strategie noch an der Arbeit in den Projekten, sondern daran, dass die Verbindung zwischen beiden fehlt.
+      </p>
+      <p>
+        Viele Portfolios werden in einzelnen Excel-Tabellen geführt. Dann fragt die Geschäftsleitung: <em>«Wie viel von unseren 12 Millionen Euro für die Digitalisierung dient dem Ziel, Kunden zu halten, und mit welchen Projekten?»</em> Für die Antwort muss das PMO die Zahlen von Hand zusammentragen.
+      </p>
+      <p>
+        Im <strong>strategischen Portfoliomanagement</strong> helfen deshalb <strong>Sankey-Diagramme</strong>. Der Ingenieur Matthew Sankey zeichnete 1898 damit den Energiefluss einer Dampfmaschine. Dieselbe Darstellung eignet sich gut, um zu zeigen, wohin Geld fliesst.
+      </p>
+    </section>
+
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Beispiel</span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            2. So sieht das Fluss-Diagramm aus
+          </h2>
+        </div>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Breite der Bänder = Budget (€)</span>
+      </div>
+
+      <p>
+        Ein vereinfachtes Beispiel mit erfundenen Zahlen. In PPM Compass öffnen Sie die Ansicht unter <a href="/de/strategie/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Strategie → Fluss</a>.
+      </p>
+
+      <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
+        <div class="min-w-[640px]">
+          <div class="grid grid-cols-4 text-center font-bold text-xs uppercase tracking-wider mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div class="text-blue-700 dark:text-blue-400">Ebene 1: Strategien</div>
+            <div class="text-indigo-700 dark:text-indigo-400">Ebene 2: Ziele</div>
+            <div class="text-purple-700 dark:text-purple-400">Ebene 3: Initiativen</div>
+            <div class="text-emerald-700 dark:text-emerald-400">Ebene 4: Projekte</div>
+          </div>
+
+          <svg viewBox="0 0 700 340" class="w-full h-auto">
+            <defs>
+              <linearGradient id="flow-cloud" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0.4" />
+              </linearGradient>
+              <linearGradient id="flow-cx" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.4" />
+              </linearGradient>
+              <linearGradient id="flow-init1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6366f1" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.5" />
+              </linearGradient>
+              <linearGradient id="flow-init2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+
+            <path d="M 140 60 C 185 60, 185 45, 230 45 L 230 115 C 185 115, 185 120, 140 120 Z" fill="url(#flow-cloud)" />
+            <path d="M 140 125 C 185 125, 185 150, 230 150 L 230 200 C 185 200, 185 170, 140 170 Z" fill="url(#flow-cx)" />
+
+            <path d="M 370 50 C 415 50, 415 50, 460 50 L 460 110 C 415 110, 415 105, 370 105 Z" fill="url(#flow-cloud)" />
+            <path d="M 370 107 C 415 107, 415 130, 460 130 L 460 150 C 415 150, 415 117, 370 117 Z" fill="url(#flow-cloud)" />
+
+            <path d="M 370 155 C 415 155, 415 175, 460 175 L 460 220 C 415 220, 415 195, 370 195 Z" fill="url(#flow-cx)" />
+
+            <path d="M 600 55 C 625 55, 625 40, 650 40 L 650 80 C 625 80, 625 90, 600 90 Z" fill="url(#flow-init1)" />
+            <path d="M 600 92 C 625 92, 625 100, 650 100 L 650 125 C 625 125, 625 108, 600 108 Z" fill="url(#flow-init1)" />
+
+            <path d="M 600 180 C 625 180, 625 180, 650 180 L 650 220 C 625 220, 625 215, 600 215 Z" fill="url(#flow-init2)" />
+
+            <line x1="140" y1="260" x2="230" y2="280" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4" />
+
+            <rect x="0" y="40" width="140" height="140" rx="8" class="fill-blue-600 dark:fill-blue-700" />
+            <text x="12" y="65" class="fill-white font-bold text-[11px]">Digitalisierung</text>
+            <text x="12" y="82" class="fill-blue-100 text-[10px]">Total: € 4’000’000</text>
+            <text x="12" y="100" class="fill-blue-200 text-[9px]">4 Projekte · 2 Ziele</text>
+            <circle cx="125" cy="55" r="7" class="fill-blue-800" />
+            <text x="125" y="58" text-anchor="middle" class="fill-white text-[10px] font-bold">⊖</text>
+
+            <rect x="0" y="240" width="140" height="70" rx="8" class="fill-amber-500/90 dark:fill-amber-600" />
+            <text x="12" y="265" class="fill-white font-bold text-[11px]">Klimaneutralität</text>
+            <text x="12" y="282" class="fill-amber-100 text-[10px]">Noch kein Budget</text>
+            <text x="12" y="298" class="fill-amber-200 text-[9px]">⚠️ Noch kein Projekt</text>
+
+            <rect x="230" y="35" width="140" height="85" rx="8" class="fill-indigo-600 dark:fill-indigo-700" />
+            <text x="242" y="58" class="fill-white font-bold text-[11px]">Cloud-Migration</text>
+            <text x="242" y="74" class="fill-indigo-100 text-[10px]">€ 2’400’000 (60 %)</text>
+            <text x="242" y="90" class="fill-indigo-200 text-[9px]">Verantwortlich: S. O’Connor</text>
+            <circle cx="355" cy="50" r="7" class="fill-indigo-800" />
+            <text x="355" y="53" text-anchor="middle" class="fill-white text-[10px] font-bold">⊖</text>
+
+            <rect x="230" y="140" width="140" height="70" rx="8" class="fill-indigo-600 dark:fill-indigo-700" />
+            <text x="242" y="163" class="fill-white font-bold text-[11px]">Kundenservice</text>
+            <text x="242" y="179" class="fill-indigo-100 text-[10px]">€ 1’600’000 (40 %)</text>
+            <text x="242" y="195" class="fill-indigo-200 text-[9px]">Verantwortlich: D. Miller</text>
+
+            <rect x="230" y="250" width="140" height="60" rx="8" class="fill-slate-400 dark:fill-slate-700" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3" />
+            <text x="242" y="273" class="fill-slate-900 dark:fill-white font-bold text-[10px]">Weniger CO₂</text>
+            <text x="242" y="290" class="fill-amber-600 dark:fill-amber-400 font-bold text-[9px]">⚠️ Kein Projekt</text>
+
+            <rect x="460" y="35" width="140" height="75" rx="8" class="fill-purple-600 dark:fill-purple-700" />
+            <text x="472" y="58" class="fill-white font-bold text-[11px]">Azure erneuern</text>
+            <text x="472" y="74" class="fill-purple-100 text-[10px]">€ 1’800’000</text>
+            <text x="472" y="90" class="fill-purple-200 text-[9px]">Einschätzung: Im Plan</text>
+
+            <rect x="460" y="120" width="140" height="40" rx="8" class="fill-purple-600 dark:fill-purple-700" />
+            <text x="472" y="136" class="fill-white font-bold text-[10px]">SaaS zusammenlegen</text>
+            <text x="472" y="150" class="fill-purple-200 text-[9px]">€ 600’000</text>
+
+            <rect x="460" y="170" width="140" height="60" rx="8" class="fill-purple-600 dark:fill-purple-700" />
+            <text x="472" y="193" class="fill-white font-bold text-[11px]">Mobile App</text>
+            <text x="472" y="209" class="fill-purple-100 text-[10px]">€ 1’600’000</text>
+
+            <rect x="650" y="30" width="50" height="50" rx="6" class="fill-emerald-600" />
+            <text x="675" y="52" text-anchor="middle" class="fill-white font-bold text-[10px]">ERP</text>
+            <text x="675" y="66" text-anchor="middle" class="fill-emerald-100 text-[8px]">€ 1.1 Mio.</text>
+
+            <rect x="650" y="90" width="50" height="45" rx="6" class="fill-emerald-600" />
+            <text x="675" y="110" text-anchor="middle" class="fill-white font-bold text-[9px]">Data Lake</text>
+            <text x="675" y="124" text-anchor="middle" class="fill-emerald-100 text-[8px]">€ 0.7 Mio.</text>
+
+            <rect x="650" y="170" width="50" height="55" rx="6" class="fill-emerald-600" />
+            <text x="675" y="195" text-anchor="middle" class="fill-white font-bold text-[9px]">iOS-App</text>
+            <text x="675" y="210" text-anchor="middle" class="fill-emerald-100 text-[8px]">€ 1.6 Mio.</text>
+
+            <rect x="650" y="250" width="50" height="50" rx="6" class="fill-red-600 animate-pulse" />
+            <text x="675" y="272" text-anchor="middle" class="fill-white font-bold text-[9px]">Pilot</text>
+            <text x="675" y="286" text-anchor="middle" class="fill-red-100 text-[8px]">€ 0.45 Mio.</text>
+            <text x="675" y="315" text-anchor="middle" class="fill-red-600 dark:fill-red-400 font-bold text-[8px]">⚠️ Ohne Ziel</text>
+          </svg>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Die Breite der Bänder zeigt das Budget oder die Anzahl Projekte</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-amber-500 font-bold">⚠️</span>
+            <span>Projekte ohne Ziel stehen in PPM Compass in der Ansicht «Abdeckung»</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🕵️</span>
+        <span>3. Vier Probleme, die so sichtbar werden</span>
+      </h2>
+      <p>
+        Wer die Projekte mit der Strategie verknüpft und als Fluss anschaut, findet oft diese vier Punkte:
+      </p>
+
+      <div class="space-y-4">
+        <div class="p-5 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50/30 dark:bg-red-950/20 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-red-700 dark:text-red-400 text-base flex items-center gap-2">
+              <span>🚨</span>
+              <span>1: Projekte ohne Ziel</span>
+            </span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-red-100 dark:bg-red-900/60 text-red-800 dark:text-red-300">Budget ohne Zweck</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Ein aktives Projekt verbraucht Budget, ist aber keinem Ziel und keiner Initiative zugeordnet. In einer Projektliste fällt das kaum auf. In PPM Compass stehen solche Projekte in der Ansicht «Abdeckung» unter «Projekte ohne Strategiebezug». Das PMO kann sie einem Ziel zuordnen oder fragen, ob es sie noch braucht.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/30 dark:bg-amber-950/20 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-700 dark:text-amber-400 text-base flex items-center gap-2">
+              <span>🏜️</span>
+              <span>2: Ziele ohne Projekt</span>
+            </span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300">Lücke in der Strategie</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Die Geschäftsleitung beschliesst ein Ziel, zum Beispiel «Klimaneutral bis 2030», aber niemand hat ein Projekt dafür gestartet. Im Fluss-Diagramm steht dieses Ziel mit gestricheltem Rahmen und dem Hinweis «kein Projekt» da. So sieht man früh, wo ein Vorhaben fehlt.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-purple-200 dark:border-purple-900/60 bg-purple-50/30 dark:bg-purple-950/20 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-purple-700 dark:text-purple-400 text-base flex items-center gap-2">
+              <span>🌊</span>
+              <span>3: Zu viel Geld an einem Ort</span>
+            </span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300">Portfolio im Ungleichgewicht</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Fliesst ein grosser Teil des Budgets in eine einzige Initiative, etwa in eine ERP-Migration, bleibt für die anderen Ziele wenig übrig. An der Breite der Bänder sieht man das sofort. Dann lässt sich bewusst entscheiden, ob die Verteilung so gewollt ist.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/30 dark:bg-blue-950/20 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-blue-700 dark:text-blue-400 text-base flex items-center gap-2">
+              <span>🔢</span>
+              <span>4: Doppelt gezählte Budgets</span>
+            </span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300">Saubere Summen</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Trägt ein Projekt zu mehreren Zielen bei und zählt sein Budget bei jedem Ziel, wird die Summe zu hoch. In PPM Compass hat jedes verknüpfte Projekt deshalb einen <strong>primären Bezug</strong>. Bis zu 3 Bezüge sind möglich, aber im Fluss-Diagramm zählt das Budget nur beim primären. Die weiteren Bezüge können Sie als gestrichelte Linien einblenden.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>⚙️</span>
+        <span>4. Funktionen für die Sitzung</span>
+      </h2>
+      <p>
+        Bei vielen Projekten wird ein Sankey-Diagramm schnell unübersichtlich. In <a href="/release-notes/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">PPM Compass (seit Version 1.5)</a> helfen diese Funktionen:
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+            <span class="text-base">⊖</span>
+            <span>Zweige zuklappen</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Zweige, über die Sie gerade nicht sprechen, klappen Sie zu. Ein Klick genügt: <strong>⊖</strong>. Die Projekte darunter werden zu einem Kästchen mit Anzahl und Budget zusammengefasst. Bei mehr als 40 Projekten sind die Ziele am Anfang schon zugeklappt.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+            <span class="text-base">🔦</span>
+            <span>Zusammenhänge zeigen</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Ein Klick auf ein Projekt hebt seinen Weg bis zur Strategie hervor, alles andere tritt zurück. So sieht man, welches Ziel betroffen ist, wenn sich ein Projekt verspätet.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+            <span class="text-base">🔀</span>
+            <span>Budget oder Anzahl Projekte</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Wählen Sie, was die Breite der Bänder zeigt: <strong>Budget</strong> (das geplante Budget) oder <strong>Projekte</strong> (die Anzahl). So erkennen Sie, wo viele kleine Projekte laufen und wo wenige grosse.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2">
+          <div class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+            <span class="text-base">📑</span>
+            <span>Export nach PowerPoint</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Beim Export des Management-Überblicks nach PowerPoint können Sie das Fluss-Diagramm mitnehmen. Sie müssen es für die Sitzung nicht nachzeichnen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <span>🔄</span>
+        <span>5. So nutzen Sie es in der Quartalssitzung</span>
+      </h2>
+      <p>
+        Das Fluss-Diagramm eignet sich gut als Einstieg, wenn Sie das Portfolio einmal im Quartal überprüfen:
+      </p>
+      <ol class="text-xs sm:text-sm space-y-3 list-decimal list-inside text-slate-600 dark:text-slate-300">
+        <li><strong>Schritt 1, Projekte ohne Ziel:</strong> Öffnen Sie die Ansicht «Abdeckung» und gehen Sie die Projekte ohne Strategiebezug durch. Klären Sie mit dem Sponsor, zu welchem Ziel jedes Projekt gehört oder ob es noch nötig ist.</li>
+        <li><strong>Schritt 2, Ziele ohne Projekt:</strong> Schauen Sie im Fluss-Diagramm nach gestrichelten Rahmen. Fehlt ein Projekt, sammeln Sie Vorschläge.</li>
+        <li><strong>Schritt 3, Zustand der grossen Projekte:</strong> Öffnen Sie die Projekte mit den breitesten Bändern und ihr <a href="/ppm-software-guide/project-health-radar/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">Projekt-Gesundheitsradar (Leitfaden auf Englisch)</a>. So sehen Sie, ob Termine, Kosten und Team im Gleichgewicht sind.</li>
+        <li><strong>Schritt 4, Entscheide festhalten:</strong> Halten Sie in PPM Compass fest, was beschlossen wurde, und erfassen Sie Änderungen an Budget oder Terminen als Änderungsantrag.</li>
+      </ol>
+    </section>
+
+    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="font-bold text-slate-900 dark:text-white text-sm">Weitere Themen im PPM-Software-Leitfaden (auf Englisch):</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <a href="/ppm-software-guide/project-health-radar/" class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-500 transition block">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">🕸️ Leitfaden zum Projekt-Gesundheitsradar</div>
+          <span class="text-slate-500 dark:text-slate-400">Wie ein Netzdiagramm zeigt, ob ein Projekt im Gleichgewicht ist.</span>
+        </a>
+        <a href="/ppm-software-guide/project-vs-portfolio-management/" class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-blue-500 transition block">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">⚖️ Projekt- und Portfoliomanagement</div>
+          <span class="text-slate-500 dark:text-slate-400">Der Unterschied, und wie ein PMO beides verbindet.</span>
+        </a>
+      </div>
+      <div class="pt-2 text-center">
+        <a href="/ppm-software-guide/" class="text-blue-600 dark:text-blue-400 font-semibold text-xs hover:underline">
+          ← Zum PPM-Software-Leitfaden (Englisch)
+        </a>
+      </div>
+    </div>
+
+    <div class="p-8 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center space-y-4 shadow-xl">
+      <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+        Strategie und Projekte in Microsoft 365 verbinden
+      </h3>
+      <p class="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto leading-relaxed">
+        Sehen Sie, welches Projekt zu welchem Ziel beiträgt. PPM Compass läuft auf Ihrer eigenen SharePoint-Website, mit einer festen Jahreslizenz pro Website.
+      </p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="openContactModal('Strategy Flow - Footer CTA', 'trial')" class="px-6 py-3 rounded-lg bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition shadow-sm cursor-pointer">
+          Kostenlos testen →
+        </button>
+        <a href="/de/strategie/" class="px-5 py-3 rounded-lg bg-blue-800/80 hover:bg-blue-800 text-white font-semibold text-xs border border-blue-400/40 transition">
+          Mehr zum Modul Strategie
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+          <img src="/favicon.svg" alt="PPM Compass Logo" class="w-5 h-5 object-contain" />
+          <span class="font-extrabold text-slate-900 dark:text-white">PPM Compass</span>
+          <span class="text-slate-400">·</span>
+          <span class="text-slate-500">Projektportfoliomanagement in Microsoft 365, von MonVogo Ventures Inc. Die meisten übrigen Seiten sind auf Englisch.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-slate-500">
+          <a href="/de/ppm-compass/" class="hover:underline">Produktdetails</a>
+          <span>·</span>
+          <a href="/de/strategie/" class="hover:underline">Strategie</a>
+          <span>·</span>
+          <a href="/who-is-this-for/" class="hover:underline">Für wen?</a>
+          <span>·</span>
+          <a href="/pricing/" class="hover:underline">Preise &amp; Lizenzen</a>
+          <span>·</span>
+          <a href="/release-notes/" class="hover:underline">Versionshinweise</a>
+          <span>·</span>
+          <a href="/ppm-software-guide/" class="text-blue-600 dark:text-blue-400 font-semibold hover:underline">PPM-Leitfaden</a>
+          <span>·</span>
+          <a href="/support/" class="hover:underline">Support</a>
+          <span>·</span>
+          <a href="/security/" class="hover:underline">Sicherheit</a>
+          <span>·</span>
+          <a href="/privacy/" class="hover:underline">Datenschutzerklärung</a>
+          <span>·</span>
+          <button type="button" onclick="ppmConsent.open()" class="hover:underline cursor-pointer">Cookie-Einstellungen</button>
+          <span>·</span>
+          <a href="/terms/" class="hover:underline">Nutzungsbedingungen</a>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center text-slate-400 text-[11px]">
+        © 2026 PPM Compass · Ein Produkt von MonVogo Ventures Inc. Alle Rechte vorbehalten. Microsoft 365, SharePoint und Power Apps sind Marken der Microsoft Corporation.
+      </div>
+    </div>
+  </footer>
+
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative text-left">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Kostenlose Testversion anfordern</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Wir antworten in der Regel innerhalb von 24 Stunden.</p>
+        </div>
+        <button onclick="closeContactModal()" class="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form action="https://api.web3forms.com/submit" method="POST" id="lead-form" class="mt-5 space-y-4 text-xs">
+        <input type="hidden" name="access_key" value="c913267c-6c38-4480-bd78-2b5b253a79d5" />
+        <input type="hidden" name="subject" id="form-subject" value="Evaluation Request - Strategy Flow Guide" />
+        <input type="hidden" name="page_language" value="German website" />
+          <input type="hidden" name="from_name" value="PPM Compass Portal" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ihr Name *</label>
+            <input type="text" name="name" required placeholder="Anna Muster" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Geschäftliche E-Mail *</label>
+            <input type="email" name="email" required placeholder="anna@firma.com" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Firma / Organisation</label>
+            <input type="text" name="company" placeholder="Muster AG" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ihr Anliegen</label>
+            <select id="modal-plan-select" name="role" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="trial" selected>Kostenloser Test (10 % Rabatt im ersten Jahr)</option>
+              <option value="general">Frage oder Beratung</option>
+              <option value="1year">PPM Compass, eine Website (4.490 €/Jahr · 4.040 € im ersten Jahr mit Test bis 31. März 2027)</option>
+              <option value="3year">Mehrjährige Optionen / Gespräch</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ihre Frage</label>
+          <textarea name="message" rows="3" placeholder="Zum Beispiel: Grösse des Portfolios, Ziele, Fragen ..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="pt-2">
+          <button id="modal-submit-btn" type="submit" class="w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer">
+            Anfrage senden →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/site-de.js?v=1"></script>
+  <script>
+
+    function openContactModal(subject, plan) {
+      const modal = document.getElementById('contact-modal');
+      const subjInput = document.getElementById('form-subject');
+      const planSelect = document.getElementById('modal-plan-select');
+      if (subjInput && subject) subjInput.value = subject;
+      if (planSelect && plan) planSelect.value = plan;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
