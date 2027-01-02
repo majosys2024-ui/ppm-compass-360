@@ -97,8 +97,8 @@ window.PPM_DEMO_DATA = {
    "goal": "Replace spreadsheet trackers with one live portfolio view in Microsoft 365, so steering meetings run on the app instead of slides.",
    "scope": "One portfolio app for all IT projects, live in Microsoft 365.\n- **In scope:** process design, configuration, data migration, testing, training and hypercare\n- **Out of scope:** changes to upstream legacy systems\n- *Phase 2:* Operations and Finance portfolios",
    "success": "Go-live without critical defects; 90% of users trained; benefits tracked monthly in the portfolio review.",
-   "achievements": "- All 14 IT projects run in the app, spreadsheets are retired\n- User acceptance testing closed with **no open findings**\n- 46 project leaders trained by 8 January",
-   "nextSteps": "- Finish the go/no-go pack for the company-wide rollout\n- Dry run of the go-live weekend on 29 January\n- Go-live on 5 February",
+   "achievements": "- All 14 IT projects run in the app, spreadsheets are retired\n- User acceptance testing closed with **no open findings**\n- 31 of 46 project leaders are trained",
+   "nextSteps": "- Train the last 15 project leaders by 8 January\n- Finish the go/no-go pack for the company-wide rollout\n- Go-live on 5 February",
    "outputPct": 88,
    "engagement": 5,
    "riskExposure": 6300,
@@ -135,12 +135,22 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "PPM-101-G1",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-06-23",
+     "forecast": "2026-06-23",
+     "actual": "2026-06-23",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "PPM-101-M03",
      "name": "Design review",
      "type": "Review",
-     "baseline": "2026-07-25",
-     "forecast": "2026-07-25",
-     "actual": "2026-07-25",
+     "baseline": "2026-07-27",
+     "forecast": "2026-07-27",
+     "actual": "2026-07-27",
      "status": "Completed",
      "show": false
     },
@@ -262,31 +272,53 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "David Vance"
+     "requestedBy": "Sarah Jenkins"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
      "date": "2026-05-22",
-     "title": "Pilot with one portfolio before company-wide rollout",
+     "title": "Start with the IT portfolio",
      "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "context": "Five portfolios want the app at the same time.",
+     "options": "1) All five at once. 2) IT first, then one each quarter.",
+     "rationale": "We learn with one portfolio, and nobody waits for support.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
+     "date": "2026-06-23",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved: 14 projects are tracked in 9 spreadsheets today.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
      "date": "2026-06-26",
      "title": "Keep all project data inside our Microsoft 365 tenant",
      "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "context": "Two of the three products we compared store data elsewhere.",
+     "options": "1) A cloud product. 2) An app on our own SharePoint.",
+     "rationale": "No new contract for data protection, and the access rights stay as they are.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-08-26",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and the app needs no extra permissions.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
     }
    ],
    "statusHistory": [
@@ -312,7 +344,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 82,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "- All 14 IT projects run in the app, spreadsheets are retired\n- User acceptance testing closed with **no open findings**\n- 31 of 46 project leaders are trained",
+     "nextSteps": "- Train the last 15 project leaders by 8 January\n- Finish the go/no-go pack for the company-wide rollout\n- Go-live on 5 February",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
@@ -323,41 +360,61 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 75,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "All 14 projects are imported. User acceptance testing is nearly finished.",
+     "nextSteps": "Close the last findings and start the training.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "eac": 238000,
      "submitted": "2026-11-04",
-     "overall": "Yellow",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 65,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The system test is complete, and eleven projects are imported.",
+     "nextSteps": "Start user acceptance testing.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 60,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The first five projects run in the app.",
+     "nextSteps": "Clean the data of the other nine.",
+     "reason": "Budget Yellow: cleaning the old project data needs ten more days of outside help.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Yellow",
+     "submitted": "2026-09-07",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Import the first five projects.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -368,18 +425,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Prepare the import of the project list.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Agree the phases and the project types.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -390,7 +457,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "Kick-off held with the project leaders of IT.",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Idea",
+     "state": "Running"
     }
    ],
    "team": [
@@ -496,7 +568,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Start user acceptance testing on 21 January with the first two warehouses, get a decision on CR-02 and confirm the May cut-over plan with the vendor.",
    "outputPct": 63,
    "engagement": 3,
-   "riskExposure": 576000,
+   "riskExposure": 316800,
    "financials": {
     "opexBudget": 1488000,
     "opexActual": 1056500,
@@ -513,11 +585,21 @@ window.PPM_DEMO_DATA = {
      "id": "ERP-201-M01",
      "name": "Project kickoff",
      "type": "Kickoff",
-     "baseline": "2026-02-07",
-     "forecast": "2026-02-07",
-     "actual": "2026-02-07",
+     "baseline": "2026-02-09",
+     "forecast": "2026-02-09",
+     "actual": "2026-02-09",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "ERP-201-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-02-11",
+     "forecast": "2026-02-11",
+     "actual": "2026-02-11",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "ERP-201-M02",
@@ -530,18 +612,28 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "ERP-201-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-04-07",
+     "forecast": "2026-04-07",
+     "actual": "2026-04-07",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "ERP-201-M03",
      "name": "Design review",
      "type": "Review",
-     "baseline": "2026-05-31",
-     "forecast": "2026-05-31",
-     "actual": "2026-05-31",
+     "baseline": "2026-06-01",
+     "forecast": "2026-06-01",
+     "actual": "2026-06-01",
      "status": "Completed",
      "show": false
     },
     {
      "id": "ERP-201-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
      "baseline": "2026-07-27",
      "forecast": "2026-07-27",
@@ -631,7 +723,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Devon Clark",
      "raised": "2026-02-11",
      "mitigation": "Order placed early; 20 loan devices reserved from the supplier.",
-     "exposure": 1440000,
+     "exposure": 144000,
      "target": "2027-02-03"
     },
     {
@@ -647,7 +739,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-03-03",
      "mitigation": "Early information session held; consultation scheduled for January.",
-     "exposure": 1440000,
+     "exposure": 144000,
      "target": "2027-02-12"
     },
     {
@@ -690,52 +782,63 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Michael Chang"
+     "requestedBy": "Devon Clark"
     },
     {
      "number": "CR-02",
-     "date": "2026-04-01",
+     "date": "2027-01-08",
      "title": "Raise the licence budget by 6 %",
      "category": "Scope",
      "impact": "+18k, no schedule impact",
      "status": "Submitted",
      "sendTo": "Sponsor",
-     "requestedBy": "Michael Chang"
+     "requestedBy": "Devon Clark"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
-     "date": "2026-01-23",
-     "title": "Pilot with one portfolio before company-wide rollout",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "date": "2026-02-11",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "Support for the present ERP ends in 2028.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
-     "date": "2026-02-28",
-     "title": "Keep all project data inside our Microsoft 365 tenant",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "date": "2026-04-07",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
     },
     {
-     "number": "D-003",
-     "date": "2026-04-01",
-     "title": "Status reports due by the 5th working day",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Gives Project Leaders month-end close while keeping reviews current.",
+     "date": "2026-05-29",
+     "title": "Go live one warehouse at a time",
+     "decidedBy": "Michael Chang",
+     "context": "A failed start would stop all deliveries.",
+     "options": "1) All three in one weekend. 2) One each week.",
+     "rationale": "A problem stays in one warehouse, and the team can correct it before the next.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-07-27",
+     "title": "Gate review Execution approval: Go with conditions",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "Design and plan are complete. Condition: licence cost is reported every month.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
     }
    ],
    "statusHistory": [
@@ -749,64 +852,94 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 63,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Finance and procurement went through the December close in the test system without manual corrections. Integration backlog down from 41 to 12 open defects.",
+     "nextSteps": "Start user acceptance testing on 21 January with the first two warehouses, get a decision on CR-02 and confirm the May cut-over plan with the vendor.",
+     "reason": "Budget Red: licence prices rose above the contingency; CR-02 is with the sponsor. Schedule Yellow: go-live is planned two weeks after the baseline and the plan has held since November.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
      "eac": 2700000,
      "submitted": "2026-12-18",
-     "overall": "Yellow",
+     "overall": "Red",
      "timeline": "Yellow",
      "budget": "Red",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 57,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "23 defects are fixed. The December close is prepared in the test system.",
+     "nextSteps": "Run the December close and prepare CR-02.",
+     "reason": "Budget Red: a change request for the licence budget follows in January. Schedule Yellow: two weeks after the baseline.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 2760000,
-     "submitted": "2026-11-05",
-     "overall": "Yellow",
+     "submitted": "2026-12-03",
+     "overall": "Red",
      "timeline": "Yellow",
      "budget": "Red",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The system test is complete. Go-live moves by two weeks.",
+     "nextSteps": "Prepare the December close in the test system.",
+     "reason": "Budget Red: licence price above the contingency. Schedule Yellow: go-live is two weeks after the baseline.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Green",
+     "overall": "Red",
      "timeline": "Yellow",
      "budget": "Red",
-     "resources": "Green",
-     "scope": "Yellow",
+     "resources": "Yellow",
+     "scope": "Green",
      "outputPct": 45,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Half of the system test is done, with 41 open defects.",
+     "nextSteps": "Fix the defects with the vendor.",
+     "reason": "Budget Red: no agreement on the licence price yet. Schedule and resources Yellow: fixing defects takes more people than planned.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Yellow",
+     "submitted": "2026-10-05",
+     "overall": "Red",
      "timeline": "Yellow",
      "budget": "Red",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The integration build is complete.",
+     "nextSteps": "Start the system test.",
+     "reason": "Budget Red: the new licence price is above the contingency. Schedule and resources Yellow: the test team is shared with another project.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "14 of 31 interfaces are built.",
+     "nextSteps": "Finish the warehouse interfaces.",
+     "reason": "Schedule Yellow: two interfaces wait for the vendor.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -817,18 +950,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the first interfaces.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The plan for all three warehouses is ready.",
+     "nextSteps": "Prepare the gate review.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -839,7 +982,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Plan the cut-over for each warehouse.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -850,7 +998,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Finish the design with the three warehouses.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     }
    ],
    "team": [
@@ -956,7 +1109,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Train the customer service team on 26 January, fix the last three findings and go live with ordering on 17 February.",
    "outputPct": 76,
    "engagement": 3,
-   "riskExposure": 284000,
+   "riskExposure": 20800,
    "financials": {
     "opexBudget": 533200,
     "opexActual": 474500,
@@ -980,32 +1133,52 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "CRM-202-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-04-07",
+     "forecast": "2026-04-07",
+     "actual": "2026-04-07",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "CRM-202-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-05-09",
-     "forecast": "2026-05-09",
-     "actual": "2026-05-09",
+     "baseline": "2026-05-11",
+     "forecast": "2026-05-11",
+     "actual": "2026-05-11",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "CRM-202-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-05-13",
+     "forecast": "2026-05-13",
+     "actual": "2026-05-13",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "CRM-202-M03",
      "name": "Design review",
      "type": "Review",
-     "baseline": "2026-06-14",
-     "forecast": "2026-06-14",
-     "actual": "2026-06-14",
+     "baseline": "2026-06-15",
+     "forecast": "2026-06-15",
+     "actual": "2026-06-15",
      "status": "Completed",
      "show": false
     },
     {
      "id": "CRM-202-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
-     "baseline": "2026-07-19",
-     "forecast": "2026-07-19",
-     "actual": "2026-07-19",
+     "baseline": "2026-07-20",
+     "forecast": "2026-07-20",
+     "actual": "2026-07-20",
      "status": "Completed",
      "show": true
     },
@@ -1091,7 +1264,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Priya Kumar",
      "raised": "2026-04-19",
      "mitigation": "Fallback: nightly order export for the first month.",
-     "exposure": 710000,
+     "exposure": 52000,
      "target": "2027-02-05",
      "sponsorAttention": true
     },
@@ -1108,7 +1281,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-05-14",
      "mitigation": "Successor named; handover plan with two-week overlap.",
-     "exposure": 177000,
+     "exposure": 52000,
      "target": "2027-01-18"
     },
     {
@@ -1155,7 +1328,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-07-22",
      "mitigation": "Sales to recruit two more accounts; incentive for early feedback.",
-     "exposure": 177000,
+     "exposure": 52000,
      "target": "2026-10-25"
     },
     {
@@ -1182,72 +1355,83 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Jessica Miller"
+     "requestedBy": "Sarah Jenkins"
     },
     {
      "number": "CR-02",
-     "date": "2026-06-12",
-     "title": "Split the scope: ordering first, tracking in phase 2",
-     "category": "Scope",
-     "impact": "+18k, no schedule impact",
-     "status": "Approved",
-     "sendTo": "Portfolio owner",
-     "requestedBy": "Jessica Miller"
-    },
-    {
-     "number": "CR-03",
      "date": "2026-08-01",
      "title": "Shift go-live by two weeks for peak season",
      "category": "Schedule",
      "impact": "No cost impact, +2 weeks",
      "status": "Approved",
-     "requestedBy": "Jessica Miller"
+     "requestedBy": "Sarah Jenkins"
+    },
+    {
+     "number": "CR-03",
+     "date": "2026-12-09",
+     "title": "Split the scope: ordering first, tracking in phase 2",
+     "category": "Scope",
+     "impact": "+18k, no schedule impact",
+     "status": "Approved",
+     "sendTo": "Portfolio owner",
+     "requestedBy": "Sarah Jenkins"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
-     "date": "2026-04-01",
-     "title": "Pilot with one portfolio before company-wide rollout",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "date": "2026-04-07",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "One in three service calls asks where an order is.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
-     "date": "2026-05-08",
-     "title": "Keep all project data inside our Microsoft 365 tenant",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "date": "2026-05-13",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
     },
     {
-     "number": "D-003",
-     "date": "2026-06-12",
-     "title": "Status reports due by the 5th working day",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Gives Project Leaders month-end close while keeping reviews current.",
+     "date": "2026-07-20",
+     "title": "Gate review Execution approval: Go with conditions",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed. Condition: customers test early.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-003"
     },
     {
-     "number": "D-004",
-     "date": "2026-07-17",
-     "title": "Add health radar to monthly portfolio reviews",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "More signal than RAG alone without full earned-value admin.",
+     "date": "2026-12-09",
+     "title": "Release ordering first, tracking in phase 2",
+     "decidedBy": "Jessica Miller",
+     "context": "Tracking waits for the ERP interface.",
+     "options": "1) Wait for both. 2) Release ordering first.",
+     "rationale": "Customers can order in February. Tracking follows when the interface is ready.",
+     "linked": "CR-03",
+     "status": "Recorded",
+     "number": "D-004"
+    },
+    {
+     "date": "2027-01-12",
+     "title": "Choose eight more customers for phase 2",
+     "decidedBy": "",
+     "context": "The pilot group has only large customers.",
+     "options": "1) Eight small customers. 2) A mix by region.",
+     "rationale": "",
      "linked": "",
-     "status": "Draft"
+     "status": "Draft",
+     "number": "D-005"
     }
    ],
    "statusHistory": [
@@ -1261,7 +1445,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 76,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Scope split approved in December. Ordering passed user acceptance testing with eight pilot customers; page load time is down from 6 to 2.5 seconds.",
+     "nextSteps": "Train the customer service team on 26 January, fix the last three findings and go live with ordering on 17 February.",
+     "reason": "Schedule Red: go-live is five weeks after the baseline. With ordering released first, the new date has been stable for four weeks.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
@@ -1270,99 +1459,144 @@ window.PPM_DEMO_DATA = {
      "overall": "Red",
      "timeline": "Red",
      "budget": "Yellow",
-     "resources": "Red",
-     "scope": "Yellow",
+     "resources": "Yellow",
+     "scope": "Green",
      "outputPct": 67,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Ordering passed the acceptance test. The sponsor approved the split into two releases (CR-03).",
+     "nextSteps": "Correct the last findings and train the service team.",
+     "reason": "Schedule Red: go-live is five weeks after the baseline. Ordering goes first, tracking follows.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 894000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Red",
      "timeline": "Red",
      "budget": "Yellow",
-     "resources": "Red",
-     "scope": "Yellow",
+     "resources": "Yellow",
+     "scope": "Green",
      "outputPct": 55,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "Pages load in three seconds. Acceptance testing started three weeks late, because the test data was missing.",
+     "nextSteps": "Finish testing and propose a smaller first release.",
+     "reason": "Schedule Red: go-live is more than four weeks after the baseline.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Red",
-     "timeline": "Red",
-     "budget": "Green",
-     "resources": "Green",
-     "scope": "Yellow",
+     "overall": "Yellow",
+     "timeline": "Yellow",
+     "budget": "Yellow",
+     "resources": "Yellow",
+     "scope": "Green",
      "outputPct": 50,
-     "engagement": 1
+     "engagement": 3,
+     "achievements": "The system test is complete, but pages load in six seconds.",
+     "nextSteps": "Make the pages faster.",
+     "reason": "Yellow: the slow pages need two more developers and about three weeks.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Red",
-     "timeline": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
+     "timeline": "Yellow",
      "budget": "Yellow",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 45,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The integration build is complete.",
+     "nextSteps": "Start the system test.",
+     "reason": "Schedule Yellow: three weeks behind. Budget Yellow: the interface costs more than estimated.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Yellow",
-     "timeline": "Red",
-     "budget": "Yellow",
-     "resources": "Red",
+     "timeline": "Yellow",
+     "budget": "Green",
+     "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The order page works in the test system. Go-live moves by two weeks because of the peak season (CR-02, approved).",
+     "nextSteps": "Build order tracking.",
+     "reason": "Schedule Yellow: the ERP interface arrives later than planned.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
      "submitted": "2026-08-04",
-     "overall": "Yellow",
-     "timeline": "Yellow",
-     "budget": "Yellow",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "overall": "Green",
+     "timeline": "Green",
+     "budget": "Green",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 30,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the order page.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
-     "overall": "Yellow",
-     "timeline": "Yellow",
-     "budget": "Yellow",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "submitted": "2026-07-06",
+     "overall": "Green",
+     "timeline": "Green",
+     "budget": "Green",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 25,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Plan the build with the IT team.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
      "submitted": "2026-06-04",
-     "overall": "Yellow",
-     "timeline": "Yellow",
-     "budget": "Yellow",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "overall": "Green",
+     "timeline": "Green",
+     "budget": "Green",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 20,
-     "engagement": 1
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Start the design.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-04",
      "submitted": "2026-05-07",
-     "overall": "Yellow",
-     "timeline": "Yellow",
-     "budget": "Yellow",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "overall": "Green",
+     "timeline": "Green",
+     "budget": "Green",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 15,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Kick-off held. Twelve customers were interviewed.",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -1497,21 +1731,41 @@ window.PPM_DEMO_DATA = {
      "id": "CYB-203-M01",
      "name": "Project kickoff",
      "type": "Kickoff",
-     "baseline": "2026-04-26",
-     "forecast": "2026-04-26",
-     "actual": "2026-04-26",
+     "baseline": "2026-04-27",
+     "forecast": "2026-04-27",
+     "actual": "2026-04-27",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "CYB-203-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-05-04",
+     "forecast": "2026-05-04",
+     "actual": "2026-05-04",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "CYB-203-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-06-07",
-     "forecast": "2026-06-07",
-     "actual": "2026-06-07",
+     "baseline": "2026-06-08",
+     "forecast": "2026-06-08",
+     "actual": "2026-06-08",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "CYB-203-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-06-10",
+     "forecast": "2026-06-10",
+     "actual": "2026-06-10",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "CYB-203-M03",
@@ -1525,7 +1779,7 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "CYB-203-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
      "baseline": "2026-08-26",
      "forecast": "2026-08-26",
@@ -1547,9 +1801,9 @@ window.PPM_DEMO_DATA = {
      "id": "CYB-203-M06",
      "name": "System test complete",
      "type": "Test",
-     "baseline": "2026-11-14",
-     "forecast": "2026-11-14",
-     "actual": "2026-11-14",
+     "baseline": "2026-11-16",
+     "forecast": "2026-11-16",
+     "actual": "2026-11-16",
      "status": "Completed",
      "show": false
     },
@@ -1614,7 +1868,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-05-12",
      "mitigation": "FIDO keys for staff without phones; short how-to videos.",
-     "exposure": 117000,
+     "exposure": 31000,
      "target": "2026-12-20"
     },
     {
@@ -1678,7 +1932,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-08-12",
      "mitigation": "Second supplier qualified; temporary app-based MFA for affected users.",
-     "exposure": null
+     "exposure": 16000
     }
    ],
    "changeRequests": [
@@ -1689,31 +1943,53 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "David Vance"
+     "requestedBy": "Rachel Wu"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
-     "date": "2026-04-22",
-     "title": "Pilot with one portfolio before company-wide rollout",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "date": "2026-05-04",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "Two large customers ask for an ISO 27001 certificate.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
-     "date": "2026-05-29",
-     "title": "Keep all project data inside our Microsoft 365 tenant",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "date": "2026-06-10",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-07-10",
+     "title": "Sign in with an app, not with text messages",
+     "decidedBy": "David Vance",
+     "context": "Text messages can be intercepted.",
+     "options": "1) Text message. 2) App. 3) Hardware key for everyone.",
+     "rationale": "Safer than a text message and cheaper than a key for 2,400 people.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-08-26",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and the order of the 13 sites is agreed.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
     }
    ],
    "statusHistory": [
@@ -1727,64 +2003,94 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 79,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Device compliance policies live on 11 of 13 sites. Sign-in protection now covers all 2,400 staff accounts.",
+     "nextSteps": "Finish the last two sites, train the service desk on 6 February and run the pre-audit in the second half of February.",
+     "reason": "Resources Yellow: one security architect covers two sites until a partner engineer starts in February.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
      "eac": 512000,
      "submitted": "2026-12-18",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 73,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Nine of 13 sites are done. Acceptance testing ends on 22 December.",
+     "nextSteps": "Continue with two sites in January.",
+     "reason": "Resources Yellow: one security architect covers two sites until February.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 515000,
-     "submitted": "2026-11-05",
-     "overall": "Green",
+     "submitted": "2026-12-03",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 65,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The system test is complete, and eight sites are done.",
+     "nextSteps": "Finish acceptance testing before Christmas.",
+     "reason": "Resources Yellow: the partner engineer can start in February.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 60,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The build is complete, and five sites are done.",
+     "nextSteps": "Test the old applications.",
+     "reason": "Resources Yellow: a partner engineer is requested.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
-     "timeline": "Yellow",
-     "budget": "Yellow",
-     "resources": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
+     "timeline": "Green",
+     "budget": "Green",
+     "resources": "Yellow",
      "scope": "Green",
      "outputPct": 55,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The first two sites work with the new rules.",
+     "nextSteps": "Finish the technical build.",
+     "reason": "Resources Yellow: one security architect for all sites.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Set up the rules for the first site.",
+     "reason": "Resources Yellow: only one security architect is available.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -1795,18 +2101,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Agree the order of the sites.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Design the sign-in rules.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -1817,7 +2133,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The business case is nearly ready. Contractor accounts are included (CR-01, approved).",
+     "nextSteps": "Get the approval in June.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -1828,7 +2149,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "Kick-off held. The gaps to ISO 27001 are listed.",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -1951,21 +2277,41 @@ window.PPM_DEMO_DATA = {
      "id": "OPS-301-M01",
      "name": "Project kickoff",
      "type": "Kickoff",
-     "baseline": "2026-06-27",
-     "forecast": "2026-06-27",
-     "actual": "2026-06-27",
+     "baseline": "2026-06-29",
+     "forecast": "2026-06-29",
+     "actual": "2026-06-29",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "OPS-301-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-07-01",
+     "forecast": "2026-07-01",
+     "actual": "2026-07-01",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "OPS-301-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-08-02",
-     "forecast": "2026-08-02",
-     "actual": "2026-08-02",
+     "baseline": "2026-08-03",
+     "forecast": "2026-08-03",
+     "actual": "2026-08-03",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "OPS-301-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-08-05",
+     "forecast": "2026-08-05",
+     "actual": "2026-08-05",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "OPS-301-M03",
@@ -1979,7 +2325,7 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "OPS-301-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
      "baseline": "2026-10-14",
      "forecast": "2026-10-14",
@@ -2101,7 +2447,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Devon Clark",
      "raised": "2026-08-29",
      "mitigation": "Go-live planned for 12 January after the freeze.",
-     "exposure": null
+     "exposure": 35000
     }
    ],
    "changeRequests": [
@@ -2112,66 +2458,82 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Devon Clark"
     },
     {
      "number": "CR-02",
-     "date": "2026-09-05",
+     "date": "2027-01-11",
      "title": "Ten more handheld scanners for site C",
      "category": "Scope",
      "impact": "+18k, no schedule impact",
      "status": "Submitted",
      "sendTo": "Portfolio owner",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Devon Clark"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
-     "date": "2026-06-26",
-     "title": "Pilot with one portfolio before company-wide rollout",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "date": "2026-07-01",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "Picking errors cost about 210,000 a year.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
-     "date": "2026-07-31",
-     "title": "Keep all project data inside our Microsoft 365 tenant",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "date": "2026-08-05",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
     },
     {
-     "number": "D-003",
-     "date": "2026-09-05",
-     "title": "Status reports due by the 5th working day",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Gives Project Leaders month-end close while keeping reviews current.",
+     "date": "2026-10-14",
+     "title": "Gate review Execution approval: Go with conditions",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed. Condition: no tests in the peak season.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "No tests during the peak season",
+     "decidedBy": "Marcus Brody",
+     "context": "The plan had tests in December.",
+     "options": "1) Test at night. 2) Wait until January.",
+     "rationale": "In December every hour in the warehouse counts.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
     }
    ],
    "statusHistory": [
     {
      "month": "2027-01",
      "eac": 1150000,
-     "submitted": null,
+     "submitted": "2027-01-14",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 60,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "System test finished on 8 January after the peak season freeze. Picking errors in the test area fell from 2.1 % to 0.4 %.",
+     "nextSteps": "Install the scanners at site B, nominate the UAT key users and start testing on 15 February.",
+     "reason": "Schedule Yellow: scanners arrived two weeks late. Training and go-live dates are not affected.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
@@ -2183,19 +2545,29 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 53,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "No tests during the peak season, as planned.",
+     "nextSteps": "Finish the system test in January.",
+     "reason": "Schedule Yellow: scanners two weeks late. Resources Yellow: the warehouse team works on the peak season.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 1150000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
-     "resources": "Yellow",
+     "resources": "Green",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The integration build is complete.",
+     "nextSteps": "Pause until the peak season is over.",
+     "reason": "Schedule Yellow: the scanners arrived two weeks late.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
@@ -2203,32 +2575,47 @@ window.PPM_DEMO_DATA = {
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
-     "resources": "Yellow",
+     "resources": "Green",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the link to the warehouse system.",
+     "reason": "Schedule Yellow: the scanners arrive two weeks late.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
+     "submitted": "2026-10-05",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
-     "resources": "Yellow",
+     "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The scanner is chosen and the design review is complete.",
+     "nextSteps": "Order the scanners.",
+     "reason": "Schedule Yellow: the supplier quotes 14 weeks for the scanners.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Green",
-     "timeline": "Yellow",
+     "submitted": "2026-09-07",
+     "overall": "Yellow",
+     "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 25,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Test three types of scanners.",
+     "reason": "Resources Yellow: the warehouse lead is on leave until mid-September.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -2239,18 +2626,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The business case is nearly ready. The returns area is included (CR-01, approved).",
+     "nextSteps": "Get the approval in August.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Kick-off held at site A.",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -2344,7 +2741,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Go live on 27 January, starting with the northern region, then hand over to operations.",
    "outputPct": 93,
    "engagement": 5,
-   "riskExposure": 44700,
+   "riskExposure": 11400,
    "financials": {
     "opexBudget": 396800,
     "opexActual": 341200,
@@ -2368,6 +2765,16 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "LOG-302-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-05-12",
+     "forecast": "2026-05-12",
+     "actual": "2026-05-12",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "LOG-302-M02",
      "name": "Business case approval",
      "type": "Approval",
@@ -2376,6 +2783,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-06-09",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "LOG-302-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-06-12",
+     "forecast": "2026-06-12",
+     "actual": "2026-06-12",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "LOG-302-M03",
@@ -2389,11 +2806,11 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "LOG-302-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
-     "baseline": "2026-08-15",
-     "forecast": "2026-08-15",
-     "actual": "2026-08-15",
+     "baseline": "2026-08-17",
+     "forecast": "2026-08-17",
+     "actual": "2026-08-17",
      "status": "Completed",
      "show": true
     },
@@ -2426,6 +2843,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-11-17",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "LOG-302-G4",
+     "name": "Gate: Launch approval",
+     "type": "Gate",
+     "baseline": "2026-11-23",
+     "forecast": "2026-11-23",
+     "actual": "2026-11-23",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "LOG-302-M08",
@@ -2462,7 +2889,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Felix Braun",
      "raised": "2026-05-03",
      "mitigation": "Privacy concept presented; tracking off outside shifts.",
-     "exposure": 149000,
+     "exposure": 38000,
      "target": "2027-02-28"
     },
     {
@@ -2478,7 +2905,7 @@ window.PPM_DEMO_DATA = {
      "owner": "James Okafor",
      "raised": "2026-05-26",
      "mitigation": "Price confirmed for two years; exit clause agreed.",
-     "exposure": 149000,
+     "exposure": 38000,
      "target": "2027-01-22"
     },
     {
@@ -2494,7 +2921,7 @@ window.PPM_DEMO_DATA = {
      "owner": "James Okafor",
      "raised": "2026-06-18",
      "mitigation": "Installation during regular service visits.",
-     "exposure": 149000,
+     "exposure": 38000,
      "target": "2027-01-18"
     },
     {
@@ -2521,7 +2948,7 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Liam O'Connor"
     },
     {
      "number": "CR-02",
@@ -2531,7 +2958,7 @@ window.PPM_DEMO_DATA = {
      "impact": "+18k, no schedule impact",
      "status": "Approved",
      "sendTo": "Sponsor",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Liam O'Connor"
     },
     {
      "number": "CR-03",
@@ -2540,53 +2967,64 @@ window.PPM_DEMO_DATA = {
      "category": "Schedule",
      "impact": "No cost impact, +2 weeks",
      "status": "Approved",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Liam O'Connor"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
-     "date": "2026-05-08",
-     "title": "Pilot with one portfolio before company-wide rollout",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Limits support load and gives real usage data before scaling.",
+     "date": "2026-05-12",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "Fuel prices rose by 18 % in a year.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-001"
     },
     {
-     "number": "D-002",
      "date": "2026-06-12",
-     "title": "Keep all project data inside our Microsoft 365 tenant",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "No new vendor database to secure or audit; uses existing SharePoint permissions.",
-     "linked": "CR-01",
-     "status": "Recorded"
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
     },
     {
-     "number": "D-003",
-     "date": "2026-07-17",
-     "title": "Status reports due by the 5th working day",
-     "decidedBy": "Steering Committee",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "Gives Project Leaders month-end close while keeping reviews current.",
+     "date": "2026-07-24",
+     "title": "Drivers can see their own data",
+     "decidedBy": "Marcus Brody",
+     "context": "The works council asked who can see the position of a van.",
+     "options": "1) Only dispatchers. 2) Dispatchers and the driver.",
+     "rationale": "Drivers trust the system when they see what it stores.",
      "linked": "",
-     "status": "Recorded"
+     "status": "Recorded",
+     "number": "D-003"
     },
     {
-     "number": "D-004",
-     "date": "2026-08-21",
-     "title": "Add health radar to monthly portfolio reviews",
-     "decidedBy": "Head of PMO",
-     "context": "Several options were discussed in the project board.",
-     "options": "1) Proceed as planned. 2) Phase the rollout. 3) Defer.",
-     "rationale": "More signal than RAG alone without full earned-value admin.",
+     "date": "2026-08-17",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and the works council agrees.",
      "linked": "",
-     "status": "Draft"
+     "status": "Recorded",
+     "number": "D-004"
+    },
+    {
+     "date": "2026-11-23",
+     "title": "Gate review Launch approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "User acceptance testing was passed without an open finding.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-005"
     }
    ],
    "statusHistory": [
@@ -2600,7 +3038,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 93,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "All 62 vans have their telematics box. Dispatchers finished training a week early.",
+     "nextSteps": "Go live on 27 January, starting with the northern region, then hand over to operations.",
+     "reason": "",
+     "phase": "Launch",
+     "state": "Running"
     },
     {
      "month": "2026-12",
@@ -2612,7 +3055,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 85,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The dispatchers are trained.",
+     "nextSteps": "Fit the last vans and prepare the go-live.",
+     "reason": "",
+     "phase": "Launch",
+     "state": "Running"
     },
     {
      "month": "2026-11",
@@ -2623,41 +3071,61 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 75,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "User acceptance testing was passed. 54 of 62 vans have a box.",
+     "nextSteps": "Train the dispatchers.",
+     "reason": "",
+     "phase": "Launch",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "eac": 614000,
      "submitted": "2026-11-04",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 65,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The system test is complete.",
+     "nextSteps": "Start user acceptance testing.",
+     "reason": "Schedule Yellow: fitting the vans runs one week behind.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
+     "submitted": "2026-10-05",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 60,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The build is complete, and 31 vans have a box.",
+     "nextSteps": "Start the system test.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Green",
+     "submitted": "2026-09-07",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Fit the first 20 vans.",
+     "reason": "Budget Yellow: the refrigerated vans need a different box.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -2668,18 +3136,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Agree the use of the data with the works council.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Design the routes with the dispatchers.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -2690,7 +3168,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Kick-off held. The refrigerated vans are included (CR-01, approved).",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -2701,7 +3184,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The project is set up, and the team is named.",
+     "nextSteps": "Hold the kick-off.",
+     "reason": "",
+     "phase": "Idea",
+     "state": "Running"
     }
    ],
    "team": [
@@ -2806,7 +3294,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Run the climate chamber tests in February and freeze the board layout before the tooling order.",
    "outputPct": 61,
    "engagement": 4,
-   "riskExposure": 283300,
+   "riskExposure": 199600,
    "financials": {
     "opexBudget": 1116000,
     "opexActual": 781200,
@@ -2830,12 +3318,22 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "ENG-501-G1",
+     "name": "Gate: Feasibility approval",
+     "type": "Gate",
+     "baseline": "2026-01-19",
+     "forecast": "2026-01-19",
+     "actual": "2026-01-19",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "ENG-501-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-03-15",
-     "forecast": "2026-03-15",
-     "actual": "2026-03-15",
+     "baseline": "2026-03-16",
+     "forecast": "2026-03-16",
+     "actual": "2026-03-16",
      "status": "Completed",
      "show": true
     },
@@ -2939,7 +3437,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Henrik Lindqvist",
      "raised": "2026-01-13",
      "mitigation": "Certification lab booked early; design follows the new limits.",
-     "exposure": 945000,
+     "exposure": 108000,
      "target": "2027-03-31"
     },
     {
@@ -3015,10 +3513,33 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Dr. Aris Thorne"
+     "requestedBy": "Henrik Lindqvist"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-01-19",
+     "title": "Gate review Feasibility approval: Go",
+     "decidedBy": "Dr. Aris Thorne",
+     "context": "",
+     "options": "",
+     "rationale": "Three customers would buy a smaller sensor.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-07-22",
+     "title": "Gate review Prototype approval: Go",
+     "decidedBy": "Dr. Aris Thorne",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and the chip is available.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2027-01",
@@ -3030,7 +3551,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 61,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Third prototype series passed the system test. Battery life reached 34 months against a target of 36.",
+     "nextSteps": "Run the climate chamber tests in February and freeze the board layout before the tooling order.",
+     "reason": "Schedule and budget Yellow: a third prototype series was added to reach the battery target; it brought the largest gain so far.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-12",
@@ -3042,52 +3568,77 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 56,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The system test of the third series is complete.",
+     "nextSteps": "Measure the battery life over the holidays.",
+     "reason": "Yellow: the third series moved the end by two weeks.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 1908000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The third series is being built.",
+     "nextSteps": "Run the system test in December.",
+     "reason": "Yellow: the third series was added to reach the battery target.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
      "overall": "Yellow",
      "timeline": "Yellow",
-     "budget": "Green",
+     "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The firmware now sleeps longer between two signals.",
+     "nextSteps": "Decide on a third series.",
+     "reason": "Yellow: a third series costs time and money.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
+     "submitted": "2026-10-05",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The second series reaches 27 months.",
+     "nextSteps": "Test the radio with the new firmware.",
+     "reason": "Yellow: the battery target of 36 months needs more work.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Yellow",
      "timeline": "Green",
      "budget": "Yellow",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The first series works, but the battery lasts only 21 months.",
+     "nextSteps": "Change the firmware.",
+     "reason": "Budget Yellow: a second series is needed.",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -3098,18 +3649,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the first prototype series.",
+     "reason": "",
+     "phase": "Prototype",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The parts are ordered.",
+     "nextSteps": "Prepare the gate review.",
+     "reason": "",
+     "phase": "Feasibility",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -3120,7 +3681,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Order the parts for the first series.",
+     "reason": "",
+     "phase": "Feasibility",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -3131,7 +3697,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Finish the circuit design.",
+     "reason": "",
+     "phase": "Feasibility",
+     "state": "Running"
     }
    ],
    "team": [
@@ -3221,11 +3792,11 @@ window.PPM_DEMO_DATA = {
    "goal": "Deliver the Product Lifecycle Data Platform (PLM) Upgrade programme on time and within budget, with measurable adoption by the business.",
    "scope": "In scope: process design, configuration, data migration, testing, training and hypercare. Out of scope: changes to upstream legacy systems.",
    "success": "Go-live without critical defects; 90% of users trained; benefits tracked monthly in the portfolio review.",
-   "achievements": "Planning gate passed on 18 December. The first 18,000 drawings moved with 99.6 % complete attributes.",
+   "achievements": "Execution gate passed on 18 December. The first 18,000 drawings moved with 99.6 % complete attributes.",
    "nextSteps": "Finish the integration build by 5 February and agree the engineering change freeze for March.",
    "outputPct": 46,
    "engagement": 5,
-   "riskExposure": 57400,
+   "riskExposure": 44100,
    "financials": {
     "opexBudget": 589000,
     "opexActual": 259200,
@@ -3242,11 +3813,21 @@ window.PPM_DEMO_DATA = {
      "id": "ENG-502-M01",
      "name": "Project kickoff",
      "type": "Kickoff",
-     "baseline": "2026-08-01",
-     "forecast": "2026-08-01",
-     "actual": "2026-08-01",
+     "baseline": "2026-08-03",
+     "forecast": "2026-08-03",
+     "actual": "2026-08-03",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "ENG-502-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-08-05",
+     "forecast": "2026-08-05",
+     "actual": "2026-08-05",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "ENG-502-M02",
@@ -3257,6 +3838,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-09-18",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "ENG-502-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-09-22",
+     "forecast": "2026-09-22",
+     "actual": "2026-09-22",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "ENG-502-M03",
@@ -3270,7 +3861,7 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "ENG-502-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
      "baseline": "2026-12-19",
      "forecast": "2026-12-18",
@@ -3359,7 +3950,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Felix Braun",
      "raised": "2026-08-11",
      "mitigation": "Automated reference check; clean-up sprint before migration.",
-     "exposure": 190000,
+     "exposure": 57000,
      "target": "2027-03-15"
     },
     {
@@ -3375,7 +3966,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-09-04",
      "mitigation": "Supplier access through the portal instead of named users.",
-     "exposure": 190000,
+     "exposure": 57000,
      "target": "2027-01-03"
     },
     {
@@ -3423,7 +4014,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Lucia Moreno",
      "raised": "2026-11-11",
      "mitigation": "Volume test with 200,000 items in the next release.",
-     "exposure": null
+     "exposure": 29000
     }
    ],
    "changeRequests": [
@@ -3434,20 +4025,54 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Dr. Aris Thorne"
+     "requestedBy": "Felix Braun"
     },
     {
      "number": "CR-02",
-     "date": "2026-10-02",
+     "date": "2027-01-06",
      "title": "Connect two more CAD workplaces",
      "category": "Scope",
      "impact": "+18k, no schedule impact",
      "status": "Submitted",
      "sendTo": "Sponsor",
-     "requestedBy": "Dr. Aris Thorne"
+     "requestedBy": "Felix Braun"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-08-05",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Dr. Aris Thorne",
+     "context": "",
+     "options": "",
+     "rationale": "The present system is no longer supported from 2028.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-09-22",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Dr. Aris Thorne",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-12-18",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "Dr. Aris Thorne",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and a test load of 2,000 drawings worked.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2027-01",
@@ -3459,7 +4084,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 46,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "Execution gate passed on 18 December. The first 18,000 drawings moved with 99.6 % complete attributes.",
+     "nextSteps": "Finish the integration build by 5 February and agree the engineering change freeze for March.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
@@ -3471,19 +4101,29 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 41,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The test load worked.",
+     "nextSteps": "Hold the gate review on 18 December.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 950000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Load 2,000 drawings as a test.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-10",
@@ -3494,29 +4134,44 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The new offer is within the budget.",
+     "nextSteps": "Finish the design.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Yellow",
      "resources": "Green",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 25,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Design the new data structure.",
+     "reason": "Budget Yellow: the subscription costs more than in the first offer.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Kick-off held. Old drawings stay readable for five years (CR-01, approved).",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -3527,7 +4182,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The team is named.",
+     "nextSteps": "Hold the kick-off.",
+     "reason": "",
+     "phase": "Idea",
+     "state": "Running"
     }
    ],
    "team": [
@@ -3601,7 +4261,7 @@ window.PPM_DEMO_DATA = {
    "type": "PRO",
    "portfolio": "Finance & Corporate",
    "status": "Closed",
-   "phase": "Closing out",
+   "phase": "Closing",
    "phases": [
     "Idea",
     "Concept",
@@ -3616,7 +4276,7 @@ window.PPM_DEMO_DATA = {
    "sponsorTitle": "Finance Director",
    "deputy": "Sarah Jenkins",
    "start": "2026-03-19",
-   "end": "2026-12-30",
+   "end": "2027-01-08",
    "erp": "PRO.2026.156",
    "rag": {
     "overall": "Green",
@@ -3657,14 +4317,34 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "FIN-601-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-04-10",
+     "forecast": "2026-04-10",
+     "actual": "2026-04-10",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "FIN-601-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-05-10",
-     "forecast": "2026-05-10",
-     "actual": "2026-05-10",
+     "baseline": "2026-05-11",
+     "forecast": "2026-05-11",
+     "actual": "2026-05-11",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "FIN-601-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-05-13",
+     "forecast": "2026-05-13",
+     "actual": "2026-05-13",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "FIN-601-M03",
@@ -3678,11 +4358,11 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "FIN-601-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
-     "baseline": "2026-07-12",
-     "forecast": "2026-07-12",
-     "actual": "2026-07-12",
+     "baseline": "2026-07-13",
+     "forecast": "2026-07-13",
+     "actual": "2026-07-13",
      "status": "Completed",
      "show": true
     },
@@ -3711,18 +4391,28 @@ window.PPM_DEMO_DATA = {
      "name": "User acceptance testing",
      "type": "UAT",
      "baseline": "2026-10-15",
-     "forecast": "2026-10-18",
-     "actual": "2026-10-18",
+     "forecast": "2026-10-19",
+     "actual": "2026-10-19",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "FIN-601-G4",
+     "name": "Gate: Launch approval",
+     "type": "Gate",
+     "baseline": "2026-10-26",
+     "forecast": "2026-10-26",
+     "actual": "2026-10-26",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "FIN-601-M08",
      "name": "End-user training",
      "type": "Training",
-     "baseline": "2026-11-15",
-     "forecast": "2026-11-15",
-     "actual": "2026-11-15",
+     "baseline": "2026-11-16",
+     "forecast": "2026-11-16",
+     "actual": "2026-11-16",
      "status": "Completed",
      "show": true
     },
@@ -3733,6 +4423,26 @@ window.PPM_DEMO_DATA = {
      "baseline": "2026-12-17",
      "forecast": "2026-12-15",
      "actual": "2026-12-15",
+     "status": "Completed",
+     "show": true
+    },
+    {
+     "id": "FIN-601-G5",
+     "name": "Gate: Closing approval",
+     "type": "Gate",
+     "baseline": "2026-12-21",
+     "forecast": "2026-12-21",
+     "actual": "2026-12-21",
+     "status": "Completed",
+     "show": false
+    },
+    {
+     "id": "CLOSE",
+     "name": "Project closed",
+     "type": "Milestone",
+     "baseline": "2027-01-08",
+     "forecast": "2027-01-08",
+     "actual": "2027-01-08",
      "status": "Completed",
      "show": true
     }
@@ -3767,7 +4477,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Elena Garcia",
      "raised": "2026-04-26",
      "mitigation": "Supplier letter and free e-invoice portal.",
-     "exposure": 114000,
+     "exposure": 23000,
      "target": "2027-02-28"
     },
     {
@@ -3794,7 +4504,7 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Elena Rostova"
+     "requestedBy": "Elena Garcia"
     },
     {
      "number": "CR-02",
@@ -3804,7 +4514,7 @@ window.PPM_DEMO_DATA = {
      "impact": "+18k, no schedule impact",
      "status": "Rejected",
      "sendTo": "Sponsor",
-     "requestedBy": "Elena Rostova"
+     "requestedBy": "Elena Garcia"
     },
     {
      "number": "CR-03",
@@ -3813,10 +4523,77 @@ window.PPM_DEMO_DATA = {
      "category": "Schedule",
      "impact": "No cost impact, +2 weeks",
      "status": "Approved",
-     "requestedBy": "Elena Rostova"
+     "requestedBy": "Elena Garcia"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-04-10",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "Eight people type 4,000 invoices a month.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-05-13",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-07-13",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and the auditor agrees.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-10-26",
+     "title": "Gate review Launch approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "User acceptance testing was passed.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Gate review Closing approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "The system is live, and Finance Operations runs it.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-005"
+    },
+    {
+     "date": "2027-01-08",
+     "title": "Gate review Closing: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "All invoices run through the new system, and the budget was kept. The benefits are measured again in July.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-006"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2026-12",
@@ -3827,52 +4604,77 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 100,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "Live since 15 December. 81 % of invoices are now read and posted without typing; the first month-end closed two days earlier.",
+     "nextSteps": "Handed over to Finance Operations. The benefits are measured again in July.",
+     "reason": "",
+     "phase": "Closing",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 365000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 85,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "All users are trained.",
+     "nextSteps": "Go live on 15 December.",
+     "reason": "",
+     "phase": "Launch",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 75,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "User acceptance testing was passed.",
+     "nextSteps": "Train the finance team.",
+     "reason": "Resources Yellow: the finance team prepares the budget at the same time.",
+     "phase": "Launch",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 70,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The system test is complete.",
+     "nextSteps": "Collect sample invoices from all countries.",
+     "reason": "Resources Yellow: the finance team prepares the budget at the same time.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Green",
+     "submitted": "2026-09-07",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Yellow",
      "outputPct": 60,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The build is complete. A second approver is added for large invoices (CR-03, approved).",
+     "nextSteps": "Start the system test.",
+     "reason": "Scope Yellow: the second approver was not part of the first plan.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -3883,18 +4685,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 55,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the link to the finance system.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Show the design to the auditor.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -3905,7 +4717,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Design the approval steps.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -3916,7 +4733,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Kick-off held. The invoices of the Lyon site are included (CR-01, approved).",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -4021,7 +4843,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Add the last three companies and finish the integration build by 2 February.",
    "outputPct": 45,
    "engagement": 4,
-   "riskExposure": 28000,
+   "riskExposure": 16500,
    "financials": {
     "opexBudget": 260400,
     "opexActual": 106800,
@@ -4048,11 +4870,21 @@ window.PPM_DEMO_DATA = {
      "id": "FIN-602-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-10-04",
-     "forecast": "2026-10-04",
-     "actual": "2026-10-04",
+     "baseline": "2026-10-05",
+     "forecast": "2026-10-05",
+     "actual": "2026-10-05",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "FIN-602-G1",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-10-07",
+     "forecast": "2026-10-07",
+     "actual": "2026-10-07",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "FIN-602-M03",
@@ -4155,7 +4987,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Maya Kapoor",
      "raised": "2026-09-09",
      "mitigation": "Short e-learning modules and office hours.",
-     "exposure": 140000,
+     "exposure": 25000,
      "target": "2027-01-18"
     },
     {
@@ -4197,12 +5029,23 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Elena Rostova"
+     "requestedBy": "Sarah Jenkins"
     }
    ],
    "decisions": [
     {
-     "number": "D-001",
+     "date": "2026-10-07",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Elena Rostova",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "number": "D-002",
      "date": "2026-12-22",
      "title": "Gate review Execution approval: Go with conditions",
      "decidedBy": "Elena Rostova",
@@ -4224,64 +5067,94 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Execution gate passed on 22 December. Intercompany matching runs automatically for 9 of 12 companies.",
+     "nextSteps": "Add the last three companies and finish the integration build by 2 February.",
+     "reason": "Resources Yellow: the accounting team is busy with the annual close until mid-February; the plan already allows for it.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-12",
      "eac": 414000,
      "submitted": "2026-12-18",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 41,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The matching works for five companies.",
+     "nextSteps": "Hold the gate review on 22 December.",
+     "reason": "Resources Yellow: the accounting team prepares the annual close.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-11",
      "eac": 416000,
-     "submitted": "2026-11-05",
-     "overall": "Green",
+     "submitted": "2026-12-03",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Test the matching with three companies.",
+     "reason": "Resources Yellow: the annual close starts in December.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Green",
+     "overall": "Yellow",
      "timeline": "Green",
-     "budget": "Yellow",
+     "budget": "Green",
      "resources": "Yellow",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 30,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Finish the design.",
+     "reason": "Resources Yellow: the accounting team prepares the budget.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Yellow",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The business case is nearly ready. Two new companies are included (CR-01, approved).",
+     "nextSteps": "Design the matching rules.",
+     "reason": "Budget Yellow: two more companies need licences. Resources Yellow: two of four accountants are available.",
+     "phase": "Idea",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Green",
+     "submitted": "2026-09-07",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "Kick-off held with the twelve companies of the group.",
+     "nextSteps": "Write the business case.",
+     "reason": "Resources Yellow: two of four accountants are available.",
+     "phase": "Idea",
+     "state": "Running"
     }
    ],
    "team": [
@@ -4375,7 +5248,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Finish the remaining consent imports, then complete user acceptance testing by the end of January.",
    "outputPct": 66,
    "engagement": 3,
-   "riskExposure": 81500,
+   "riskExposure": 58900,
    "financials": {
     "opexBudget": 483600,
     "opexActual": 328800,
@@ -4392,11 +5265,21 @@ window.PPM_DEMO_DATA = {
      "id": "DIG-701-M01",
      "name": "Project kickoff",
      "type": "Kickoff",
-     "baseline": "2026-06-07",
-     "forecast": "2026-06-07",
-     "actual": "2026-06-07",
+     "baseline": "2026-06-08",
+     "forecast": "2026-06-08",
+     "actual": "2026-06-08",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "DIG-701-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-06-10",
+     "forecast": "2026-06-10",
+     "actual": "2026-06-10",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "DIG-701-M02",
@@ -4407,6 +5290,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-07-14",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "DIG-701-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-07-17",
+     "forecast": "2026-07-17",
+     "actual": "2026-07-17",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "DIG-701-M03",
@@ -4420,11 +5313,11 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "DIG-701-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
-     "baseline": "2026-09-27",
-     "forecast": "2026-09-27",
-     "actual": "2026-09-27",
+     "baseline": "2026-09-28",
+     "forecast": "2026-09-28",
+     "actual": "2026-09-28",
      "status": "Completed",
      "show": true
     },
@@ -4542,7 +5435,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-08-08",
      "mitigation": "Archive inactive profiles after 24 months.",
-     "exposure": 273000,
+     "exposure": 47000,
      "target": "2027-02-26"
     },
     {
@@ -4585,20 +5478,54 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Jessica Miller"
+     "requestedBy": "Tom Becker"
     },
     {
      "number": "CR-02",
-     "date": "2026-08-14",
+     "date": "2026-12-21",
      "title": "Weekly instead of monthly data refresh",
      "category": "Scope",
      "impact": "+18k, no schedule impact",
      "status": "Submitted",
      "sendTo": "Portfolio owner",
-     "requestedBy": "Jessica Miller"
+     "requestedBy": "Tom Becker"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-06-10",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "Customer data sits in six systems.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-07-17",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-09-28",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "Jessica Miller",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed, and data protection agrees in writing.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2027-01",
@@ -4622,7 +5549,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 59,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "System test closed on 11 December. Consent records are complete for 91 % of active customers.",
+     "nextSteps": "Finish the remaining consent imports, then complete user acceptance testing by the end of January.",
+     "reason": "Yellow: acceptance testing runs about two weeks longer because more customer records are checked by hand; duplicate profiles are down by 70 %.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-11",
@@ -4633,7 +5565,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The build is complete. Many customers exist twice.",
+     "nextSteps": "Merge the duplicate profiles.",
+     "reason": "Budget Yellow: merging duplicates costs more than planned. Resources Yellow: the second data engineer is new.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-10",
@@ -4645,29 +5582,44 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 45,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Four of six systems are loaded.",
+     "nextSteps": "Finish the build.",
+     "reason": "Resources Yellow: a second data engineer starts in November.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
+     "submitted": "2026-10-05",
      "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Load the first two systems.",
+     "reason": "Resources Yellow: there is only one data engineer.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
-     "resources": "Yellow",
-     "scope": "Yellow",
+     "resources": "Green",
+     "scope": "Green",
      "outputPct": 30,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Get the written answer of data protection.",
+     "reason": "Schedule Yellow: the answer of data protection is two weeks late.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -4678,18 +5630,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 25,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The business case is approved.",
+     "nextSteps": "Design one record for each customer.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "Kick-off held. The web shop is included (CR-01, approved).",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -4700,7 +5662,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The team is named.",
+     "nextSteps": "Hold the kick-off.",
+     "reason": "",
+     "phase": "Idea",
+     "state": "Running"
     }
    ],
    "team": [
@@ -4774,7 +5741,7 @@ window.PPM_DEMO_DATA = {
    "type": "PRO",
    "portfolio": "Operations & Supply Chain",
    "status": "On Hold",
-   "phase": "Concept",
+   "phase": "Execution",
    "phases": [
     "Idea",
     "Concept",
@@ -4806,7 +5773,7 @@ window.PPM_DEMO_DATA = {
    "nextSteps": "Decide on the restart at the March steering meeting.",
    "outputPct": 40,
    "engagement": 3,
-   "riskExposure": 35800,
+   "riskExposure": 21400,
    "financials": {
     "opexBudget": 186000,
     "opexActual": 74400,
@@ -4830,6 +5797,16 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "OPS-303-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-07-30",
+     "forecast": "2026-07-30",
+     "actual": "2026-07-30",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "OPS-303-M02",
      "name": "Business case approval",
      "type": "Approval",
@@ -4838,6 +5815,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-08-24",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "OPS-303-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-08-27",
+     "forecast": "2026-08-27",
+     "actual": "2026-08-27",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "OPS-303-M03",
@@ -4851,11 +5838,11 @@ window.PPM_DEMO_DATA = {
     },
     {
      "id": "OPS-303-M04",
-     "name": "Gate: Planning approval",
+     "name": "Gate: Execution approval",
      "type": "Gate",
-     "baseline": "2026-10-18",
-     "forecast": "2026-10-18",
-     "actual": "2026-10-18",
+     "baseline": "2026-10-19",
+     "forecast": "2026-10-19",
+     "actual": "2026-10-19",
      "status": "Completed",
      "show": true
     },
@@ -4863,9 +5850,9 @@ window.PPM_DEMO_DATA = {
      "id": "OPS-303-M05",
      "name": "Integration build complete",
      "type": "Technical",
-     "baseline": "2026-11-15",
-     "forecast": "2026-11-15",
-     "actual": "2026-11-15",
+     "baseline": "2026-11-16",
+     "forecast": "2026-11-16",
+     "actual": "2026-11-16",
      "status": "Completed",
      "show": true
     },
@@ -4956,7 +5943,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Liam O'Connor",
      "raised": "2026-09-11",
      "mitigation": "Restart planned when the claim is closed.",
-     "exposure": 90000,
+     "exposure": 18000,
      "target": "2027-02-03"
     },
     {
@@ -4988,7 +5975,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Liam O'Connor",
      "raised": "2026-10-26",
      "mitigation": "Nightly sync check and alert.",
-     "exposure": 90000,
+     "exposure": 18000,
      "target": "2027-04-30"
     },
     {
@@ -5031,29 +6018,63 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Liam O'Connor"
     },
     {
      "number": "CR-02",
-     "date": "2026-10-09",
-     "title": "Portal texts in French",
-     "category": "Scope",
-     "impact": "+18k, no schedule impact",
-     "status": "Submitted",
-     "sendTo": "Sponsor",
-     "requestedBy": "Marcus Brody"
-    },
-    {
-     "number": "CR-03",
      "date": "2026-11-17",
      "title": "Move the restart to the second quarter",
      "category": "Schedule",
      "impact": "No cost impact, +2 weeks",
      "status": "Approved",
-     "requestedBy": "Marcus Brody"
+     "requestedBy": "Liam O'Connor"
+    },
+    {
+     "number": "CR-03",
+     "date": "2026-12-14",
+     "title": "Portal texts in French",
+     "category": "Scope",
+     "impact": "+18k, no schedule impact",
+     "status": "Submitted",
+     "sendTo": "Sponsor",
+     "requestedBy": "Liam O'Connor"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-07-30",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "Quality problems of suppliers cost about 130,000 a year.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-08-27",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-10-19",
+     "title": "Gate review Execution approval: Go with conditions",
+     "decidedBy": "Marcus Brody",
+     "context": "",
+     "options": "",
+     "rationale": "The design is reviewed. Condition: two quality engineers are free.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2026-12",
@@ -5065,19 +6086,29 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "On hold since November. The supplier list and the report template were cleaned up in the meantime.",
+     "nextSteps": "Decide on the restart at the March steering meeting.",
+     "reason": "Schedule Yellow: the restart waits for quality engineers, who are free again in spring.",
+     "phase": "Execution",
+     "state": "On Hold"
     },
     {
      "month": "2026-11",
      "eac": 288000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-03",
      "overall": "Yellow",
      "timeline": "Yellow",
      "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The build is complete. The project goes on hold, and the restart moves to spring (CR-02, approved).",
+     "nextSteps": "Clean up the supplier list.",
+     "reason": "Yellow: no quality engineer is free before spring.",
+     "phase": "Execution",
+     "state": "On Hold"
     },
     {
      "month": "2026-10",
@@ -5088,29 +6119,44 @@ window.PPM_DEMO_DATA = {
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 35,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The gate review was passed.",
+     "nextSteps": "Build the supplier pages.",
+     "reason": "Yellow: one of two quality engineers was moved to another plant.",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Green",
+     "submitted": "2026-10-05",
+     "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Yellow",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 30,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The design review is complete.",
+     "nextSteps": "Prepare the gate review.",
+     "reason": "Resources Yellow: the quality team has little time.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Green",
-     "timeline": "Yellow",
-     "budget": "Yellow",
+     "submitted": "2026-09-07",
+     "overall": "Yellow",
+     "timeline": "Green",
+     "budget": "Green",
      "resources": "Yellow",
      "scope": "Green",
      "outputPct": 20,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "The business case is approved. Packaging suppliers are included (CR-01, approved).",
+     "nextSteps": "Design the portal.",
+     "reason": "Resources Yellow: the quality team has little time.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -5121,7 +6167,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 15,
-     "engagement": 2
+     "engagement": 3,
+     "achievements": "Kick-off held.",
+     "nextSteps": "Write the business case.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -5198,7 +6249,7 @@ window.PPM_DEMO_DATA = {
    "sponsorTitle": "COO",
    "deputy": "Devon Clark",
    "start": "2025-11-01",
-   "end": "2026-10-28",
+   "end": "2026-10-30",
    "erp": "ORG.2026.184",
    "rag": {
     "overall": "Green",
@@ -5211,8 +6262,8 @@ window.PPM_DEMO_DATA = {
    "goal": "Deliver the Central Distribution Center Mezzanine Expansion programme on time and within budget, with measurable adoption by the business.",
    "scope": "In scope: process design, configuration, data migration, testing, training and hypercare. Out of scope: changes to upstream legacy systems.",
    "success": "Go-live without critical defects; 90% of users trained; benefits tracked monthly in the portfolio review.",
-   "achievements": "Design signed off and build sprint 3 completed; key users from two sites nominated for testing.",
-   "nextSteps": "Complete system testing, run UAT with key users from two sites, and prepare the go-live readiness review.",
+   "achievements": "The mezzanine is in use since 12 October and gives 1,800 more pallet places. The cost is 2 % below the budget.",
+   "nextSteps": "Handed over to site operations.",
    "outputPct": 100,
    "engagement": 4,
    "riskExposure": 0,
@@ -5242,19 +6293,29 @@ window.PPM_DEMO_DATA = {
      "id": "FAC-401-M02",
      "name": "Business case approval",
      "type": "Approval",
-     "baseline": "2026-01-04",
-     "forecast": "2026-01-04",
-     "actual": "2026-01-04",
+     "baseline": "2026-01-05",
+     "forecast": "2026-01-05",
+     "actual": "2026-01-05",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "FAC-401-G1",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-01-07",
+     "forecast": "2026-01-07",
+     "actual": "2026-01-07",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "FAC-401-M03",
      "name": "Design review",
      "type": "Review",
-     "baseline": "2026-02-14",
-     "forecast": "2026-02-14",
-     "actual": "2026-02-14",
+     "baseline": "2026-02-16",
+     "forecast": "2026-02-16",
+     "actual": "2026-02-16",
      "status": "Completed",
      "show": false
     },
@@ -5282,9 +6343,9 @@ window.PPM_DEMO_DATA = {
      "id": "FAC-401-M06",
      "name": "System test complete",
      "type": "Test",
-     "baseline": "2026-06-13",
-     "forecast": "2026-06-13",
-     "actual": "2026-06-13",
+     "baseline": "2026-06-15",
+     "forecast": "2026-06-15",
+     "actual": "2026-06-15",
      "status": "Completed",
      "show": false
     },
@@ -5303,8 +6364,8 @@ window.PPM_DEMO_DATA = {
      "name": "End-user training",
      "type": "Training",
      "baseline": "2026-09-02",
-     "forecast": "2026-08-30",
-     "actual": "2026-08-30",
+     "forecast": "2026-08-31",
+     "actual": "2026-08-31",
      "status": "Completed",
      "show": true
     },
@@ -5312,9 +6373,29 @@ window.PPM_DEMO_DATA = {
      "id": "FAC-401-M09",
      "name": "Go-live",
      "type": "Go-Live",
-     "baseline": "2026-10-11",
-     "forecast": "2026-10-11",
-     "actual": "2026-10-11",
+     "baseline": "2026-10-12",
+     "forecast": "2026-10-12",
+     "actual": "2026-10-12",
+     "status": "Completed",
+     "show": true
+    },
+    {
+     "id": "FAC-401-G3",
+     "name": "Gate: Closing approval",
+     "type": "Gate",
+     "baseline": "2026-10-19",
+     "forecast": "2026-10-19",
+     "actual": "2026-10-19",
+     "status": "Completed",
+     "show": false
+    },
+    {
+     "id": "CLOSE",
+     "name": "Project closed",
+     "type": "Milestone",
+     "baseline": "2026-10-30",
+     "forecast": "2026-10-30",
+     "actual": "2026-10-30",
      "status": "Completed",
      "show": true
     }
@@ -5333,7 +6414,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2025-11-16",
      "mitigation": "Structural engineer certified the load; inspection passed.",
-     "exposure": null
+     "exposure": 41000
     },
     {
      "id": "R-122",
@@ -5374,55 +6455,103 @@ window.PPM_DEMO_DATA = {
      "category": "Scope",
      "impact": "+45k, +3 weeks",
      "status": "Approved",
-     "requestedBy": "Michael Chang"
+     "requestedBy": "Sarah Jenkins"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2026-01-07",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "The business case is approved: the hall is full in two years.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-03-23",
+     "title": "Gate review Execution approval: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "The building permit is here, and the floor carries the load.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "date": "2026-10-19",
+     "title": "Gate review Closing approval: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "The mezzanine is in use since 12 October.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-003"
+    },
+    {
+     "date": "2026-10-30",
+     "title": "Gate review Closing: Go",
+     "decidedBy": "Michael Chang",
+     "context": "",
+     "options": "",
+     "rationale": "The space is in use, and the cost is 2 % below the budget. Site operations has taken over.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-004"
+    }
+   ],
    "statusHistory": [
     {
-     "month": "2026-11",
-     "eac": 1337000,
-     "submitted": "2026-11-05",
+     "month": "2026-10",
+     "submitted": "2026-10-30",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 100,
-     "engagement": 4
-    },
-    {
-     "month": "2026-10",
-     "submitted": "2026-11-04",
-     "overall": "Green",
-     "timeline": "Yellow",
-     "budget": "Green",
-     "resources": "Green",
-     "scope": "Green",
-     "outputPct": 90,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The mezzanine is in use since 12 October and gives 1,800 more pallet places. The cost is 2 % below the budget.",
+     "nextSteps": "Handed over to site operations.",
+     "reason": "",
+     "phase": "Closing",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Yellow",
+     "submitted": "2026-10-05",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 80,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The fire safety approval is here.",
+     "nextSteps": "Move the first goods in October.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
+     "submitted": "2026-09-07",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 70,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The shelves are in, and 24 people are trained.",
+     "nextSteps": "Get the fire safety approval.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-07",
@@ -5433,18 +6562,28 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 60,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "The lifts work. Site operations tested them.",
+     "nextSteps": "Fit the shelves.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-06",
-     "submitted": "2026-07-05",
+     "submitted": "2026-07-06",
      "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Green",
      "outputPct": 50,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The floor plates are in and the load test was passed.",
+     "nextSteps": "Install the lifts.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-05",
@@ -5455,7 +6594,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 40,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "The steel structure stands.",
+     "nextSteps": "Fit the floor plates.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     },
     {
      "month": "2026-04",
@@ -5466,7 +6610,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 30,
-     "engagement": 4
+     "engagement": 4,
+     "achievements": "The steel is ordered.",
+     "nextSteps": "Prepare the floor.",
+     "reason": "",
+     "phase": "Execution",
+     "state": "Running"
     }
    ],
    "team": [
@@ -5581,6 +6730,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2027-01-07",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "DIG-702-G1",
+     "name": "Gate: Feasibility approval",
+     "type": "Gate",
+     "baseline": "2027-01-08",
+     "forecast": "2027-01-08",
+     "actual": "2027-01-08",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "DIG-702-M02",
@@ -5724,7 +6883,7 @@ window.PPM_DEMO_DATA = {
      "owner": "Nina Schulz",
      "raised": "2026-11-17",
      "mitigation": "Hand-over to an agent when confidence is low; feedback button.",
-     "exposure": null
+     "exposure": 8000
     }
    ],
    "changeRequests": [
@@ -5736,10 +6895,22 @@ window.PPM_DEMO_DATA = {
      "impact": "+20k, no delay",
      "status": "Submitted",
      "sendTo": "Sponsor",
-     "requestedBy": "David Vance"
+     "requestedBy": "Maya Kapoor"
     }
    ],
-   "decisions": [],
+   "decisions": [
+    {
+     "date": "2027-01-08",
+     "title": "Gate review Feasibility approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "The pilot is small, and the 200 most frequent tickets are known.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    }
+   ],
    "statusHistory": [
     {
      "month": "2027-01",
@@ -5751,7 +6922,12 @@ window.PPM_DEMO_DATA = {
      "resources": "Green",
      "scope": "Green",
      "outputPct": 9,
-     "engagement": 5
+     "engagement": 5,
+     "achievements": "Kick-off held on 7 January. The 200 most frequent service desk tickets are sorted by topic.",
+     "nextSteps": "Have the business case approved on 29 January and choose the pilot group.",
+     "reason": "",
+     "phase": "Feasibility",
+     "state": "Running"
     }
    ],
    "team": [
@@ -5820,7 +6996,7 @@ window.PPM_DEMO_DATA = {
     "Planning",
     "Execution",
     "Launch",
-    "Closing out"
+    "Closing"
    ],
    "priority": "Medium",
    "lead": "Liam O'Connor",
@@ -5936,7 +7112,7 @@ window.PPM_DEMO_DATA = {
    "type": "PRO",
    "portfolio": "Customer & Digital",
    "status": "Stopped",
-   "phase": "Concept",
+   "phase": "Planning",
    "phases": [
     "Idea",
     "Concept",
@@ -5960,7 +7136,7 @@ window.PPM_DEMO_DATA = {
     "resources": "Green",
     "scope": "Yellow"
    },
-   "ragReason": null,
+   "ragReason": "Scope Yellow: only 2 of 20 pilot customers used voice orders more than once.",
    "goal": "Let customers place repeat orders by voice.",
    "scope": "A pilot with 20 customers in one country. Not included: new customers and returns.",
    "success": "At least 30 % of the pilot customers order by voice twice a month.",
@@ -5992,6 +7168,16 @@ window.PPM_DEMO_DATA = {
      "show": true
     },
     {
+     "id": "DIG-703-G1",
+     "name": "Gate: Concept approval",
+     "type": "Gate",
+     "baseline": "2026-08-14",
+     "forecast": "2026-08-14",
+     "actual": "2026-08-14",
+     "status": "Completed",
+     "show": false
+    },
+    {
      "id": "DIG-703-M02",
      "name": "Mock-up with 5 customers",
      "type": "Technical",
@@ -6000,6 +7186,16 @@ window.PPM_DEMO_DATA = {
      "actual": "2026-09-28",
      "status": "Completed",
      "show": true
+    },
+    {
+     "id": "DIG-703-G2",
+     "name": "Gate: Planning approval",
+     "type": "Gate",
+     "baseline": "2026-10-02",
+     "forecast": "2026-10-02",
+     "actual": "2026-10-02",
+     "status": "Completed",
+     "show": false
     },
     {
      "id": "DIG-703-M03",
@@ -6063,7 +7259,29 @@ window.PPM_DEMO_DATA = {
    "changeRequests": [],
    "decisions": [
     {
-     "number": "D-001",
+     "date": "2026-08-14",
+     "title": "Gate review Concept approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "Customers ask for a faster way to repeat an order.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-001"
+    },
+    {
+     "date": "2026-10-02",
+     "title": "Gate review Planning approval: Go",
+     "decidedBy": "David Vance",
+     "context": "",
+     "options": "",
+     "rationale": "All five customers understood the mock-up. A small pilot is part of the planning.",
+     "linked": "",
+     "status": "Recorded",
+     "number": "D-002"
+    },
+    {
+     "number": "D-003",
      "date": "2026-12-10",
      "title": "Gate review Execution approval: Stop",
      "decidedBy": "David Vance",
@@ -6078,50 +7296,70 @@ window.PPM_DEMO_DATA = {
     {
      "month": "2026-11",
      "eac": 90000,
-     "submitted": "2026-11-05",
+     "submitted": "2026-12-10",
      "overall": "Yellow",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
      "scope": "Yellow",
      "outputPct": 35,
-     "engagement": 3
+     "engagement": 3,
+     "achievements": "Stopped at the gate review: only 2 of 20 pilot customers used voice orders more than once.",
+     "nextSteps": "Nothing open. The order history feature continues in the customer portal project.",
+     "reason": "Scope Yellow: only 2 of 20 pilot customers used voice orders more than once.",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-10",
      "submitted": "2026-11-04",
-     "overall": "Yellow",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 35,
-     "engagement": 2,
-     "eac": 90000
+     "engagement": 3,
+     "eac": 90000,
+     "achievements": "The pilot started on 26 October.",
+     "nextSteps": "Count the orders each week.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-09",
-     "submitted": "2026-10-04",
-     "overall": "Yellow",
+     "submitted": "2026-10-05",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 30,
      "engagement": 3,
-     "eac": 90000
+     "eac": 90000,
+     "achievements": "Five customers tried the mock-up.",
+     "nextSteps": "Choose 20 customers for a pilot.",
+     "reason": "",
+     "phase": "Planning",
+     "state": "Running"
     },
     {
      "month": "2026-08",
-     "submitted": "2026-09-05",
-     "overall": "Yellow",
+     "submitted": "2026-09-07",
+     "overall": "Green",
      "timeline": "Green",
      "budget": "Green",
      "resources": "Green",
-     "scope": "Yellow",
+     "scope": "Green",
      "outputPct": 20,
-     "engagement": 2,
-     "eac": 90000
+     "engagement": 3,
+     "eac": 90000,
+     "achievements": "Kick-off held.",
+     "nextSteps": "Build a mock-up.",
+     "reason": "",
+     "phase": "Concept",
+     "state": "Running"
     }
    ],
    "team": [
@@ -6528,7 +7766,7 @@ window.PPM_DEMO_DATA = {
    "topic": 3,
    "text": "The supplier worked on site for the first two weeks after go-live. 40 questions were solved on the spot.",
    "status": "done",
-   "context": "Closing out · Overview",
+   "context": "Closing · Overview",
    "by": "Elena Garcia",
    "date": "2027-01-07",
    "shared": true
@@ -6552,7 +7790,7 @@ window.PPM_DEMO_DATA = {
    "topic": 7,
    "text": "Agree the test data with IT before the build starts. Acceptance testing waited three weeks for it.",
    "status": "action",
-   "context": "Launch · Milestones · Milestone M07 – User acceptance testing",
+   "context": "Execution · Milestones · Milestone M07 – User acceptance testing",
    "by": "Priya Kumar",
    "date": "2026-12-15"
   },
@@ -6774,7 +8012,7 @@ window.PPM_DEMO_DATA = {
     ]
    ],
    "funding": "Budget already planned",
-   "node": 11
+   "node": 111
   },
   {
    "no": "REQ-009",
@@ -6897,7 +8135,8 @@ window.PPM_DEMO_DATA = {
     ]
    ],
    "funding": "Needs budget",
-   "node": 11
+   "node": 112,
+   "comment": "Approved. The budget is requested for the second half of 2027."
   },
   {
    "no": "REQ-005",
@@ -6945,7 +8184,8 @@ window.PPM_DEMO_DATA = {
    "problem": "We hear about bad deliveries only when customers complain.",
    "benefit": "Problems per region become visible within a day.",
    "scope": "One question by e-mail, results per region.",
-   "success": "- 20 % of customers answer"
+   "success": "- 20 % of customers answer",
+   "comment": "Good idea, but not before the customer portal is live."
   },
   {
    "no": "REQ-003",
@@ -7012,7 +8252,8 @@ window.PPM_DEMO_DATA = {
    "success": "- Waiting time down to 20 minutes",
    "value": 85000,
    "vtype": "Cost saving",
-   "node": 12
+   "node": 12,
+   "comment": "Approved. Start in February, after the peak season."
   }
  ],
  "benefits": [
@@ -7170,6 +8411,13 @@ window.PPM_DEMO_DATA = {
   "Tom Becker": {
    "2027-01": 3,
    "2027-05": 5
+  }
+ },
+ "setup": {
+  "gates": {
+   "PRO": "on",
+   "ORG": "on",
+   "RES": "on"
   }
  }
 };
